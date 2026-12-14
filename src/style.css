@@ -108,12 +108,12 @@ button.ctl:focus-visible,label.ctl:focus-within,.langs a:focus-visible,#close:fo
 
 /* detalle de hoguera */
 #detail{position:fixed;z-index:4;top:0;right:0;bottom:0;width:min(520px,100%);overflow-y:auto;padding:22px 24px 28px;font-size:18px;line-height:1.5;background:linear-gradient(rgba(36,38,41,.97),rgba(24,25,27,.98));border-left:3px solid #8f7a4c;box-shadow:-20px 0 60px rgba(0,0,0,.6)}
-#detail[hidden]{display:none}
-#detail h1,#detail h2{font-family:var(--serif);font-weight:400;letter-spacing:.02em}
-#detail h1{margin:0 0 8px;padding:4px 10px;font-size:26px;line-height:1.2;color:#fff;background:linear-gradient(#89a9c0,#5f84a0 22%,#3f6280 55%,#2b4660);border:2px solid #c2d2de}
+#detail[hidden],#routes[hidden]{display:none}
+#detail h1,#detail h2,#routes h1{font-family:var(--serif);font-weight:400;letter-spacing:.02em}
+#detail h1,#routes h1{margin:0 0 8px;padding:4px 10px;font-size:26px;line-height:1.2;color:#fff;background:linear-gradient(#89a9c0,#5f84a0 22%,#3f6280 55%,#2b4660);border:2px solid #c2d2de}
 #detail h2{font-size:19px;margin:22px 0 6px;padding:2px 10px;color:#f4f1ea;background:linear-gradient(#56626d,#3a434b 50%,#262c31);border:1px solid #6f7c87}
 #detail .where{margin:0;color:#bbb}
-#close{float:right;margin:0 0 8px 8px;font:400 16px var(--serif);color:#eee;background:none;border:1px solid #8f7a4c;padding:4px 12px;cursor:pointer}
+#close,#rclose{float:right;margin:0 0 8px 8px;font:400 16px var(--serif);color:#eee;background:none;border:1px solid #8f7a4c;padding:4px 12px;cursor:pointer}
 .badge{display:inline-block;margin-left:8px;padding:0 8px;font-size:13px;border:1px solid var(--gold);color:#f0d38c;vertical-align:middle}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}dt{color:#aaa}dd{margin:0}
 .video{aspect-ratio:16/9;width:100%;border:2px solid #d8dade;background:#000}
@@ -171,4 +171,30 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}dt{c
 @media(prefers-reduced-motion:reduce){#embers{display:none}}
 
 /* mando: se marca el enlace o botón con el foco en la ficha */
-.gp #detail .gpf{outline:2px solid #f0d38c;outline-offset:2px}
+.gp #detail .gpf,.gp #routes .gpf{outline:2px solid #f0d38c;outline-offset:2px}
+
+/* ruta de desbloqueo en la ficha */
+#detail .req{font-size:15px;color:#cfc7b3}
+#detail .unsure{font-size:14px;color:#d9a070}
+#detail .chain{margin:4px 0 0;padding-left:28px;font-size:16px;line-height:1.35}
+#detail .chain li{margin:4px 0}
+#detail .chain small,.rt small{color:#9a958b;font-size:13px}
+#detail .chain .cr,.rt .cr{display:block;font-size:13px;color:#b9a77a}
+#detail .chain li.here>a{color:#f0d38c;font-weight:600}
+.mapbtn{font:400 16px var(--serif);color:#eee;background:none;border:1px solid #8f7a4c;padding:4px 12px;cursor:pointer}
+.mapbtn:hover,#rclose:hover{border-color:#f0d38c}
+/* mapa de rutas: panel como la ficha, más ancho; guías doradas por cada nivel de sangrado */
+#routes{position:fixed;z-index:6;top:0;right:0;bottom:0;width:min(760px,100%);overflow-y:auto;padding:22px 24px 28px;line-height:1.5;color:#e8e2d4;background:linear-gradient(rgba(36,38,41,.98),rgba(24,25,27,.99));border-left:2px solid #6d5a33;box-shadow:-10px 0 30px rgba(0,0,0,.6)}
+#routes h1{margin:0 0 8px;padding:4px 10px;font-size:26px;line-height:1.2;color:#fff}
+#routes .intro{font-size:15px;color:#bdb6a6;margin:4px 0 12px}
+.rt{display:block;padding:5px 8px 5px calc(10px + var(--i)*22px);font-size:16px;line-height:1.3;color:#d9d4c8;text-decoration:none;background:repeating-linear-gradient(90deg,rgba(179,149,86,.45) 0 1px,transparent 1px 22px) 14px 0/calc(var(--i)*22px) 100% no-repeat}
+.rt b{font-weight:400;color:#f1ede4}
+.rt.opt b{font-style:italic;color:#c9c3b6}
+.rt.on{background-color:rgba(179,149,86,.13)}
+.rt.on b{color:#f0d38c}
+.rt.tg{background-color:rgba(240,211,140,.24);box-shadow:inset 3px 0 #f0d38c}
+.rt:hover{background-color:rgba(255,255,255,.07)}
+.rt:focus-visible{outline:2px solid #f0d38c;outline-offset:-2px}
+/* icono del botón X del mando (azul, como en Xbox) */
+.ki.x{border-radius:50%;background:radial-gradient(circle at 40% 35%,#6aa7ea,#1f5fae 72%);color:#fff;font:700 calc(10.5*var(--u))/calc(16*var(--u)) Arial,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 calc(.6*var(--u)) rgba(0,0,0,.6)}
+@media(max-aspect-ratio:1/1){.ki.x{font-size:calc(17*var(--u));line-height:calc(27*var(--u))}#routes,#detail{font-size:17px}}

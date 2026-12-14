@@ -91,6 +91,47 @@ document.addEventListener('keydown',e=>{
  }
  if(used)e.preventDefault();
 });
+/* mapa de rutas: árbol de desbloqueo (/{lang}/rutas.json). La rama más grande sigue en la misma columna
+   y el resto cuelga sangrado debajo de su hoguera, en el orden de la ruta habitual */
+const RO=$('routes');let RD=null,mapFrom=null;
+const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mapOpen=()=>!RO.hidden;
+function mapTarget(){
+ const b=bfs()[bi];if(b&&(focus==='strip'||!$('detail').hidden))return b.dataset.id;
+ return strips[ai]?.querySelector('.bf')?.dataset.id;
+}
+async function openMap(target=mapTarget()){
+ if(!RD){try{RD=await(await fetch(L.routes)).json()}catch{return}}
+ const kids=new Map(),by={};for(const n of RD){by[n.id]=n;if(!kids.has(n.p))kids.set(n.p,[]);kids.get(n.p).push(n)}
+ const size=n=>1+(kids.get(n.id)||[]).reduce((s,c)=>s+size(c),0);
+ const path=new Set();for(let n=target;n;n=by[n]?.p)path.add(n);
+ const rows=[];
+ const walk=(n,ind)=>{rows.push([n,ind]);const ch=[...(kids.get(n.id)||[])];if(!ch.length)return;
+  const main=ch.reduce((a,b)=>size(b)>size(a)?b:a);ch.splice(ch.indexOf(main),1);ch.sort((a,b)=>a.i-b.i).forEach(c=>walk(c,ind+1));walk(main,ind)};
+ (kids.get(null)||[]).forEach(n=>walk(n,0));
+ RO.innerHTML=`<button id="rclose" type="button">${escH(L.close)} ✕</button><h1>${escH(L.map)}</h1><p class="intro">${escH(L.mapIntro)}</p><div class="tree">${rows.map(([n,ind])=>
+  `<a class="rt${path.has(n.id)?' on':''}${n.id===target?' tg':''}${n.o?' opt':''}" href="${n.u}" data-id="${n.id}" style="--i:${ind}"><b>${escH(n.n)}</b> <small>${escH(n.a)}${n.o?' · '+escH(L.optional):''}${n.c==='b'?' · '+escH(L.toConfirm):''}</small>${n.g?`<span class="cr">${escH(n.g)}</span>`:''}</a>`).join('')}</div>`;
+ mapFrom=document.activeElement;RO.hidden=false;
+ const t=RO.querySelector('.rt.tg')||RO.querySelector('.rt');t.scrollIntoView({block:'center'});gpFocus(t);
+}
+function closeMap(){RO.hidden=true;document.querySelector('.gpf')?.classList.remove('gpf');(mapFrom&&document.contains(mapFrom)?mapFrom:T(ai)).focus({preventScroll:true})}
+document.addEventListener('click',e=>{
+ const m=e.target.closest('#mapb,.mapbtn');if(m){e.preventDefault();openMap(m.dataset.map||undefined);return}
+ if(e.target.closest('#rclose')){closeMap();return}
+ const a=e.target.closest('#routes a.rt');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0){e.preventDefault();RO.hidden=true;go(a.href)}
+});
+/* teclado: M abre/cierra el mapa; con el mapa abierto, flechas, Enter y Esc actúan dentro de él */
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;
+ const k=e.key;let used=true;
+ if(mapOpen()){
+  if(k==='Escape'||k==='Backspace'||k==='m'||k==='M')closeMap();
+  else if(k==='ArrowUp'||k==='ArrowDown')detailStep(k==='ArrowUp'?-1:1,RO);
+  else if(k==='Enter'||k===' ')used=false; /* el enlace con el foco se abre solo */
+ }else if(k==='m'||k==='M')openMap();else used=false;
+ if(used){e.preventDefault();e.stopImmediatePropagation()}
+},true);
+
 /* mando (Gamepad API, distribución estándar: Xbox, PlayStation, Switch Pro...)
    cruceta o stick izquierdo: moverse · A: aceptar · B: atrás · LB/RB: área (o hoguera, en la ficha) anterior/siguiente
    stick derecho: desplazar · Y: cargar el vídeo · Start: música · View/Select: idioma */
@@ -98,19 +139,26 @@ const key=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:t
 const gpOn=()=>document.documentElement.classList.add('gp');
 addEventListener('pointerdown',()=>document.documentElement.classList.remove('gp'),true);
 /* en la ficha, arriba/abajo va de enlace en enlace por lo que se ve y, si no hay más, desplaza el texto */
-function detailStep(dir){
- const d=$('detail'),r=d.getBoundingClientRect(),f=[...d.querySelectorAll('a[href],button')].filter(x=>x.offsetParent);
+function detailStep(dir,d=$('detail')){
+ const r=d.getBoundingClientRect(),f=[...d.querySelectorAll('a[href],button')].filter(x=>x.offsetParent);
  const vis=f.filter(x=>{const b=x.getBoundingClientRect();return b.top>=r.top-2&&b.bottom<=r.bottom+2});
  const cur=document.activeElement,n=vis.includes(cur)?f[f.indexOf(cur)+dir]:(dir>0?vis[0]:vis[vis.length-1]);
  if(n&&vis.includes(n))gpFocus(n);else d.scrollBy({top:dir*d.clientHeight*.45,behavior:'smooth'});
 }
 /* el elemento elegido en la ficha se marca con .gpf (no depende de que la ventana tenga el foco) */
 const gpFocus=el=>{document.querySelector('.gpf')?.classList.remove('gpf');if(!el)return;el.focus({preventScroll:true});el.classList.add('gpf')};
-document.addEventListener('focusin',e=>{if($('detail').contains(e.target))gpFocus(e.target)});
-const GP={a:0,b:1,y:3,lb:4,rb:5,view:8,start:9,up:12,down:13,left:14,right:15};
+document.addEventListener('focusin',e=>{if($('detail').contains(e.target)||$('routes').contains(e.target))gpFocus(e.target)});
+const GP={a:0,b:1,x:2,y:3,lb:4,rb:5,view:8,start:9,up:12,down:13,left:14,right:15};
 let prev={},held={},gpLoop=0;
 function press(b){
  gpOn();if(!playing&&!muted)play();
+ if(mapOpen()){
+  if(b==='up'||b==='down')detailStep(b==='up'?-1:1,RO);
+  else if(b==='a'){const x=document.activeElement;if(x&&RO.contains(x))x.click()}
+  else if(b==='b'||b==='x')closeMap();
+  return;
+ }
+ if(b==='x'){openMap();return}
  const open=!$('detail').hidden;
  if(b==='up'||b==='down'){if(open)detailStep(b==='up'?-1:1);else key(b==='up'?'ArrowUp':'ArrowDown')}
  else if(b==='left'||b==='right')key(b==='left'?'ArrowLeft':'ArrowRight');
@@ -132,7 +180,7 @@ function poll(t){
   else if(now[n]&&['up','down','left','right'].includes(n)&&t>=held[n]){press(n);held[n]=t+120}
  }
  prev=now;
- const ry=ax[3]||0;if(Math.abs(ry)>.2){gpOn();($('detail').hidden?$('gridwrap'):$('detail')).scrollBy({top:ry*18})}
+ const ry=ax[3]||0;if(Math.abs(ry)>.2){gpOn();(mapOpen()?RO:$('detail').hidden?$('gridwrap'):$('detail')).scrollBy({top:ry*18})}
  gpLoop=requestAnimationFrame(poll);
 }
 const startGp=()=>{if(!gpLoop)gpLoop=requestAnimationFrame(poll)};
