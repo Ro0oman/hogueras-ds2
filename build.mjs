@@ -80,7 +80,7 @@ function page(l,a,h){
  const crumbs=[[T.site,url(l)],...(a?[[nm(a,l,'area'),url(l,a)]]:[]),...(h?[[nm(h,l,'nombre'),url(l,a,h)]]:[])];
  const ld=`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c[0],item:abs(c[1])}))})}</script>`;
  const tiles=menu.map(x=>`<a class="tile" href="${url(l,x)}" data-id="${x.id}" data-slug="${x.slug[l]}" data-name="${esc(nm(x,l,'area'))}"${img('areas',x.id)?` data-img="${img('areas',x.id)}"`:''}><span class="nm">${esc(nm(x,l,'area'))}</span></a>`).join('');
- const strips=menu.map(x=>`<div class="strip" data-area="${x.slug[l]}" role="list" aria-label="${T.bonfiresOf}: ${esc(nm(x,l,'area'))}"${x===cur?'':' hidden'}>${x.hogueras.map((y,i)=>`<a class="bf" role="listitem" href="${url(l,x,y)}" data-id="${y.id}" data-slug="${y.slug[l]}" data-name="${esc(nm(y,l,'nombre'))}"${(det[y.id]?.imagen?'/'+det[y.id].imagen:img('hogueras',y.id))?` data-img="${esc(det[y.id]?.imagen?'/'+det[y.id].imagen:img('hogueras',y.id))}"`:''}><span class="bn">${esc(nm(y,l,'nombre'))}</span><span class="n">${i+1}</span></a>`).join('')}${'<span class="bf empty" aria-hidden="true"></span>'.repeat(Math.max(0,5-x.hogueras.length))}</div>`).join('');
+ const strips=menu.map(x=>`<div class="strip" data-area="${x.slug[l]}" role="list" aria-label="${T.bonfiresOf}: ${esc(nm(x,l,'area'))}"${x===cur?'':' hidden'}>${x.hogueras.map((y,i)=>`<a class="bf" role="listitem" href="${url(l,x,y)}" data-id="${y.id}" data-slug="${y.slug[l]}" data-name="${esc(nm(y,l,'nombre'))}"${(det[y.id]?.imagen?'/'+det[y.id].imagen:img('hogueras',y.id))?` data-img="${esc(det[y.id]?.imagen?'/'+det[y.id].imagen:img('hogueras',y.id))}"`:''}><span class="bn">${esc(nm(y,l,'nombre'))}</span><span class="n" title="Intensidad">1</span></a>`).join('')}${'<span class="bf empty" aria-hidden="true"></span>'.repeat(Math.max(0,5-x.hogueras.length))}</div>`).join('');
  const langs=LANGS.map(x=>`<a href="${path[x]}" hreflang="${x}" lang="${x}"${x===l?' aria-current="true"':''}>${x.toUpperCase()}</a>`).join('');
  const barTitle=cur.slug[l]&&nm(cur,l,'area');
  const home=areas[1].hogueras[0];
@@ -97,7 +97,7 @@ function page(l,a,h){
  <div class="scroll" aria-hidden="true"><span class="up"></span><span class="th" id="thumb"></span><span class="dn"></span></div>
  <div id="strips">${strips}</div>
 </section>
-<div class="hint"><div id="prompt">${T.selectArea}</div><div><b class="k kD">✥</b>: ${T.select} ${l==='es'?'<b class="k kX">✕</b>':'<b class="k kA">A</b>'}: ${T.done} ${l==='es'?'<b class="k kO">○</b>':'<b class="k kB">B</b>'}: ${T.back}</div></div>
+<div class="hint"><div id="prompt">${T.selectArea}</div><div><i class="ki d" role="img" aria-label="✥"></i>: ${T.select} <i class="ki a" role="img" aria-label="A"></i>: ${T.done} <i class="ki b" role="img" aria-label="B"></i>: ${T.back}</div></div>
 <div class="souls" title="${fmt(T.tagline,{n:total,m:areas.length})}"><i>S</i>${total}</div>
 </main>
 <div class="top"><nav class="langs" aria-label="${T.langLabel}">${langs}</nav><button class="ctl" id="play" aria-pressed="false">${T.play}</button><button class="ctl" id="mute" aria-pressed="false">${T.mute}</button><label class="ctl">${T.loadMusic}<input type="file" id="file" accept="audio/*"></label></div>
