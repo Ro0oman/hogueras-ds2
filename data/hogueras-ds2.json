@@ -1,0 +1,818 @@
+{
+  "juego": "Dark Souls II (incluye Scholar of the First Sin y los 3 DLC)",
+  "generado": "2026-12-14",
+  "total_hogueras": 77,
+  "total_juego_base": 58,
+  "total_dlc": 19,
+  "notas": [
+    "Solo hogueras a las que se puede viajar. Las 4 hogueras primigenias (Loma de los pecadores, Torreón de hierro, Ensenada Piedra brillante Tseldora, Desfiladero negro) no se listan aparte; se indican en la nota de su zona.",
+    "Orden de juego: ruta habitual. DS2 no es lineal: Majula abre cuatro caminos y el orden de zonas cambia según el jugador.",
+    "Scholar of the First Sin no añade ni quita hogueras respecto al original según las fuentes consultadas; cambia enemigos y objetos.",
+    "Zonas sin hoguera propia: Santuario del invierno, Paso del Rey, Trono del querer, Recuerdos de los antiguos.",
+    "Los nombres en español son los de la guía de EliteGuias (localización española del juego). Las entradas con campo 'duda' requieren revisión."
+  ],
+  "fuentes": [
+    "https://darksouls2.wiki.fextralife.com/Bonfire",
+    "https://darksouls2.wikidot.com/bonfires",
+    "https://www.eliteguias.com/guias/d/dksl2/dark-souls-ii-p2.php",
+    "https://www.eliteguias.com/guias/d/dksl2/dark-souls-ii_dlc.php"
+  ],
+  "areas": [
+    {
+      "id": "things-betwixt",
+      "orden": 1,
+      "area_es": "Altar encantado",
+      "area_en": "Things Betwixt",
+      "dlc": null,
+      "nota": "Zona inicial.",
+      "hogueras": [
+        {
+          "id": "things-betwixt--fire-keepers-dwelling",
+          "orden": 1,
+          "nombre_es": "Morada de las guardianas del fuego",
+          "nombre_en": "Fire Keepers' Dwelling"
+        }
+      ]
+    },
+    {
+      "id": "majula",
+      "orden": 2,
+      "area_es": "Majula",
+      "area_en": "Majula",
+      "dlc": null,
+      "nota": "Hub central del juego (música de Majula).",
+      "hogueras": [
+        {
+          "id": "majula--the-far-fire",
+          "orden": 2,
+          "nombre_es": "Fuego lejano",
+          "nombre_en": "The Far Fire"
+        }
+      ]
+    },
+    {
+      "id": "forest-of-fallen-giants",
+      "orden": 3,
+      "area_es": "Bosque de los Gigantes caídos",
+      "area_en": "Forest of Fallen Giants",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "forest-of-fallen-giants--the-crestfallen-s-retreat",
+          "orden": 3,
+          "nombre_es": "La triste retirada",
+          "nombre_en": "The Crestfallen's Retreat"
+        },
+        {
+          "id": "forest-of-fallen-giants--cardinal-tower",
+          "orden": 4,
+          "nombre_es": "Torre del cardenal",
+          "nombre_en": "Cardinal Tower"
+        },
+        {
+          "id": "forest-of-fallen-giants--soldier-s-rest",
+          "orden": 5,
+          "nombre_es": "Descanso del soldado",
+          "nombre_en": "Soldier's Rest"
+        },
+        {
+          "id": "forest-of-fallen-giants--the-place-unbeknownst",
+          "orden": 6,
+          "nombre_es": "Lugar desconocido",
+          "nombre_en": "The Place Unbeknownst"
+        }
+      ]
+    },
+    {
+      "id": "heide-s-tower-of-flame",
+      "orden": 4,
+      "area_es": "Torre de la Llama de Heide",
+      "area_en": "Heide's Tower of Flame",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "heide-s-tower-of-flame--heide-s-ruin",
+          "orden": 7,
+          "nombre_es": "Ruinas de Heide",
+          "nombre_en": "Heide's Ruin"
+        },
+        {
+          "id": "heide-s-tower-of-flame--tower-of-flame",
+          "orden": 8,
+          "nombre_es": "Torre de la Llama",
+          "nombre_en": "Tower of Flame"
+        }
+      ]
+    },
+    {
+      "id": "cathedral-of-blue",
+      "orden": 5,
+      "area_es": "Catedral Azul",
+      "area_en": "Cathedral of Blue",
+      "dlc": null,
+      "nota": "Zona opcional junto a la Torre de Heide.",
+      "hogueras": [
+        {
+          "id": "cathedral-of-blue--the-blue-cathedral",
+          "orden": 9,
+          "nombre_es": "Catedral Azul",
+          "nombre_en": "The Blue Cathedral"
+        }
+      ]
+    },
+    {
+      "id": "no-man-s-wharf",
+      "orden": 6,
+      "area_es": "Muelle de nadie",
+      "area_en": "No-man's Wharf",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "no-man-s-wharf--unseen-path-to-heide",
+          "orden": 10,
+          "nombre_es": "Senda invisible a Heide",
+          "nombre_en": "Unseen Path to Heide"
+        }
+      ]
+    },
+    {
+      "id": "the-lost-bastille",
+      "orden": 7,
+      "area_es": "Fortaleza perdida",
+      "area_en": "The Lost Bastille",
+      "dlc": null,
+      "nota": "Se puede entrar por el Muelle de nadie o por el Bosque (tras el Perseguidor).",
+      "hogueras": [
+        {
+          "id": "the-lost-bastille--exile-holding-cells",
+          "orden": 11,
+          "nombre_es": "Calabozo del exilio",
+          "nombre_en": "Exile Holding Cells"
+        },
+        {
+          "id": "the-lost-bastille--mcduff-s-workshop",
+          "orden": 12,
+          "nombre_es": "Taller de McDuff",
+          "nombre_en": "McDuff's Workshop"
+        },
+        {
+          "id": "the-lost-bastille--servants-quarters",
+          "orden": 13,
+          "nombre_es": "Habitaciones de los siervos",
+          "nombre_en": "Servants' Quarters",
+          "duda": "La guía española también la escribe 'Habitaciones de los sirvientes'."
+        },
+        {
+          "id": "the-lost-bastille--straid-s-cell",
+          "orden": 14,
+          "nombre_es": "Celda de Straid",
+          "nombre_en": "Straid's Cell"
+        },
+        {
+          "id": "the-lost-bastille--the-tower-apart",
+          "orden": 15,
+          "nombre_es": "La torre solitaria",
+          "nombre_en": "The Tower Apart",
+          "duda": "Se alcanza normalmente desde el Bosque de los Gigantes caídos (vía el águila del Perseguidor), por eso su orden depende de la ruta."
+        }
+      ]
+    },
+    {
+      "id": "belfry-luna",
+      "orden": 8,
+      "area_es": "Campanario Luna",
+      "area_en": "Belfry Luna",
+      "dlc": null,
+      "nota": "Zona opcional (pacto de las Campanas).",
+      "hogueras": [
+        {
+          "id": "belfry-luna--upper-ramparts",
+          "orden": 16,
+          "nombre_es": "Defensas superiores",
+          "nombre_en": "Upper Ramparts"
+        }
+      ]
+    },
+    {
+      "id": "sinner-s-rise",
+      "orden": 9,
+      "area_es": "Loma de los pecadores",
+      "area_en": "Sinner's Rise",
+      "dlc": null,
+      "nota": "Contiene una hoguera primigenia (Pecador Perdido).",
+      "hogueras": [
+        {
+          "id": "sinner-s-rise--the-saltfort",
+          "orden": 17,
+          "nombre_es": "Fuerte salino",
+          "nombre_en": "The Saltfort"
+        }
+      ]
+    },
+    {
+      "id": "huntsman-s-copse",
+      "orden": 10,
+      "area_es": "Arboleda del cazador",
+      "area_en": "Huntsman's Copse",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "huntsman-s-copse--undead-refuge",
+          "orden": 18,
+          "nombre_es": "Refugio de no muertos",
+          "nombre_en": "Undead Refuge"
+        },
+        {
+          "id": "huntsman-s-copse--bridge-approach",
+          "orden": 19,
+          "nombre_es": "Aproximación al puente",
+          "nombre_en": "Bridge Approach"
+        },
+        {
+          "id": "huntsman-s-copse--undead-lockaway",
+          "orden": 20,
+          "nombre_es": "Confinamiento de no muertos",
+          "nombre_en": "Undead Lockaway"
+        }
+      ]
+    },
+    {
+      "id": "undead-purgatory",
+      "orden": 11,
+      "area_es": "Purgatorio de no muertos",
+      "area_en": "Undead Purgatory",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "undead-purgatory--undead-purgatory",
+          "orden": 21,
+          "nombre_es": "Purgatorio de no muertos",
+          "nombre_en": "Undead Purgatory"
+        }
+      ]
+    },
+    {
+      "id": "harvest-valley",
+      "orden": 12,
+      "area_es": "Valle de la cosecha",
+      "area_en": "Harvest Valley",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "harvest-valley--poison-pool",
+          "orden": 22,
+          "nombre_es": "Charca ponzoñosa",
+          "nombre_en": "Poison Pool"
+        },
+        {
+          "id": "harvest-valley--the-mines",
+          "orden": 23,
+          "nombre_es": "Minas",
+          "nombre_en": "The Mines"
+        }
+      ]
+    },
+    {
+      "id": "earthen-peak",
+      "orden": 13,
+      "area_es": "Pico terrenal",
+      "area_en": "Earthen Peak",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "earthen-peak--lower-earthen-peak",
+          "orden": 24,
+          "nombre_es": "Pico terrenal inferior",
+          "nombre_en": "Lower Earthen Peak"
+        },
+        {
+          "id": "earthen-peak--central-earthen-peak",
+          "orden": 25,
+          "nombre_es": "Pico terrenal central",
+          "nombre_en": "Central Earthen Peak"
+        },
+        {
+          "id": "earthen-peak--upper-earthen-peak",
+          "orden": 26,
+          "nombre_es": "Pico terrenal superior",
+          "nombre_en": "Upper Earthen Peak"
+        }
+      ]
+    },
+    {
+      "id": "iron-keep",
+      "orden": 14,
+      "area_es": "Torreón de hierro",
+      "area_en": "Iron Keep",
+      "dlc": null,
+      "nota": "Contiene una hoguera primigenia (Viejo Rey de Hierro).",
+      "hogueras": [
+        {
+          "id": "iron-keep--threshold-bridge",
+          "orden": 27,
+          "nombre_es": "Puente del umbral",
+          "nombre_en": "Threshold Bridge"
+        },
+        {
+          "id": "iron-keep--ironhearth-hall",
+          "orden": 28,
+          "nombre_es": "Salón del Corazón de hierro",
+          "nombre_en": "Ironhearth Hall",
+          "duda": "Wikidot la escribe 'Ironheart Hall'; Fextralife 'Ironhearth Hall'."
+        },
+        {
+          "id": "iron-keep--eygil-s-idol",
+          "orden": 29,
+          "nombre_es": "Ídolo de Eygil",
+          "nombre_en": "Eygil's Idol"
+        }
+      ]
+    },
+    {
+      "id": "belfry-sol",
+      "orden": 15,
+      "area_es": "Campanario Sol",
+      "area_en": "Belfry Sol",
+      "dlc": null,
+      "nota": "Zona opcional; la hoguera está físicamente en el Torreón de hierro.",
+      "hogueras": [
+        {
+          "id": "belfry-sol--belfry-sol-approach",
+          "orden": 30,
+          "nombre_es": "Aproximación al Campanario Sol",
+          "nombre_en": "Belfry Sol Approach",
+          "duda": "Fextralife la agrupa en Belfry Sol; la guía española la recorre dentro del Torreón de hierro."
+        }
+      ]
+    },
+    {
+      "id": "shaded-woods",
+      "orden": 16,
+      "area_es": "Bosques sombríos",
+      "area_en": "Shaded Woods",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "shaded-woods--ruined-fork-road",
+          "orden": 31,
+          "nombre_es": "Bifurcación en ruinas",
+          "nombre_en": "Ruined Fork Road"
+        },
+        {
+          "id": "shaded-woods--shaded-ruins",
+          "orden": 32,
+          "nombre_es": "Ruinas sombrías",
+          "nombre_en": "Shaded Ruins"
+        },
+        {
+          "id": "shaded-woods--old-akelarre",
+          "orden": 33,
+          "nombre_es": "Antiguo aquelarre",
+          "nombre_en": "Old Akelarre",
+          "duda": "Orden dentro del área no confirmado; la guía española la nombra primero."
+        }
+      ]
+    },
+    {
+      "id": "doors-of-pharros",
+      "orden": 17,
+      "area_es": "Puertas de Pharros",
+      "area_en": "Doors of Pharros",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "doors-of-pharros--gyrm-s-respite",
+          "orden": 34,
+          "nombre_es": "Tregua de Gyrm",
+          "nombre_en": "Gyrm's Respite"
+        },
+        {
+          "id": "doors-of-pharros--ordeal-s-end",
+          "orden": 35,
+          "nombre_es": "Fin del suplicio",
+          "nombre_en": "Ordeal's End"
+        }
+      ]
+    },
+    {
+      "id": "brightstone-cove-tseldora",
+      "orden": 18,
+      "area_es": "Ensenada Piedra brillante Tseldora",
+      "area_en": "Brightstone Cove Tseldora",
+      "dlc": null,
+      "nota": "Contiene una hoguera primigenia (Duquesa Freja).",
+      "hogueras": [
+        {
+          "id": "brightstone-cove-tseldora--royal-army-campsite",
+          "orden": 36,
+          "nombre_es": "Campamento del ejército real",
+          "nombre_en": "Royal Army Campsite"
+        },
+        {
+          "id": "brightstone-cove-tseldora--chapel-threshold",
+          "orden": 37,
+          "nombre_es": "Umbral de la capilla",
+          "nombre_en": "Chapel Threshold"
+        },
+        {
+          "id": "brightstone-cove-tseldora--lower-brightstone-cove",
+          "orden": 38,
+          "nombre_es": "Ensenada Piedra brillante inferior",
+          "nombre_en": "Lower Brightstone Cove"
+        }
+      ]
+    },
+    {
+      "id": "grave-of-saints",
+      "orden": 19,
+      "area_es": "Sepultura de santos",
+      "area_en": "Grave of Saints",
+      "dlc": null,
+      "nota": "Se baja desde el pozo de Majula; orden respecto a La Alcantarilla según la ruta.",
+      "hogueras": [
+        {
+          "id": "grave-of-saints--harval-s-resting-place",
+          "orden": 39,
+          "nombre_es": "Lugar de descanso de Harval",
+          "nombre_en": "Harval's Resting Place"
+        },
+        {
+          "id": "grave-of-saints--grave-entrance",
+          "orden": 40,
+          "nombre_es": "Entrada a la tumba",
+          "nombre_en": "Grave Entrance",
+          "duda": "Orden entre las dos hogueras de esta zona no confirmado."
+        }
+      ]
+    },
+    {
+      "id": "the-gutter",
+      "orden": 20,
+      "area_es": "Alcantarilla",
+      "area_en": "The Gutter",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "the-gutter--upper-gutter",
+          "orden": 41,
+          "nombre_es": "Alcantarilla superior",
+          "nombre_en": "Upper Gutter"
+        },
+        {
+          "id": "the-gutter--central-gutter",
+          "orden": 42,
+          "nombre_es": "Alcantarilla central",
+          "nombre_en": "Central Gutter"
+        }
+      ]
+    },
+    {
+      "id": "black-gulch",
+      "orden": 21,
+      "area_es": "Desfiladero negro",
+      "area_en": "Black Gulch",
+      "dlc": null,
+      "nota": "Contiene una hoguera primigenia (El Podrido).",
+      "hogueras": [
+        {
+          "id": "black-gulch--black-gulch-mouth",
+          "orden": 43,
+          "nombre_es": "Boca del Desfiladero negro",
+          "nombre_en": "Black Gulch Mouth"
+        },
+        {
+          "id": "black-gulch--hidden-chamber",
+          "orden": 44,
+          "nombre_es": "Cámara oculta",
+          "nombre_en": "Hidden Chamber"
+        }
+      ]
+    },
+    {
+      "id": "drangleic-castle",
+      "orden": 22,
+      "area_es": "Castillo de Drangleic",
+      "area_en": "Drangleic Castle",
+      "dlc": null,
+      "nota": "Se llega tras el Santuario del invierno (que no tiene hoguera).",
+      "hogueras": [
+        {
+          "id": "drangleic-castle--king-s-gate",
+          "orden": 45,
+          "nombre_es": "Puerta del Rey",
+          "nombre_en": "King's Gate"
+        },
+        {
+          "id": "drangleic-castle--under-castle-drangleic",
+          "orden": 46,
+          "nombre_es": "Castillo de Drangleic inferior",
+          "nombre_en": "Under Castle Drangleic"
+        },
+        {
+          "id": "drangleic-castle--forgotten-chamber",
+          "orden": 47,
+          "nombre_es": "Cámara olvidada",
+          "nombre_en": "Forgotten Chamber"
+        },
+        {
+          "id": "drangleic-castle--central-castle-drangleic",
+          "orden": 48,
+          "nombre_es": "Castillo de Drangleic central",
+          "nombre_en": "Central Castle Drangleic",
+          "duda": "Orden exacto de las dos últimas hogueras del castillo no confirmado."
+        }
+      ]
+    },
+    {
+      "id": "shrine-of-amana",
+      "orden": 23,
+      "area_es": "Santuario de Amana",
+      "area_en": "Shrine of Amana",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "shrine-of-amana--tower-of-prayer",
+          "orden": 49,
+          "nombre_es": "Torre de oración",
+          "nombre_en": "Tower of Prayer",
+          "duda": "Mismo nombre inglés que una hoguera de Shulva (DLC)."
+        },
+        {
+          "id": "shrine-of-amana--crumbled-ruins",
+          "orden": 50,
+          "nombre_es": "Ruinas",
+          "nombre_en": "Crumbled Ruins",
+          "duda": "La guía española solo la llama 'Ruinas'; puede que el nombre completo en el juego sea más largo."
+        },
+        {
+          "id": "shrine-of-amana--rhoy-s-resting-place",
+          "orden": 51,
+          "nombre_es": "Lugar de descanso de Rhoy",
+          "nombre_en": "Rhoy's Resting Place"
+        },
+        {
+          "id": "shrine-of-amana--rise-of-the-dead",
+          "orden": 52,
+          "nombre_es": "Loma de los muertos",
+          "nombre_en": "Rise of the Dead"
+        }
+      ]
+    },
+    {
+      "id": "undead-crypt",
+      "orden": 24,
+      "area_es": "Cripta de los no muertos",
+      "area_en": "Undead Crypt",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "undead-crypt--undead-crypt-entrance",
+          "orden": 53,
+          "nombre_es": "Entrada a la Cripta de los no muertos",
+          "nombre_en": "Undead Crypt Entrance"
+        },
+        {
+          "id": "undead-crypt--undead-ditch",
+          "orden": 54,
+          "nombre_es": "Zanja de los no muertos",
+          "nombre_en": "Undead Ditch"
+        }
+      ]
+    },
+    {
+      "id": "aldia-s-keep",
+      "orden": 25,
+      "area_es": "Torreón de Aldia",
+      "area_en": "Aldia's Keep",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "aldia-s-keep--foregarden",
+          "orden": 55,
+          "nombre_es": "Jardín delantero",
+          "nombre_en": "Foregarden"
+        },
+        {
+          "id": "aldia-s-keep--ritual-site",
+          "orden": 56,
+          "nombre_es": "Emplazamiento ceremonial",
+          "nombre_en": "Ritual Site"
+        }
+      ]
+    },
+    {
+      "id": "dragon-aerie",
+      "orden": 26,
+      "area_es": "Atalaya del dragón",
+      "area_en": "Dragon Aerie",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "dragon-aerie--dragon-aerie",
+          "orden": 57,
+          "nombre_es": "Atalaya del dragón",
+          "nombre_en": "Dragon Aerie"
+        }
+      ]
+    },
+    {
+      "id": "dragon-shrine",
+      "orden": 27,
+      "area_es": "Santuario del dragón",
+      "area_en": "Dragon Shrine",
+      "dlc": null,
+      "hogueras": [
+        {
+          "id": "dragon-shrine--shrine-entrance",
+          "orden": 58,
+          "nombre_es": "Entrada al santuario",
+          "nombre_en": "Shrine Entrance"
+        }
+      ]
+    },
+    {
+      "id": "shulva-sanctum-city",
+      "orden": 28,
+      "area_es": "Shulva, Ciudad Santuario",
+      "area_en": "Shulva, Sanctum City",
+      "dlc": "Crown of the Sunken King",
+      "nota": "DLC 1. Acceso desde el Desfiladero negro.",
+      "hogueras": [
+        {
+          "id": "shulva-sanctum-city--sanctum-walk",
+          "orden": 59,
+          "nombre_es": "Paseo del santuario",
+          "nombre_en": "Sanctum Walk"
+        },
+        {
+          "id": "shulva-sanctum-city--tower-of-prayer",
+          "orden": 60,
+          "nombre_es": "Torre de la oración",
+          "nombre_en": "Tower of Prayer"
+        },
+        {
+          "id": "shulva-sanctum-city--priestess-chamber",
+          "orden": 61,
+          "nombre_es": "Cámara de la sacerdotisa",
+          "nombre_en": "Priestess' Chamber",
+          "duda": "Nombre español no encontrado en la fuente; traducción propuesta."
+        }
+      ]
+    },
+    {
+      "id": "dragon-s-sanctum",
+      "orden": 29,
+      "area_es": "Gran Santuario del Dragón",
+      "area_en": "Dragon's Sanctum",
+      "dlc": "Crown of the Sunken King",
+      "hogueras": [
+        {
+          "id": "dragon-s-sanctum--hidden-sanctum-chamber",
+          "orden": 62,
+          "nombre_es": "Cámara oculta del santuario",
+          "nombre_en": "Hidden Sanctum Chamber"
+        },
+        {
+          "id": "dragon-s-sanctum--lair-of-the-imperfect",
+          "orden": 63,
+          "nombre_es": "Guarida del Imperfecto",
+          "nombre_en": "Lair of the Imperfect"
+        },
+        {
+          "id": "dragon-s-sanctum--sanctum-interior",
+          "orden": 64,
+          "nombre_es": "Interior del santuario",
+          "nombre_en": "Sanctum Interior"
+        }
+      ]
+    },
+    {
+      "id": "dragon-s-rest",
+      "orden": 30,
+      "area_es": "Descanso del Dragón",
+      "area_en": "Dragon's Rest",
+      "dlc": "Crown of the Sunken King",
+      "hogueras": [
+        {
+          "id": "dragon-s-rest--sanctum-nadir",
+          "orden": 65,
+          "nombre_es": "Nadir del santuario",
+          "nombre_en": "Sanctum Nadir"
+        }
+      ]
+    },
+    {
+      "id": "brume-tower",
+      "orden": 31,
+      "area_es": "Torre de Bruma",
+      "area_en": "Brume Tower",
+      "dlc": "Crown of the Old Iron King",
+      "nota": "DLC 2. Acceso desde el Torreón de hierro.",
+      "hogueras": [
+        {
+          "id": "brume-tower--throne-floor",
+          "orden": 66,
+          "nombre_es": "Planta del trono",
+          "nombre_en": "Throne Floor"
+        },
+        {
+          "id": "brume-tower--upper-floor",
+          "orden": 67,
+          "nombre_es": "Planta superior",
+          "nombre_en": "Upper Floor"
+        },
+        {
+          "id": "brume-tower--foyer",
+          "orden": 68,
+          "nombre_es": "Vestíbulo",
+          "nombre_en": "Foyer"
+        },
+        {
+          "id": "brume-tower--lowermost-floor",
+          "orden": 69,
+          "nombre_es": "Planta inferior",
+          "nombre_en": "Lowermost Floor"
+        },
+        {
+          "id": "brume-tower--the-smelter-throne",
+          "orden": 70,
+          "nombre_es": "El trono de Fundición",
+          "nombre_en": "The Smelter Throne",
+          "duda": "Orden de las hogueras de la Torre de Bruma según el recorrido de la guía española; la torre no es lineal."
+        }
+      ]
+    },
+    {
+      "id": "iron-passage",
+      "orden": 32,
+      "area_es": "Paso de hierro",
+      "area_en": "Iron Passage",
+      "dlc": "Crown of the Old Iron King",
+      "nota": "Zona opcional desde la Torre de Bruma.",
+      "hogueras": [
+        {
+          "id": "iron-passage--iron-hallway-entrance",
+          "orden": 71,
+          "nombre_es": "Entrada del corredor de hierro",
+          "nombre_en": "Iron Hallway Entrance"
+        }
+      ]
+    },
+    {
+      "id": "frozen-eleum-loyce",
+      "orden": 33,
+      "area_es": "Eleum Loyce congelado",
+      "area_en": "Frozen Eleum Loyce",
+      "dlc": "Crown of the Ivory King",
+      "nota": "DLC 3. Acceso desde el Santuario del invierno.",
+      "hogueras": [
+        {
+          "id": "frozen-eleum-loyce--outer-wall",
+          "orden": 72,
+          "nombre_es": "Muro exterior",
+          "nombre_en": "Outer Wall",
+          "duda": "Nombre español no encontrado en la fuente; traducción propuesta (por analogía con 'Muro interior')."
+        },
+        {
+          "id": "frozen-eleum-loyce--abandoned-dwelling",
+          "orden": 73,
+          "nombre_es": "Morada abandonada",
+          "nombre_en": "Abandoned Dwelling"
+        },
+        {
+          "id": "frozen-eleum-loyce--expulsion-chamber",
+          "orden": 74,
+          "nombre_es": "Cámara de expulsión",
+          "nombre_en": "Expulsion Chamber"
+        },
+        {
+          "id": "frozen-eleum-loyce--inner-wall",
+          "orden": 75,
+          "nombre_es": "Muro interior",
+          "nombre_en": "Inner Wall"
+        },
+        {
+          "id": "frozen-eleum-loyce--lower-garrison",
+          "orden": 76,
+          "nombre_es": "Guarnición inferior",
+          "nombre_en": "Lower Garrison"
+        }
+      ]
+    },
+    {
+      "id": "grand-cathedral",
+      "orden": 34,
+      "area_es": "Gran Catedral",
+      "area_en": "Grand Cathedral",
+      "dlc": "Crown of the Ivory King",
+      "hogueras": [
+        {
+          "id": "grand-cathedral--grand-cathedral",
+          "orden": 77,
+          "nombre_es": "Gran Catedral",
+          "nombre_en": "Grand Cathedral"
+        }
+      ]
+    }
+  ]
+}

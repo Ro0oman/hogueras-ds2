@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hogueras de Drangleic</title>
+<meta name="claude:search" content="Menú interactivo de viaje entre hogueras inspirado en Dark Souls II. Se elige un área en una rejilla de losas oscuras y se recorre la tira de hogueras de esa área, con selección en ámbar. Panel de piedra semitransparente sobre un fondo cálido con brasas, tipografía serif y música de fondo opcional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--amber:#e0a24a;--amber2:#f6c77a;--ink:#e8e2d4;--dim:#9a9184;--edge:#5a5248}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:17px/1.5 "Cormorant Garamond",Georgia,serif;overflow:hidden;background:#1a0f07}
+#bg{position:fixed;inset:0;z-index:0;
+ background:
+  radial-gradient(60% 55% at 50% 92%,rgba(255,150,50,.55),transparent 70%),
+  radial-gradient(40% 70% at 8% 40%,rgba(180,105,45,.55),transparent 70%),
+  radial-gradient(40% 70% at 92% 40%,rgba(150,85,35,.5),transparent 70%),
+  linear-gradient(90deg,rgba(0,0,0,.45) 0 4%,transparent 4% 13%,rgba(0,0,0,.4) 13% 15%,transparent 15% 85%,rgba(0,0,0,.4) 85% 87%,transparent 87% 96%,rgba(0,0,0,.45) 96%),repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 2px,transparent 2px 140px),
+  repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 70px),
+  linear-gradient(#3a220f,#5b3517 55%,#2a160a);
+ filter:blur(6px) saturate(1.1);transform:scale(1.05)}
+#embers{position:fixed;inset:0;z-index:1;pointer-events:none}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(0,0,0,.7))}
+main{position:relative;z-index:2;height:100%;display:grid;place-items:center;padding:16px}
+.panel{width:min(1240px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;gap:8px;padding:18px 22px 16px;
+ background:linear-gradient(rgba(20,18,16,.66),rgba(14,13,12,.74));backdrop-filter:blur(2px);border:1px solid #2b2621;
+ box-shadow:0 0 0 3px rgba(0,0,0,.6),0 0 0 4px #6b6052,0 0 0 9px rgba(25,22,19,.9),0 0 0 10px #4a4239,0 30px 80px rgba(0,0,0,.7);
+ position:relative}
+.panel::before{content:"";position:absolute;left:50%;top:-14px;width:120px;height:18px;transform:translateX(-50%);
+ background:radial-gradient(ellipse at center,#8d8170 0 30%,transparent 32%),linear-gradient(90deg,transparent,#6b6052 20%,#a89a85 50%,#6b6052 80%,transparent);
+ -webkit-mask:linear-gradient(#000,#000);clip-path:polygon(0 50%,15% 20%,35% 40%,50% 0,65% 40%,85% 20%,100% 50%,85% 80%,65% 60%,50% 100%,35% 60%,15% 80%)}
+.bar{padding:6px 14px;background:linear-gradient(90deg,rgba(70,82,95,.55),rgba(40,46,54,.35) 60%,rgba(70,82,95,.4));border:1px solid #556170;box-shadow:inset 0 0 12px rgba(0,0,0,.6)}
+h1{margin:0;font:600 clamp(22px,3vw,34px)/1.1 Cinzel,serif;letter-spacing:.02em;color:#f1ece2;text-shadow:0 1px 2px #000}
+.sub{font:400 clamp(16px,2vw,22px)/1.2 Cinzel,serif;padding:4px 22px;background:rgba(40,40,40,.55);border:1px solid #333;color:#d9d2c4;min-height:1.9em}
+.gridwrap{position:relative;overflow-y:auto;scroll-snap-type:y mandatory;padding:4px 14px 4px 2px;max-height:min(52vh,470px);scrollbar-width:thin;scrollbar-color:#a06a2c #1a1714}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{scroll-snap-align:start;aspect-ratio:16/9;position:relative;cursor:pointer;border:2px solid #3b3631;background:#111 center/cover;padding:0;
+ box-shadow:inset 0 0 0 1px #000,0 2px 6px #000;transition:filter .2s,border-color .2s;outline:none}
+.tile:hover{filter:brightness(1.25)}
+.tile.sel{border-color:var(--amber);box-shadow:0 0 0 1px #000,0 0 18px rgba(224,162,74,.65),inset 0 0 40px rgba(224,162,74,.55)}
+.tile.sel::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,rgba(70,90,120,.25),rgba(214,150,70,.55));mix-blend-mode:screen}
+.tile .nm{position:absolute;left:8px;right:8px;bottom:6px;font:400 14px/1.2 Cinzel,serif;color:#d8cfbf;text-shadow:0 1px 3px #000;text-align:left;opacity:.0;transition:opacity .2s}
+.tile:hover .nm,.tile.sel .nm,.tile:focus-visible .nm{opacity:1}
+.tile:focus-visible{border-color:var(--amber2)}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 4px;border-top:1px solid #2c2824;scrollbar-width:thin;scrollbar-color:#a06a2c #1a1714}
+.bf{flex:0 0 clamp(130px,18%,220px);scroll-snap-align:start;aspect-ratio:16/8;position:relative;cursor:pointer;border:2px solid #2e2a26;background:#222 center/cover;padding:0;outline:none;transition:filter .2s,border-color .2s}
+.bf:hover{filter:brightness(1.2)}
+.bf.sel{border-color:var(--amber);box-shadow:0 0 14px rgba(224,162,74,.6)}
+.bf:focus-visible{border-color:var(--amber2)}
+.bf .n{position:absolute;right:8px;bottom:2px;font:400 22px Cinzel,serif;color:#eee;text-shadow:0 1px 3px #000}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:2px}
+.hint{font:400 clamp(15px,1.8vw,21px)/1.35 Cinzel,serif;color:#e6dfd2;text-shadow:0 1px 3px #000}
+.hint b{font-weight:400;display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;font-size:.8em;margin-right:2px;color:#fff;vertical-align:.08em}
+.kA{background:#2f7d32}.kB{background:#a3262c}.kD{background:#555}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button.ctl,label.ctl{font:400 15px Cinzel,serif;color:var(--ink);background:linear-gradient(#2c2925,#1a1815);border:1px solid #6b6052;padding:8px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button.ctl:hover,label.ctl:hover{border-color:var(--amber)}
+button.ctl:focus-visible,label.ctl:focus-within{outline:2px solid var(--amber2);outline-offset:2px}
+.ctl[aria-pressed=true]{border-color:var(--amber);color:var(--amber2)}
+.ctl input{position:absolute;opacity:0;width:1px;height:1px}
+.note{font-size:13px;color:var(--dim)}
+.travel{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#000;opacity:0;pointer-events:none;transition:opacity .6s}
+.travel.on{opacity:1;pointer-events:auto}
+.travel p{font:400 clamp(24px,4vw,44px) Cinzel,serif;color:#e9e1d1;text-align:center;margin:0 16px}
+.travel small{display:block;font-size:.45em;color:var(--dim);margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#embers{display:none}}
+</style>
+</head>
+<body>
+<div id="bg"></div><canvas id="embers"></canvas><div class="vignette"></div>
+<main>
+ <section class="panel" aria-label="Menú de viaje">
+  <div class="bar"><h1 id="area">Majula</h1></div>
+  <div class="sub" id="bonfire">???</div>
+  <div class="gridwrap" id="gw"><div class="grid" id="grid" role="listbox" aria-label="Áreas"></div></div>
+  <div class="strip" id="strip" role="listbox" aria-label="Hogueras del área"></div>
+  <div class="foot">
+   <div class="hint"><div id="prompt">Select area to travel to</div>
+    <div><b class="kD">✥</b>:Select <b class="kA">A</b>:Done <b class="kB">B</b>:Back</div></div>
+   <div class="controls">
+    <button class="ctl" id="play" aria-pressed="false">♪ Reproducir</button>
+    <button class="ctl" id="mute" aria-pressed="false">Silenciar</button>
+    <label class="ctl">Cargar música…<input type="file" id="file" accept="audio/*"></label>
+   </div>
+  </div>
+  <div class="note" id="note">77 hogueras en 34 áreas, juego base y DLC. Música: Majula, en bucle.</div>
+ </section>
+</main>
+<div class="travel" id="travel" aria-live="polite"><p id="tmsg"></p></div>
+<audio id="aud" loop preload="auto"></audio>
+<script>
+{
+const FALLBACK=[{"id": "things-betwixt", "orden": 1, "area_es": "Altar encantado", "area_en": "Things Betwixt", "dlc": null, "nota": "Zona inicial.", "hogueras": [{"id": "things-betwixt--fire-keepers-dwelling", "orden": 1, "nombre_es": "Morada de las guardianas del fuego", "nombre_en": "Fire Keepers' Dwelling"}]}, {"id": "majula", "orden": 2, "area_es": "Majula", "area_en": "Majula", "dlc": null, "nota": "Hub central del juego (música de Majula).", "hogueras": [{"id": "majula--the-far-fire", "orden": 2, "nombre_es": "Fuego lejano", "nombre_en": "The Far Fire"}]}, {"id": "forest-of-fallen-giants", "orden": 3, "area_es": "Bosque de los Gigantes caídos", "area_en": "Forest of Fallen Giants", "dlc": null, "hogueras": [{"id": "forest-of-fallen-giants--the-crestfallen-s-retreat", "orden": 3, "nombre_es": "La triste retirada", "nombre_en": "The Crestfallen's Retreat"}, {"id": "forest-of-fallen-giants--cardinal-tower", "orden": 4, "nombre_es": "Torre del cardenal", "nombre_en": "Cardinal Tower"}, {"id": "forest-of-fallen-giants--soldier-s-rest", "orden": 5, "nombre_es": "Descanso del soldado", "nombre_en": "Soldier's Rest"}, {"id": "forest-of-fallen-giants--the-place-unbeknownst", "orden": 6, "nombre_es": "Lugar desconocido", "nombre_en": "The Place Unbeknownst"}]}, {"id": "heide-s-tower-of-flame", "orden": 4, "area_es": "Torre de la Llama de Heide", "area_en": "Heide's Tower of Flame", "dlc": null, "hogueras": [{"id": "heide-s-tower-of-flame--heide-s-ruin", "orden": 7, "nombre_es": "Ruinas de Heide", "nombre_en": "Heide's Ruin"}, {"id": "heide-s-tower-of-flame--tower-of-flame", "orden": 8, "nombre_es": "Torre de la Llama", "nombre_en": "Tower of Flame"}]}, {"id": "cathedral-of-blue", "orden": 5, "area_es": "Catedral Azul", "area_en": "Cathedral of Blue", "dlc": null, "nota": "Zona opcional junto a la Torre de Heide.", "hogueras": [{"id": "cathedral-of-blue--the-blue-cathedral", "orden": 9, "nombre_es": "Catedral Azul", "nombre_en": "The Blue Cathedral"}]}, {"id": "no-man-s-wharf", "orden": 6, "area_es": "Muelle de nadie", "area_en": "No-man's Wharf", "dlc": null, "hogueras": [{"id": "no-man-s-wharf--unseen-path-to-heide", "orden": 10, "nombre_es": "Senda invisible a Heide", "nombre_en": "Unseen Path to Heide"}]}, {"id": "the-lost-bastille", "orden": 7, "area_es": "Fortaleza perdida", "area_en": "The Lost Bastille", "dlc": null, "nota": "Se puede entrar por el Muelle de nadie o por el Bosque (tras el Perseguidor).", "hogueras": [{"id": "the-lost-bastille--exile-holding-cells", "orden": 11, "nombre_es": "Calabozo del exilio", "nombre_en": "Exile Holding Cells"}, {"id": "the-lost-bastille--mcduff-s-workshop", "orden": 12, "nombre_es": "Taller de McDuff", "nombre_en": "McDuff's Workshop"}, {"id": "the-lost-bastille--servants-quarters", "orden": 13, "nombre_es": "Habitaciones de los siervos", "nombre_en": "Servants' Quarters", "duda": "La guía española también la escribe 'Habitaciones de los sirvientes'."}, {"id": "the-lost-bastille--straid-s-cell", "orden": 14, "nombre_es": "Celda de Straid", "nombre_en": "Straid's Cell"}, {"id": "the-lost-bastille--the-tower-apart", "orden": 15, "nombre_es": "La torre solitaria", "nombre_en": "The Tower Apart", "duda": "Se alcanza normalmente desde el Bosque de los Gigantes caídos (vía el águila del Perseguidor), por eso su orden depende de la ruta."}]}, {"id": "belfry-luna", "orden": 8, "area_es": "Campanario Luna", "area_en": "Belfry Luna", "dlc": null, "nota": "Zona opcional (pacto de las Campanas).", "hogueras": [{"id": "belfry-luna--upper-ramparts", "orden": 16, "nombre_es": "Defensas superiores", "nombre_en": "Upper Ramparts"}]}, {"id": "sinner-s-rise", "orden": 9, "area_es": "Loma de los pecadores", "area_en": "Sinner's Rise", "dlc": null, "nota": "Contiene una hoguera primigenia (Pecador Perdido).", "hogueras": [{"id": "sinner-s-rise--the-saltfort", "orden": 17, "nombre_es": "Fuerte salino", "nombre_en": "The Saltfort"}]}, {"id": "huntsman-s-copse", "orden": 10, "area_es": "Arboleda del cazador", "area_en": "Huntsman's Copse", "dlc": null, "hogueras": [{"id": "huntsman-s-copse--undead-refuge", "orden": 18, "nombre_es": "Refugio de no muertos", "nombre_en": "Undead Refuge"}, {"id": "huntsman-s-copse--bridge-approach", "orden": 19, "nombre_es": "Aproximación al puente", "nombre_en": "Bridge Approach"}, {"id": "huntsman-s-copse--undead-lockaway", "orden": 20, "nombre_es": "Confinamiento de no muertos", "nombre_en": "Undead Lockaway"}]}, {"id": "undead-purgatory", "orden": 11, "area_es": "Purgatorio de no muertos", "area_en": "Undead Purgatory", "dlc": null, "hogueras": [{"id": "undead-purgatory--undead-purgatory", "orden": 21, "nombre_es": "Purgatorio de no muertos", "nombre_en": "Undead Purgatory"}]}, {"id": "harvest-valley", "orden": 12, "area_es": "Valle de la cosecha", "area_en": "Harvest Valley", "dlc": null, "hogueras": [{"id": "harvest-valley--poison-pool", "orden": 22, "nombre_es": "Charca ponzoñosa", "nombre_en": "Poison Pool"}, {"id": "harvest-valley--the-mines", "orden": 23, "nombre_es": "Minas", "nombre_en": "The Mines"}]}, {"id": "earthen-peak", "orden": 13, "area_es": "Pico terrenal", "area_en": "Earthen Peak", "dlc": null, "hogueras": [{"id": "earthen-peak--lower-earthen-peak", "orden": 24, "nombre_es": "Pico terrenal inferior", "nombre_en": "Lower Earthen Peak"}, {"id": "earthen-peak--central-earthen-peak", "orden": 25, "nombre_es": "Pico terrenal central", "nombre_en": "Central Earthen Peak"}, {"id": "earthen-peak--upper-earthen-peak", "orden": 26, "nombre_es": "Pico terrenal superior", "nombre_en": "Upper Earthen Peak"}]}, {"id": "iron-keep", "orden": 14, "area_es": "Torreón de hierro", "area_en": "Iron Keep", "dlc": null, "nota": "Contiene una hoguera primigenia (Viejo Rey de Hierro).", "hogueras": [{"id": "iron-keep--threshold-bridge", "orden": 27, "nombre_es": "Puente del umbral", "nombre_en": "Threshold Bridge"}, {"id": "iron-keep--ironhearth-hall", "orden": 28, "nombre_es": "Salón del Corazón de hierro", "nombre_en": "Ironhearth Hall", "duda": "Wikidot la escribe 'Ironheart Hall'; Fextralife 'Ironhearth Hall'."}, {"id": "iron-keep--eygil-s-idol", "orden": 29, "nombre_es": "Ídolo de Eygil", "nombre_en": "Eygil's Idol"}]}, {"id": "belfry-sol", "orden": 15, "area_es": "Campanario Sol", "area_en": "Belfry Sol", "dlc": null, "nota": "Zona opcional; la hoguera está físicamente en el Torreón de hierro.", "hogueras": [{"id": "belfry-sol--belfry-sol-approach", "orden": 30, "nombre_es": "Aproximación al Campanario Sol", "nombre_en": "Belfry Sol Approach", "duda": "Fextralife la agrupa en Belfry Sol; la guía española la recorre dentro del Torreón de hierro."}]}, {"id": "shaded-woods", "orden": 16, "area_es": "Bosques sombríos", "area_en": "Shaded Woods", "dlc": null, "hogueras": [{"id": "shaded-woods--ruined-fork-road", "orden": 31, "nombre_es": "Bifurcación en ruinas", "nombre_en": "Ruined Fork Road"}, {"id": "shaded-woods--shaded-ruins", "orden": 32, "nombre_es": "Ruinas sombrías", "nombre_en": "Shaded Ruins"}, {"id": "shaded-woods--old-akelarre", "orden": 33, "nombre_es": "Antiguo aquelarre", "nombre_en": "Old Akelarre", "duda": "Orden dentro del área no confirmado; la guía española la nombra primero."}]}, {"id": "doors-of-pharros", "orden": 17, "area_es": "Puertas de Pharros", "area_en": "Doors of Pharros", "dlc": null, "hogueras": [{"id": "doors-of-pharros--gyrm-s-respite", "orden": 34, "nombre_es": "Tregua de Gyrm", "nombre_en": "Gyrm's Respite"}, {"id": "doors-of-pharros--ordeal-s-end", "orden": 35, "nombre_es": "Fin del suplicio", "nombre_en": "Ordeal's End"}]}, {"id": "brightstone-cove-tseldora", "orden": 18, "area_es": "Ensenada Piedra brillante Tseldora", "area_en": "Brightstone Cove Tseldora", "dlc": null, "nota": "Contiene una hoguera primigenia (Duquesa Freja).", "hogueras": [{"id": "brightstone-cove-tseldora--royal-army-campsite", "orden": 36, "nombre_es": "Campamento del ejército real", "nombre_en": "Royal Army Campsite"}, {"id": "brightstone-cove-tseldora--chapel-threshold", "orden": 37, "nombre_es": "Umbral de la capilla", "nombre_en": "Chapel Threshold"}, {"id": "brightstone-cove-tseldora--lower-brightstone-cove", "orden": 38, "nombre_es": "Ensenada Piedra brillante inferior", "nombre_en": "Lower Brightstone Cove"}]}, {"id": "grave-of-saints", "orden": 19, "area_es": "Sepultura de santos", "area_en": "Grave of Saints", "dlc": null, "nota": "Se baja desde el pozo de Majula; orden respecto a La Alcantarilla según la ruta.", "hogueras": [{"id": "grave-of-saints--harval-s-resting-place", "orden": 39, "nombre_es": "Lugar de descanso de Harval", "nombre_en": "Harval's Resting Place"}, {"id": "grave-of-saints--grave-entrance", "orden": 40, "nombre_es": "Entrada a la tumba", "nombre_en": "Grave Entrance", "duda": "Orden entre las dos hogueras de esta zona no confirmado."}]}, {"id": "the-gutter", "orden": 20, "area_es": "Alcantarilla", "area_en": "The Gutter", "dlc": null, "hogueras": [{"id": "the-gutter--upper-gutter", "orden": 41, "nombre_es": "Alcantarilla superior", "nombre_en": "Upper Gutter"}, {"id": "the-gutter--central-gutter", "orden": 42, "nombre_es": "Alcantarilla central", "nombre_en": "Central Gutter"}]}, {"id": "black-gulch", "orden": 21, "area_es": "Desfiladero negro", "area_en": "Black Gulch", "dlc": null, "nota": "Contiene una hoguera primigenia (El Podrido).", "hogueras": [{"id": "black-gulch--black-gulch-mouth", "orden": 43, "nombre_es": "Boca del Desfiladero negro", "nombre_en": "Black Gulch Mouth"}, {"id": "black-gulch--hidden-chamber", "orden": 44, "nombre_es": "Cámara oculta", "nombre_en": "Hidden Chamber"}]}, {"id": "drangleic-castle", "orden": 22, "area_es": "Castillo de Drangleic", "area_en": "Drangleic Castle", "dlc": null, "nota": "Se llega tras el Santuario del invierno (que no tiene hoguera).", "hogueras": [{"id": "drangleic-castle--king-s-gate", "orden": 45, "nombre_es": "Puerta del Rey", "nombre_en": "King's Gate"}, {"id": "drangleic-castle--under-castle-drangleic", "orden": 46, "nombre_es": "Castillo de Drangleic inferior", "nombre_en": "Under Castle Drangleic"}, {"id": "drangleic-castle--forgotten-chamber", "orden": 47, "nombre_es": "Cámara olvidada", "nombre_en": "Forgotten Chamber"}, {"id": "drangleic-castle--central-castle-drangleic", "orden": 48, "nombre_es": "Castillo de Drangleic central", "nombre_en": "Central Castle Drangleic", "duda": "Orden exacto de las dos últimas hogueras del castillo no confirmado."}]}, {"id": "shrine-of-amana", "orden": 23, "area_es": "Santuario de Amana", "area_en": "Shrine of Amana", "dlc": null, "hogueras": [{"id": "shrine-of-amana--tower-of-prayer", "orden": 49, "nombre_es": "Torre de oración", "nombre_en": "Tower of Prayer", "duda": "Mismo nombre inglés que una hoguera de Shulva (DLC)."}, {"id": "shrine-of-amana--crumbled-ruins", "orden": 50, "nombre_es": "Ruinas", "nombre_en": "Crumbled Ruins", "duda": "La guía española solo la llama 'Ruinas'; puede que el nombre completo en el juego sea más largo."}, {"id": "shrine-of-amana--rhoy-s-resting-place", "orden": 51, "nombre_es": "Lugar de descanso de Rhoy", "nombre_en": "Rhoy's Resting Place"}, {"id": "shrine-of-amana--rise-of-the-dead", "orden": 52, "nombre_es": "Loma de los muertos", "nombre_en": "Rise of the Dead"}]}, {"id": "undead-crypt", "orden": 24, "area_es": "Cripta de los no muertos", "area_en": "Undead Crypt", "dlc": null, "hogueras": [{"id": "undead-crypt--undead-crypt-entrance", "orden": 53, "nombre_es": "Entrada a la Cripta de los no muertos", "nombre_en": "Undead Crypt Entrance"}, {"id": "undead-crypt--undead-ditch", "orden": 54, "nombre_es": "Zanja de los no muertos", "nombre_en": "Undead Ditch"}]}, {"id": "aldia-s-keep", "orden": 25, "area_es": "Torreón de Aldia", "area_en": "Aldia's Keep", "dlc": null, "hogueras": [{"id": "aldia-s-keep--foregarden", "orden": 55, "nombre_es": "Jardín delantero", "nombre_en": "Foregarden"}, {"id": "aldia-s-keep--ritual-site", "orden": 56, "nombre_es": "Emplazamiento ceremonial", "nombre_en": "Ritual Site"}]}, {"id": "dragon-aerie", "orden": 26, "area_es": "Atalaya del dragón", "area_en": "Dragon Aerie", "dlc": null, "hogueras": [{"id": "dragon-aerie--dragon-aerie", "orden": 57, "nombre_es": "Atalaya del dragón", "nombre_en": "Dragon Aerie"}]}, {"id": "dragon-shrine", "orden": 27, "area_es": "Santuario del dragón", "area_en": "Dragon Shrine", "dlc": null, "hogueras": [{"id": "dragon-shrine--shrine-entrance", "orden": 58, "nombre_es": "Entrada al santuario", "nombre_en": "Shrine Entrance"}]}, {"id": "shulva-sanctum-city", "orden": 28, "area_es": "Shulva, Ciudad Santuario", "area_en": "Shulva, Sanctum City", "dlc": "Crown of the Sunken King", "nota": "DLC 1. Acceso desde el Desfiladero negro.", "hogueras": [{"id": "shulva-sanctum-city--sanctum-walk", "orden": 59, "nombre_es": "Paseo del santuario", "nombre_en": "Sanctum Walk"}, {"id": "shulva-sanctum-city--tower-of-prayer", "orden": 60, "nombre_es": "Torre de la oración", "nombre_en": "Tower of Prayer"}, {"id": "shulva-sanctum-city--priestess-chamber", "orden": 61, "nombre_es": "Cámara de la sacerdotisa", "nombre_en": "Priestess' Chamber", "duda": "Nombre español no encontrado en la fuente; traducción propuesta."}]}, {"id": "dragon-s-sanctum", "orden": 29, "area_es": "Gran Santuario del Dragón", "area_en": "Dragon's Sanctum", "dlc": "Crown of the Sunken King", "hogueras": [{"id": "dragon-s-sanctum--hidden-sanctum-chamber", "orden": 62, "nombre_es": "Cámara oculta del santuario", "nombre_en": "Hidden Sanctum Chamber"}, {"id": "dragon-s-sanctum--lair-of-the-imperfect", "orden": 63, "nombre_es": "Guarida del Imperfecto", "nombre_en": "Lair of the Imperfect"}, {"id": "dragon-s-sanctum--sanctum-interior", "orden": 64, "nombre_es": "Interior del santuario", "nombre_en": "Sanctum Interior"}]}, {"id": "dragon-s-rest", "orden": 30, "area_es": "Descanso del Dragón", "area_en": "Dragon's Rest", "dlc": "Crown of the Sunken King", "hogueras": [{"id": "dragon-s-rest--sanctum-nadir", "orden": 65, "nombre_es": "Nadir del santuario", "nombre_en": "Sanctum Nadir"}]}, {"id": "brume-tower", "orden": 31, "area_es": "Torre de Bruma", "area_en": "Brume Tower", "dlc": "Crown of the Old Iron King", "nota": "DLC 2. Acceso desde el Torreón de hierro.", "hogueras": [{"id": "brume-tower--throne-floor", "orden": 66, "nombre_es": "Planta del trono", "nombre_en": "Throne Floor"}, {"id": "brume-tower--upper-floor", "orden": 67, "nombre_es": "Planta superior", "nombre_en": "Upper Floor"}, {"id": "brume-tower--foyer", "orden": 68, "nombre_es": "Vestíbulo", "nombre_en": "Foyer"}, {"id": "brume-tower--lowermost-floor", "orden": 69, "nombre_es": "Planta inferior", "nombre_en": "Lowermost Floor"}, {"id": "brume-tower--the-smelter-throne", "orden": 70, "nombre_es": "El trono de Fundición", "nombre_en": "The Smelter Throne", "duda": "Orden de las hogueras de la Torre de Bruma según el recorrido de la guía española; la torre no es lineal."}]}, {"id": "iron-passage", "orden": 32, "area_es": "Paso de hierro", "area_en": "Iron Passage", "dlc": "Crown of the Old Iron King", "nota": "Zona opcional desde la Torre de Bruma.", "hogueras": [{"id": "iron-passage--iron-hallway-entrance", "orden": 71, "nombre_es": "Entrada del corredor de hierro", "nombre_en": "Iron Hallway Entrance"}]}, {"id": "frozen-eleum-loyce", "orden": 33, "area_es": "Eleum Loyce congelado", "area_en": "Frozen Eleum Loyce", "dlc": "Crown of the Ivory King", "nota": "DLC 3. Acceso desde el Santuario del invierno.", "hogueras": [{"id": "frozen-eleum-loyce--outer-wall", "orden": 72, "nombre_es": "Muro exterior", "nombre_en": "Outer Wall", "duda": "Nombre español no encontrado en la fuente; traducción propuesta (por analogía con 'Muro interior')."}, {"id": "frozen-eleum-loyce--abandoned-dwelling", "orden": 73, "nombre_es": "Morada abandonada", "nombre_en": "Abandoned Dwelling"}, {"id": "frozen-eleum-loyce--expulsion-chamber", "orden": 74, "nombre_es": "Cámara de expulsión", "nombre_en": "Expulsion Chamber"}, {"id": "frozen-eleum-loyce--inner-wall", "orden": 75, "nombre_es": "Muro interior", "nombre_en": "Inner Wall"}, {"id": "frozen-eleum-loyce--lower-garrison", "orden": 76, "nombre_es": "Guarnición inferior", "nombre_en": "Lower Garrison"}]}, {"id": "grand-cathedral", "orden": 34, "area_es": "Gran Catedral", "area_en": "Grand Cathedral", "dlc": "Crown of the Ivory King", "hogueras": [{"id": "grand-cathedral--grand-cathedral", "orden": 77, "nombre_es": "Gran Catedral", "nombre_en": "Grand Cathedral"}]}];
+const $=id=>document.getElementById(id);
+let areas=[],ai=1,bi=0,focus='grid';
+
+/* Admite {areas:[...]} o [...] con claves nombre/name y hogueras/bonfires (texto u objetos) */
+function norm(d){
+ const list=Array.isArray(d)?d:(d.areas||d.zonas||[]);
+ return list.map(a=>({nombre:String(a.area_en??a.nombre??a.name??a.area_es??a.area??'???'),
+  hogueras:(a.hogueras??a.bonfires??[]).map(h=>typeof h==='string'?{nombre:h}:{nombre:String(h.nombre_en??h.nombre??h.name??h.nombre_es??'???'),nivel:h.ascetas??h.nivel??h.level})}));
+}
+
+/* Miniaturas procedurales: losas oscuras con motas, como las áreas sin mapa del juego */
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function rng(seed){return()=>((seed=Math.imul(seed^seed>>>15,seed|1)+0x6D2B79F5|0)>>>0)/4294967296}
+function thumb(name,w,h,light){
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),r=rng(hash(name));
+ const hue=Math.floor(r()*360);
+ x.fillStyle=light?`hsl(${hue},12%,26%)`:'#0d0e10';x.fillRect(0,0,w,h);
+ for(let i=0;i<w*h/6;i++){const v=r()*(light?40:22);x.fillStyle=`rgba(${v},${v},${v+3},.5)`;x.fillRect(r()*w,r()*h,1.5,1.5)}
+ if(light){const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,`hsla(${hue},20%,70%,.35)`);g.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=g;x.fillRect(0,0,w,h);
+  for(let k=0;k<3;k++){x.fillStyle=`rgba(0,0,0,${.25+r()*.3})`;const bx=r()*w,bw=w*(.1+r()*.25);x.fillRect(bx,h*(.2+r()*.3),bw,h)}}
+ const n=light?0:60+r()*120;
+ for(let i=0;i<n;i++){const px=w*(.2+r()*.6)+(r()-.5)*w*.3,py=h*(.25+r()*.5);const s=r()*2.2;
+  x.fillStyle=`hsla(${r()<.6?40:hue},${30+r()*50}%,${50+r()*45}%,${.3+r()*.7})`;x.fillRect(px,py,s,s)}
+ const v=x.createRadialGradient(w/2,h/2,h*.2,w/2,h/2,w*.7);v.addColorStop(0,'transparent');v.addColorStop(1,'rgba(0,0,0,.75)');x.fillStyle=v;x.fillRect(0,0,w,h);
+ return c.toDataURL('image/webp',.8);
+}
+const cache={};const img=(k,w,h,l)=>cache[k]??=thumb(k,w,h,l);
+
+function renderGrid(){
+ $('grid').innerHTML='';
+ areas.forEach((a,i)=>{const b=document.createElement('button');b.className='tile';b.role='option';b.id='a'+i;
+  b.style.backgroundImage=`url(${img('A:'+a.nombre,320,180,false)})`;
+  const s=document.createElement('span');s.className='nm';s.textContent=a.nombre;b.append(s);
+  b.onclick=()=>{selectArea(i);focus='grid'};b.ondblclick=()=>enterStrip();
+  b.onfocus=()=>{if(ai!==i)selectArea(i)};
+  $('grid').append(b)});
+}
+function renderStrip(){
+ const s=$('strip');s.innerHTML='';
+ areas[ai].hogueras.forEach((h,i)=>{const b=document.createElement('button');b.className='bf';b.role='option';
+  b.style.backgroundImage=`url(${img('B:'+areas[ai].nombre+h.nombre,260,130,true)})`;
+  const n=document.createElement('span');n.className='n';n.textContent=h.nivel??1;b.append(n);
+  b.title=h.nombre;
+  b.onmouseenter=()=>{$('bonfire').textContent=h.nombre};
+  b.onmouseleave=()=>{showBonfire()};
+  b.onclick=()=>{bi=i;focus='strip';update();travel()};
+  s.append(b)});
+}
+function selectArea(i){ai=(i+areas.length)%areas.length;bi=0;renderStrip();update()}
+function showBonfire(){$('bonfire').textContent=focus==='strip'?areas[ai].hogueras[bi]?.nombre??'???':'???'}
+function update(){
+ $('area').textContent=areas[ai].nombre;
+ document.querySelectorAll('.tile').forEach((t,i)=>{t.classList.toggle('sel',i===ai);t.setAttribute('aria-selected',i===ai)});
+ document.querySelectorAll('.bf').forEach((t,i)=>{t.classList.toggle('sel',focus==='strip'&&i===bi);t.setAttribute('aria-selected',i===bi)});
+ $('prompt').textContent=focus==='strip'?'Select bonfire to travel to':'Select area to travel to';
+ showBonfire();
+ const el=focus==='strip'?$('strip').children[bi]:$('a'+ai);el?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function enterStrip(){focus='strip';bi=0;update();$('strip').children[0]?.focus({preventScroll:true})}
+function travel(){
+ const h=areas[ai].hogueras[bi];if(!h)return;
+ $('tmsg').innerHTML='';$('tmsg').append(h.nombre);const sm=document.createElement('small');sm.textContent=areas[ai].nombre;$('tmsg').append(sm);
+ $('travel').classList.add('on');setTimeout(()=>$('travel').classList.remove('on'),1900);
+}
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ const k=e.key;let used=true;
+ if(focus==='grid'){
+  if(k==='ArrowRight')selectArea(ai+1);else if(k==='ArrowLeft')selectArea(ai-1);
+  else if(k==='ArrowDown')selectArea(Math.min(ai+4,areas.length-1));else if(k==='ArrowUp')selectArea(Math.max(ai-4,0));
+  else if(k==='Enter'||k===' ')enterStrip();else used=false;
+  if(used)$('a'+ai)?.focus({preventScroll:true});
+ }else{
+  const n=areas[ai].hogueras.length;
+  if(k==='ArrowRight')bi=(bi+1)%n;else if(k==='ArrowLeft')bi=(bi-1+n)%n;
+  else if(k==='Enter'||k===' ')travel();
+  else if(k==='Escape'||k==='Backspace'||k==='ArrowUp'){focus='grid';$('a'+ai)?.focus({preventScroll:true})}else used=false;
+  if(used){update();if(focus==='strip')$('strip').children[bi]?.focus({preventScroll:true})}
+ }
+ if(used)e.preventDefault();
+});
+
+/* Música: archivo propio (majula.mp3 junto a la página o elegido por el usuario); si no hay, melodía provisional */
+const aud=$('aud');let ctx=null,master=null,timer=null,playing=false,muted=false,useFile=false;
+try{const v=localStorage.getItem('ds2-muted');muted=v==='1'}catch(e){}
+function synthStart(){
+ ctx??=new (window.AudioContext||window.webkitAudioContext)();master??=ctx.createGain();master.gain.value=muted?0:.18;master.connect(ctx.destination);
+ ctx.resume();
+ const prog=[[57,60,64,69],[53,57,60,65],[55,59,62,67],[52,56,59,64]];let step=0;
+ const note=(m,t,d,v)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=440*2**((m-69)/12);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(master);o.start(t);o.stop(t+d+.05)};
+ const tick=()=>{const t=ctx.currentTime+.05,ch=prog[Math.floor(step/8)%4];const i=step%8;
+  note(ch[[0,1,2,3,2,1,2,3][i]]+12,t,2.2,.35);if(i===0)note(ch[0]-12,t,4,.4);step++};
+ tick();timer=setInterval(tick,420);
+}
+function synthStop(){clearInterval(timer);timer=null}
+async function play(){
+ if(useFile){try{await aud.play()}catch(e){useFile=false}}
+ if(!useFile)synthStart();
+ playing=true;ui();
+}
+function stop(){aud.pause();synthStop();playing=false;ui()}
+function ui(){$('play').textContent=playing?'❚❚ Pausar':'♪ Reproducir';$('play').setAttribute('aria-pressed',playing);
+ $('mute').textContent=muted?'Activar sonido':'Silenciar';$('mute').setAttribute('aria-pressed',muted);
+ aud.muted=muted;if(master)master.gain.value=muted?0:.18}
+$('play').onclick=()=>playing?stop():play();
+$('mute').onclick=()=>{muted=!muted;try{localStorage.setItem('ds2-muted',muted?'1':'0')}catch(e){}ui()};
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;stop();aud.src=URL.createObjectURL(f);useFile=true;
+ $('note').textContent='Sonando: '+f.name;play()};
+useFile=true;aud.src='majula.mp3';aud.addEventListener('error',()=>{if(!aud.src.startsWith('blob:'))useFile=false});aud.load();
+ui();
+
+/* Brasas */
+const cv=$('embers'),cx=cv.getContext('2d');let P=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function spawn(){return{x:Math.random()*cv.width,y:cv.height+10,vx:(Math.random()-.5)*.4,vy:-(.4+Math.random()*1.1),r:.6+Math.random()*2,l:0,m:300+Math.random()*400}}
+for(let i=0;i<70;i++){const p=spawn();p.y=Math.random()*cv.height;P.push(p)}
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);cx.globalCompositeOperation='lighter';
+ for(const p of P){p.x+=p.vx+Math.sin((p.l+p.x)/40)*.3;p.y+=p.vy;p.l++;const a=Math.max(0,1-p.l/p.m);
+  cx.fillStyle=`rgba(255,${140+Math.random()*60|0},60,${a})`;cx.shadowColor='#ff9a3c';cx.shadowBlur=8;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();
+  if(p.l>p.m||p.y<-10)Object.assign(p,spawn())}
+ requestAnimationFrame(loop)})();
+
+function boot(d){areas=norm(d).filter(a=>a.hogueras.length);ai=Math.min(ai,areas.length-1);renderGrid();renderStrip();update()}
+boot(FALLBACK);
+fetch('hogueras.json').then(r=>r.ok?r.json():Promise.reject()).then(boot).catch(()=>{});
+}
+</script>
+</body>
+</html>
