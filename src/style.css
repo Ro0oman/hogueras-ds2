@@ -291,3 +291,7 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font
  .note{position:static;left:auto;right:auto;bottom:auto;padding:10px 4px 16px;font-size:12px;color:rgba(255,255,255,.45)}
 }
 #routes{background:#17181a}
+
+/* texto introductorio (SEO): visible solo en móvil vertical; en el lienzo del menú queda para lectores y buscadores */
+.seo-intro{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+@media(max-aspect-ratio:1/1){.seo-intro{position:static;width:auto;height:auto;clip:auto;overflow:visible;padding:10px 4px 0;font-size:15px;line-height:1.45;color:rgba(255,255,255,.62)}}

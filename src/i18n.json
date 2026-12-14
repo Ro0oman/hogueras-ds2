@@ -4,7 +4,7 @@
   "htmlLang": "es",
   "name": "Español",
   "site": "Hogueras de Drangleic",
-  "homeTitle": "Hogueras de Dark Souls II: menú de viaje, mapa y guía de las 77 hogueras",
+  "homeTitle": "Hogueras de Dark Souls II: menú de viaje y guía de las 77",
   "homeDesc": "Menú de viaje de Dark Souls II con las 77 hogueras de Drangleic y sus DLC: cómo llegar a cada una, vídeo y enlace a la wiki.",
   "areaTitle": "{a} en Dark Souls II: hogueras y cómo llegar",
   "areaDesc": "Hogueras de {a} en Dark Souls II ({list}). Guía para viajar y llegar a cada una.",
@@ -62,14 +62,17 @@
   "toConfirm": "por confirmar",
   "mapPath": "Mi camino",
   "mapAll": "Todo el mapa",
-  "mapIntroPath": "Las hogueras que hay que encender, en orden, desde el inicio hasta esta."
+  "mapIntroPath": "Las hogueras que hay que encender, en orden, desde el inicio hasta esta.",
+  "areaIntro": "{a} en Dark Souls II: {n} hogueras de viaje ({list}).",
+  "areaDlc": "Zona del DLC {d}.",
+  "homeIntro": "Menú de viaje de Dark Souls II con {n} hogueras repartidas en {m} áreas, del juego base y los tres DLC. Elige un área y una hoguera para ver cómo llegar, el camino de desbloqueo y un vídeo."
  },
  "en": {
   "locale": "en_US",
   "htmlLang": "en",
   "name": "English",
   "site": "Bonfires of Drangleic",
-  "homeTitle": "Dark Souls II bonfires: travel menu, map and guide to all 77 bonfires",
+  "homeTitle": "Dark Souls II bonfires: travel menu and guide to all 77",
   "homeDesc": "Dark Souls II fast-travel menu with all 77 bonfires of Drangleic and the DLCs: how to reach each one, video and a link to the wiki.",
   "areaTitle": "{a} in Dark Souls II: bonfires and how to get there",
   "areaDesc": "Bonfires in {a} in Dark Souls II ({list}). How to travel to and reach each one.",
@@ -127,6 +130,9 @@
   "toConfirm": "to be confirmed",
   "mapPath": "My path",
   "mapAll": "Full map",
-  "mapIntroPath": "The bonfires to light, in order, from the start to this one."
+  "mapIntroPath": "The bonfires to light, in order, from the start to this one.",
+  "areaIntro": "{a} in Dark Souls II: {n} travel bonfires ({list}).",
+  "areaDlc": "Area from the {d} DLC.",
+  "homeIntro": "Dark Souls II fast-travel menu with {n} bonfires across {m} areas, from the base game and the three DLCs. Pick an area and a bonfire to see how to get there, the unlock path and a video."
  }
 }

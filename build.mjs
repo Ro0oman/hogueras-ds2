@@ -11,6 +11,9 @@ const data=JSON.parse(readFileSync('src/hogueras.json','utf8'));
 const ui=JSON.parse(readFileSync('src/i18n.json','utf8'));
 const det=JSON.parse(readFileSync('src/detalles.json','utf8'));
 const RT=JSON.parse(readFileSync('src/rutas.json','utf8')); // árbol de desbloqueo: from, req, jefe, ruta, opt, conf // { "<id hoguera>": {como_llegar:{es,en}, youtube, wiki, imagen, datos:{es:{},en:{}}} }
+const MOD=data.generado||new Date().toISOString().slice(0,10); // fecha de los datos (lastmod / dateModified)
+/* primera frase del texto (o hasta max caracteres cortando en palabra) para la meta description */
+const snip=(t,max)=>{t=String(t).replace(/\s+/g,' ').trim();const m=t.match(/^.{20,}?[.!?](\s|$)/);let o=m&&m[0].trim().length<=max?m[0].trim():t;if(o.length>max){o=o.slice(0,max-1).replace(/\s+\S*$/,'')+'…'}return o};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const fmt=(s,v)=>s.replace(/\{(\w+)\}/g,(_,k)=>v[k]);
@@ -40,13 +43,13 @@ const abs=u=>SITE+u;
 const wikiUrl=h=>det[h.id]?.wiki||'https://darksouls2.wiki.fextralife.com/'+encodeURIComponent(h.nombre_en).replace(/%20/g,'+').replace(/'/g,"%27");
 const ytSearch=h=>'https://www.youtube.com/results?search_query='+encodeURIComponent('Dark Souls 2 '+h.nombre_en+' bonfire');
 
-function head({l,title,desc,path,type='website',extra=''}){
+function head({l,title,desc,path,type='website',extra='',image=''}){
  const T=ui[l];
  const alts=LANGS.map(x=>`<link rel="alternate" hreflang="${x}" href="${abs(path[x])}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${abs(path[DEFAULT])}">`;
  return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${abs(path[l])}">${alts}
-<meta property="og:type" content="${type}"><meta property="og:site_name" content="${esc(T.site)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${abs(path[l])}"><meta property="og:locale" content="${T.locale}">${LANGS.filter(x=>x!==l).map(x=>`<meta property="og:locale:alternate" content="${ui[x].locale}">`).join('')}<meta property="og:image" content="${SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="${type}"><meta property="og:site_name" content="${esc(T.site)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${abs(path[l])}"><meta property="og:locale" content="${T.locale}">${LANGS.filter(x=>x!==l).map(x=>`<meta property="og:locale:alternate" content="${ui[x].locale}">`).join('')}<meta property="og:image" content="${SITE}${image||'/og.png'}"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:card" content="${image?'summary':'summary_large_image'}"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#1b1209"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/img/fondo-menu.webp" as="image" type="image/webp" fetchpriority="high"><link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=${V.css}">${extra}`;
 }
 
@@ -75,10 +78,12 @@ ${d.imagen?`<img class="shot" src="/${esc(d.imagen)}" alt="${esc(nm(h,l,'nombre'
 <p class="credit">${T.credits}</p>
 <footer class="dnav pn">${nav(prev,'prev','← '+T.prev)}${nav(next,'next',T.next+' →')}</footer>`;
 }
+const cap=(t,max)=>t.length<=max?t:t.slice(0,max-1).replace(/\s+\S*$/,'')+'…';
+const short=t=>{if(t.length>66)t=t.replace(/Dark Souls II/,'DS2');if(t.length>66)t=t.replace(/ \([^)]*\)/,'');return t}; // títulos de ≤ ~65 caracteres
 function meta(l,a,h){
  const T=ui[l];
- if(h){const n=nm(h,l,'nombre'),an=nm(a,l,'area');return{title:fmt(T.bonfireTitle,{b:n,a:an}),desc:fmt(howOf(h,l)?T.bonfireDescHow:T.bonfireDesc,{b:n,a:an,n:h.orden,t:total})}}
- if(a){const an=nm(a,l,'area');return{title:fmt(T.areaTitle,{a:an}),desc:fmt(T.areaDesc,{a:an,list:a.hogueras.map(x=>nm(x,l,'nombre')).join(', ')})}}
+ if(h){const n=nm(h,l,'nombre'),an=nm(a,l,'area');return{title:short(fmt(T.bonfireTitle,{b:n,a:an})),desc:howOf(h,l)?cap(`${n} · ${an}. ${snip(howOf(h,l),160-n.length-an.length-6)}`,160):fmt(T.bonfireDesc,{b:n,a:an,n:h.orden,t:total})}}
+ if(a){const an=nm(a,l,'area');return{title:short(fmt(T.areaTitle,{a:an})),desc:cap(fmt(T.areaDesc,{a:an,list:a.hogueras.map(x=>nm(x,l,'nombre')).join(', ')}),158)}}
  return{title:T.homeTitle,desc:T.homeDesc};
 }
 
@@ -92,15 +97,23 @@ function page(l,a,h){
  const cur=a||areas.find(x=>x.slug.es==='majula');
  const path=Object.fromEntries(LANGS.map(x=>[x,url(x,a,h)]));
  const {title,desc}=meta(l,a,h);
+ const intro=h?'':`<p class="seo-intro">${esc(a?fmt(T.areaIntro,{a:nm(a,l,'area'),n:a.hogueras.length,list:a.hogueras.map(x=>nm(x,l,'nombre')).join(', ')}).replace(/^(.*?)\b1 hogueras\b/,'$11 hoguera').replace(/\b1 travel bonfires\b/,'1 travel bonfire')+(a.dlc?' '+fmt(T.areaDlc,{d:a.dlc}):'')+(l==='es'&&a.nota?' '+a.nota:''):fmt(T.homeIntro,{n:total,m:areas.length}))}</p>`;
  const crumbs=[[T.site,url(l)],...(a?[[nm(a,l,'area'),url(l,a)]]:[]),...(h?[[nm(h,l,'nombre'),url(l,a,h)]]:[])];
- const ld=`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c[0],item:abs(c[1])}))})}</script>`;
+ const bc={'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c[0],item:abs(c[1])}))};
+ const site={'@type':'WebSite',name:T.site,url:abs(url(l)),inLanguage:l};
+ const about={'@type':'VideoGame',name:'Dark Souls II'};
+ const image=h?img('hogueras',h.id):a?img('areas',a.id):'';
+ const node=h?{'@type':'WebPage',name:title,description:desc,url:abs(path[l]),inLanguage:l,dateModified:MOD,about,isPartOf:site,breadcrumb:bc,...(image?{primaryImageOfPage:{'@type':'ImageObject',url:SITE+image}}:{})}
+  :a?{'@type':'CollectionPage',name:title,description:desc,url:abs(path[l]),inLanguage:l,dateModified:MOD,about,isPartOf:site,breadcrumb:bc,mainEntity:{'@type':'ItemList',numberOfItems:a.hogueras.length,itemListElement:a.hogueras.map((y,i)=>({'@type':'ListItem',position:i+1,name:nm(y,l,'nombre'),url:abs(url(l,a,y))}))}}
+  :{...site,description:desc,about,dateModified:MOD};
+ const ld=`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':h||a?[node]:[node,bc]})}</script>`;
  const tiles=menu.map(x=>`<a class="tile" href="${url(l,x)}" data-id="${x.id}" data-slug="${x.slug[l]}" data-name="${esc(nm(x,l,'area'))}" data-title="${esc(meta(l,x).title)}" data-desc="${esc(meta(l,x).desc)}"${img('areas',x.id)?` data-img="${img('areas',x.id)}"`:''}><span class="nm">${esc(nm(x,l,'area'))}</span></a>`).join('');
  const strips=menu.map(x=>`<div class="strip" data-area="${x.slug[l]}" role="list" aria-label="${T.bonfiresOf}: ${esc(nm(x,l,'area'))}"${x===cur?'':' hidden'}>${x.hogueras.map((y,i)=>`<a class="bf" role="listitem" href="${url(l,x,y)}" data-id="${y.id}" data-slug="${y.slug[l]}" data-name="${esc(nm(y,l,'nombre'))}"${(det[y.id]?.imagen?'/'+det[y.id].imagen:img('hogueras',y.id))?` data-img="${esc(det[y.id]?.imagen?'/'+det[y.id].imagen:img('hogueras',y.id))}"`:''}><span class="bn">${esc(nm(y,l,'nombre'))}</span><span class="n" title="Intensidad">1</span></a>`).join('')}${'<span class="bf empty" aria-hidden="true"></span>'.repeat(Math.max(0,5-x.hogueras.length))}</div>`).join('');
  const langs=LANGS.map(x=>`<a href="${path[x]}" hreflang="${x}" lang="${x}"${x===l?' aria-current="true"':''}>${x.toUpperCase()}</a>`).join('');
  const barTitle=cur.slug[l]&&nm(cur,l,'area');
  const home=areas[1].hogueras[0];
  const heading=`<div class="title" id="btitle">${esc(nm(h||home,l,'nombre'))}</div>`;
- return `<!DOCTYPE html><html lang="${T.htmlLang}"><head>${head({l,title,desc,path,extra:ld})}</head><body>
+ return `<!DOCTYPE html><html lang="${T.htmlLang}"><head>${head({l,title,desc,path,extra:ld,image:h?img('hogueras',h.id):a?img('areas',a.id):'',type:h?'article':'website'})}</head><body>
 <div id="bg"></div><canvas id="embers"></canvas><div class="vignette"></div>
 <main id="app" data-ui='${esc(JSON.stringify({home:nm(home,l,'nombre'),unknown:T.unknown,selectArea:T.selectArea,selectBonfire:T.selectBonfire,play:T.play,pause:T.pause,mute:T.mute,unmute:T.unmute,playing:T.playing,close:T.close,map:T.map,mapIntro:T.mapIntro,optional:T.optional,toConfirm:T.toConfirm,boss:T.boss,req:T.req,mapPath:T.mapPath,mapAll:T.mapAll,mapIntroPath:T.mapIntroPath,routes:`/${l}/rutas.json?v=${V.rt}`}))}'>
 <section class="panel" aria-label="${T.menu}">
@@ -112,6 +125,7 @@ function page(l,a,h){
  <div class="scroll" aria-hidden="true"><span class="up"></span><span class="th" id="thumb"></span><span class="dn"></span></div>
  <div id="strips">${strips}</div>
 </section>
+${intro}
 <div class="hint"><div id="prompt">${T.selectArea}</div><div><i class="ki d" role="img" aria-label="✥"></i>: ${T.select} <i class="ki a" role="img" aria-label="A"></i>: ${T.done} <i class="ki b" role="img" aria-label="B"></i>: ${T.back} <i class="ki x" role="img" aria-label="X">X</i>: ${T.mapShort}</div></div>
 <div class="souls" title="${fmt(T.tagline,{n:total,m:areas.length})}"><i>S</i>${total}</div>
 </main>
@@ -137,7 +151,7 @@ for(const l of LANGS){
 }
 // equivalentes entre idiomas para el sitemap (mismo orden en cada idioma)
 const per=urls.length/LANGS.length;
-write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map((u,i)=>`<url><loc>${abs(u)}</loc>${LANGS.map((x,j)=>`<xhtml:link rel="alternate" hreflang="${x}" href="${abs(urls[i%per+j*per])}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(urls[i%per])}"/></url>`).join('\n')}\n</urlset>\n`);
+write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map((u,i)=>`<url><loc>${abs(u)}</loc><lastmod>${MOD}</lastmod>${LANGS.map((x,j)=>`<xhtml:link rel="alternate" hreflang="${x}" href="${abs(urls[i%per+j*per])}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(urls[i%per])}"/></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 write('index.html',`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(ui.es.site)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="${SITE}/es/">${LANGS.map(x=>`<link rel="alternate" hreflang="${x}" href="${abs(url(x))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${abs(url(DEFAULT))}"><noscript><meta http-equiv="refresh" content="0;url=/es/"></noscript><script>var l=(navigator.language||'es').slice(0,2);location.replace('/'+(${JSON.stringify(LANGS)}.includes(l)?l:'es')+'/')</script></head><body><p>${LANGS.map(x=>`<a href="${url(x)}">${ui[x].name}</a>`).join(' · ')}</p></body></html>`);
 write('404.html',`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{background:#1a0f07;color:#e8e2d4;font:22px/1.5 Georgia,serif;display:grid;place-items:center;height:100vh;margin:0;text-align:center}a{color:#f6c77a}</style></head><body><p>404 — ???<br><a href="/es/">Hogueras de Drangleic</a> · <a href="/en/">Bonfires of Drangleic</a></p></body></html>`);
