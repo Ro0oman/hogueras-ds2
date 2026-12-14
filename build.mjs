@@ -102,7 +102,7 @@ function page(l,a,h){
  const heading=`<div class="title" id="btitle">${esc(nm(h||home,l,'nombre'))}</div>`;
  return `<!DOCTYPE html><html lang="${T.htmlLang}"><head>${head({l,title,desc,path,extra:ld})}</head><body>
 <div id="bg"></div><canvas id="embers"></canvas><div class="vignette"></div>
-<main id="app" data-ui='${esc(JSON.stringify({home:nm(home,l,'nombre'),unknown:T.unknown,selectArea:T.selectArea,selectBonfire:T.selectBonfire,play:T.play,pause:T.pause,mute:T.mute,unmute:T.unmute,playing:T.playing,close:T.close,map:T.map,mapIntro:T.mapIntro,optional:T.optional,toConfirm:T.toConfirm,routes:`/${l}/rutas.json?v=${V.rt}`}))}'>
+<main id="app" data-ui='${esc(JSON.stringify({home:nm(home,l,'nombre'),unknown:T.unknown,selectArea:T.selectArea,selectBonfire:T.selectBonfire,play:T.play,pause:T.pause,mute:T.mute,unmute:T.unmute,playing:T.playing,close:T.close,map:T.map,mapIntro:T.mapIntro,optional:T.optional,toConfirm:T.toConfirm,boss:T.boss,req:T.req,mapPath:T.mapPath,mapAll:T.mapAll,mapIntroPath:T.mapIntroPath,routes:`/${l}/rutas.json?v=${V.rt}`}))}'>
 <section class="panel" aria-label="${T.menu}">
  ${h?'':`<h1 class="sr">${esc(a?barTitle:T.site)}</h1>`}
  ${ORN}${ORN.replace('class="orn"','class="orn b"')}<svg class="cor tl" viewBox="0 0 44 22" aria-hidden="true"><g fill="none" stroke="#b39556" stroke-width="1.4"><path d="M3 19V7c0-3 2-4 5-4h33"/><path d="M8 3c4 0 6 3 4 6s-6 1-5-2"/><path d="M15 3c3 2 6 2 8 0"/></g><circle cx="6" cy="6" r="1.6" fill="#d2b46a"/></svg><svg class="cor tr" viewBox="0 0 44 22" aria-hidden="true"><g fill="none" stroke="#b39556" stroke-width="1.4"><path d="M3 19V7c0-3 2-4 5-4h33"/><path d="M8 3c4 0 6 3 4 6s-6 1-5-2"/><path d="M15 3c3 2 6 2 8 0"/></g><circle cx="6" cy="6" r="1.6" fill="#d2b46a"/></svg><svg class="cor bl" viewBox="0 0 44 22" aria-hidden="true"><g fill="none" stroke="#b39556" stroke-width="1.4"><path d="M3 19V7c0-3 2-4 5-4h33"/><path d="M8 3c4 0 6 3 4 6s-6 1-5-2"/><path d="M15 3c3 2 6 2 8 0"/></g><circle cx="6" cy="6" r="1.6" fill="#d2b46a"/></svg><svg class="cor br" viewBox="0 0 44 22" aria-hidden="true"><g fill="none" stroke="#b39556" stroke-width="1.4"><path d="M3 19V7c0-3 2-4 5-4h33"/><path d="M8 3c4 0 6 3 4 6s-6 1-5-2"/><path d="M15 3c3 2 6 2 8 0"/></g><circle cx="6" cy="6" r="1.6" fill="#d2b46a"/></svg>
@@ -131,7 +131,7 @@ for(const l of LANGS){
  for(const a of areas){write(url(l,a)+'index.html',page(l,a));urls.push(url(l,a));
   for(const h of a.hogueras){write(url(l,a,h)+'index.html',page(l,a,h));urls.push(url(l,a,h))}}
  /* árbol para el mapa de rutas: i = orden en la ruta, p = hoguera anterior */
- write(url(l)+'rutas.json',JSON.stringify(all.map(({a,h},i)=>({id:h.id,i,n:nm(h,l,'nombre'),a:nm(a,l,'area'),u:url(l,a,h),p:RT[h.id].from,g:gate(h.id,l),o:RT[h.id].opt,c:RT[h.id].conf}))));
+ write(url(l)+'rutas.json',JSON.stringify(all.map(({a,h},i)=>({id:h.id,i,n:nm(h,l,'nombre'),a:nm(a,l,'area'),u:url(l,a,h),p:RT[h.id].from,b:RT[h.id].jefe[LI[l]]||'',q:RT[h.id].req[LI[l]]||'',o:RT[h.id].opt,c:RT[h.id].conf}))));
  write(url(l)+'details.json',JSON.stringify(Object.fromEntries(all.map(({a,h})=>[url(l,a,h),{...meta(l,a,h),h:detail(l,a,h)}]))));
  write(url(l)+'data.json',JSON.stringify(areas.map(a=>({id:a.id,name:nm(a,l,'area'),dlc:a.dlc,url:url(l,a),bonfires:a.hogueras.map(h=>({id:h.id,name:nm(h,l,'nombre'),url:url(l,a,h)}))}))));
 }

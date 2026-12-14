@@ -142,17 +142,30 @@ function mapTarget(){
  const b=bfs()[bi];if(b&&(focus==='strip'||!$('detail').hidden))return b.dataset.id;
  return strips[ai]?.querySelector('.bf')?.dataset.id;
 }
+let mapMode='path',mapTgt=null;
+function renderMap(target){
+ const kids=new Map(),by={};for(const n of RD){by[n.id]=n;if(!kids.has(n.p))kids.set(n.p,[]);kids.get(n.p).push(n)}
+ const chain=[];for(let n=by[target];n;n=by[n.p])chain.unshift(n);
+ const path=new Set(chain.map(n=>n.id));
+ const tags=n=>[n.b&&`<span class="tag boss">${escH(L.boss)}: ${escH(n.b)}</span>`,n.q&&`<span class="tag req">${escH(L.req)}: ${escH(n.q)}</span>`,n.o&&`<span class="tag opt">${escH(L.optional)}</span>`,n.c==='b'&&`<span class="tag opt">${escH(L.toConfirm)}</span>`].filter(Boolean).join('');
+ let body;
+ if(mapMode==='path'){
+  body=`<ol class="tl">${chain.map((n,i)=>`<li><a class="rt${n.id===target?' tg':''}" href="${n.u}" data-id="${n.id}"><i>${i+1}</i><span class="t"><b>${escH(n.n)}</b><small>${escH(n.a)}</small>${tags(n)}</span></a></li>`).join('')}</ol>`;
+ }else{
+  const size=n=>1+(kids.get(n.id)||[]).reduce((s,c)=>s+size(c),0);
+  const rows=[];
+  const walk=(n,ind)=>{rows.push([n,ind]);const ch=[...(kids.get(n.id)||[])];if(!ch.length)return;
+   const main=ch.reduce((a,b)=>size(b)>size(a)?b:a);ch.splice(ch.indexOf(main),1);ch.sort((a,b)=>a.i-b.i).forEach(c=>walk(c,ind+1));walk(main,ind)};
+  (kids.get(null)||[]).forEach(n=>walk(n,0));
+  body=`<div class="tree">${rows.map(([n,ind])=>`<a class="rt${path.has(n.id)?' on':''}${n.id===target?' tg':''}${n.o?' opt':''}" href="${n.u}" data-id="${n.id}" style="--i:${ind}"><span class="t"><b>${escH(n.n)}</b><small>${escH(n.a)}</small>${tags(n)}</span></a>`).join('')}</div>`;
+ }
+ const seg=(m,t)=>`<button type="button" data-m="${m}" aria-pressed="${mapMode===m}">${escH(t)}</button>`;
+ RO.innerHTML=`<div class="mhead"><h1>${escH(L.map)}</h1><button id="rclose" type="button">${escH(L.close)} ✕</button></div><div class="seg">${seg('path',L.mapPath)}${seg('all',L.mapAll)}</div><p class="intro">${escH(mapMode==='path'?L.mapIntroPath:L.mapIntro)}</p>${body}`;
+ RO.scrollTop=0;
+}
 async function openMap(target=mapTarget()){
  if(!RD){try{RD=await(await fetch(L.routes)).json()}catch{return}}
- const kids=new Map(),by={};for(const n of RD){by[n.id]=n;if(!kids.has(n.p))kids.set(n.p,[]);kids.get(n.p).push(n)}
- const size=n=>1+(kids.get(n.id)||[]).reduce((s,c)=>s+size(c),0);
- const path=new Set();for(let n=target;n;n=by[n]?.p)path.add(n);
- const rows=[];
- const walk=(n,ind)=>{rows.push([n,ind]);const ch=[...(kids.get(n.id)||[])];if(!ch.length)return;
-  const main=ch.reduce((a,b)=>size(b)>size(a)?b:a);ch.splice(ch.indexOf(main),1);ch.sort((a,b)=>a.i-b.i).forEach(c=>walk(c,ind+1));walk(main,ind)};
- (kids.get(null)||[]).forEach(n=>walk(n,0));
- RO.innerHTML=`<button id="rclose" type="button">${escH(L.close)} ✕</button><h1>${escH(L.map)}</h1><p class="intro">${escH(L.mapIntro)}</p><div class="tree">${rows.map(([n,ind])=>
-  `<a class="rt${path.has(n.id)?' on':''}${n.id===target?' tg':''}${n.o?' opt':''}" href="${n.u}" data-id="${n.id}" style="--i:${ind}"><b>${escH(n.n)}</b> <small>${escH(n.a)}${n.o?' · '+escH(L.optional):''}${n.c==='b'?' · '+escH(L.toConfirm):''}</small>${n.g?`<span class="cr">${escH(n.g)}</span>`:''}</a>`).join('')}</div>`;
+ mapTgt=target;mapMode='path';renderMap(target);
  mapFrom=document.activeElement;RO.hidden=false;
  const t=RO.querySelector('.rt.tg')||RO.querySelector('.rt');t.scrollIntoView({block:'center'});gpFocus(t);
 }
@@ -160,6 +173,7 @@ function closeMap(){RO.hidden=true;document.querySelector('.gpf')?.classList.rem
 document.addEventListener('click',e=>{
  const m=e.target.closest('#mapb,.mapbtn');if(m){e.preventDefault();openMap(m.dataset.map||undefined);return}
  if(e.target.closest('#rclose')){closeMap();return}
+ const sg=e.target.closest('#routes [data-m]');if(sg){mapMode=sg.dataset.m;renderMap(mapTgt);const t=RO.querySelector('.rt.tg')||RO.querySelector('.rt');t?.scrollIntoView({block:'center'});gpFocus(RO.querySelector(`[data-m="${mapMode}"]`));return}
  const a=e.target.closest('#routes a.rt');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0){e.preventDefault();RO.hidden=true;go(a.href)}
 });
 /* teclado: M abre/cierra el mapa; con el mapa abierto, flechas, Enter y Esc actúan dentro de él */

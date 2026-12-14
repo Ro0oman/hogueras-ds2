@@ -57,9 +57,12 @@
   "seeMap": "Ver en el mapa de rutas",
   "map": "Mapa de rutas",
   "mapShort": "Mapa",
-  "mapIntro": "La ruta habitual de una partida. Cada hoguera cuelga de la que hay que encender antes; las ramas sangradas son zonas que se abren desde la hoguera de encima. En dorado, el camino hasta la hoguera elegida.",
+  "mapIntro": "Cada hoguera cuelga de la que hay que encender antes. Las ramas con sangría se abren desde la de encima. En dorado, el camino hasta la elegida.",
   "optional": "opcional",
-  "toConfirm": "por confirmar"
+  "toConfirm": "por confirmar",
+  "mapPath": "Mi camino",
+  "mapAll": "Todo el mapa",
+  "mapIntroPath": "Las hogueras que hay que encender, en orden, desde el inicio hasta esta."
  },
  "en": {
   "locale": "en_US",
@@ -119,8 +122,11 @@
   "seeMap": "See on the route map",
   "map": "Route map",
   "mapShort": "Map",
-  "mapIntro": "The usual route through a playthrough. Each bonfire hangs from the one you must light before it; indented branches are areas that open from the bonfire above. In gold, the path to the chosen bonfire.",
+  "mapIntro": "Each bonfire hangs from the one you must light before it. Indented branches open from the bonfire above. In gold, the path to the chosen one.",
   "optional": "optional",
-  "toConfirm": "to be confirmed"
+  "toConfirm": "to be confirmed",
+  "mapPath": "My path",
+  "mapAll": "Full map",
+  "mapIntroPath": "The bonfires to light, in order, from the start to this one."
  }
 }
