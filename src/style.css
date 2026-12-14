@@ -146,7 +146,8 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font
 @media(max-aspect-ratio:1/1),(max-width:700px){
  #detail{left:0;right:0;top:auto;bottom:0;width:100%;max-height:94dvh;transform:none;border-width:2px 0 0;box-shadow:0 -10px 40px #000}
  #detail:not([hidden]){animation-name:sheetup}
- .dhead{padding:20px 62px 14px 16px}.dbody{grid-template-columns:1fr;padding:14px 12px;gap:12px}.card:first-child{grid-row:auto}
+ .dhead{padding:26px 62px 14px 16px;position:relative}.dhead::before{content:"";position:absolute;left:50%;top:8px;width:42px;height:4px;margin-left:-21px;border-radius:2px;background:#8f7a4c;opacity:.8}
+ #detail{touch-action:pan-y}.dbody{grid-template-columns:1fr;padding:14px 12px;gap:12px}.card:first-child{grid-row:auto}
  .credit{padding:0 12px 12px}.dnav a,.dnav .off{padding:8px 12px;min-height:64px}.dnav span{font-size:16px}
 }
 

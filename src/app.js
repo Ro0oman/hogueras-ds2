@@ -84,6 +84,24 @@ function closeDetail(){
  $('detail').hidden=true;
  if(keep>=0&&bfs()[keep]){focus='strip';bi=keep;show();bfs()[bi].focus({preventScroll:true})}else{focus='grid';bi=-1;show();t.focus({preventScroll:true})}
 }
+/* móvil: arrastrar la ficha hacia abajo para cerrarla (solo si está arriba del todo; si no, es scroll normal) */
+{
+ const mq=matchMedia('(max-aspect-ratio:1/1),(max-width:700px)'),d=$('detail'),dim=$('dim');
+ let y0=0,dy=0,t0=0,on=false;
+ const reset=()=>{d.style.transition=d.style.transform='';dim.style.transition=dim.style.opacity=''};
+ d.addEventListener('touchstart',e=>{if(!mq.matches||e.touches.length!==1||d.scrollTop>0||e.target.closest('iframe'))return;y0=e.touches[0].clientY;dy=0;t0=e.timeStamp;on=true},{passive:true});
+ d.addEventListener('touchmove',e=>{
+  if(!on)return;dy=e.touches[0].clientY-y0;
+  if(dy<=0||d.scrollTop>0){if(dy<=0&&d.style.transform)reset();return}
+  e.preventDefault();d.style.transition='none';d.style.transform=`translateY(${dy}px)`;dim.style.transition='none';dim.style.opacity=Math.max(0,1-dy/d.clientHeight)},{passive:false});
+ const end=e=>{
+  if(!on)return;on=false;if(dy<=0){reset();return}
+  const fast=dy/(e.timeStamp-t0)>.6;
+  if(dy>110||fast){d.style.transition='transform .18s ease-in';d.style.transform='translateY(100%)';dim.style.transition='opacity .18s';dim.style.opacity=0;setTimeout(()=>{closeDetail();reset()},180)}
+  else{d.style.transition='transform .2s cubic-bezier(.2,.8,.2,1)';d.style.transform='';dim.style.transition='opacity .2s';dim.style.opacity='';setTimeout(reset,220)}
+ };
+ d.addEventListener('touchend',end);d.addEventListener('touchcancel',end);
+}
 /* hoguera anterior (0) o siguiente (1) desde la ficha */
 const pn=i=>{const a=$('detail').querySelectorAll('.pn > *')[i];if(a?.href)go(a.href,'replace')};
 
