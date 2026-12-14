@@ -2,11 +2,15 @@
 import {readFileSync,writeFileSync,mkdirSync,rmSync,cpSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 
+import {createHash} from 'node:crypto';
+const ver=f=>createHash('sha1').update(readFileSync(f)).digest('hex').slice(0,8); // evita cachés viejas
+const V={css:ver('src/style.css'),js:ver('src/app.js'),rt:ver('src/rutas.json')};
 const SITE=(process.env.SITE_URL||'https://ds2bonfires.romandev.app').replace(/\/$/,'');
 const LANGS=['es','en'], DEFAULT='es';
 const data=JSON.parse(readFileSync('src/hogueras.json','utf8'));
 const ui=JSON.parse(readFileSync('src/i18n.json','utf8'));
-const det=JSON.parse(readFileSync('src/detalles.json','utf8')); // { "<id hoguera>": {como_llegar:{es,en}, youtube, wiki, imagen, datos:{es:{},en:{}}} }
+const det=JSON.parse(readFileSync('src/detalles.json','utf8'));
+const RT=JSON.parse(readFileSync('src/rutas.json','utf8')); // árbol de desbloqueo: from, req, jefe, ruta, opt, conf // { "<id hoguera>": {como_llegar:{es,en}, youtube, wiki, imagen, datos:{es:{},en:{}}} }
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const fmt=(s,v)=>s.replace(/\{(\w+)\}/g,(_,k)=>v[k]);
@@ -20,10 +24,18 @@ for(const l of LANGS){
 }
 const all=areas.flatMap(a=>a.hogueras.map(h=>({a,h})));
 const total=all.length;
+const byId=Object.fromEntries(all.map(x=>[x.h.id,x]));
+const LI={es:0,en:1};
+/* hogueras desde el inicio hasta id, en orden */
+const chain=id=>{const c=[];for(let n=id;n;n=RT[n]?.from)c.unshift(n);return c};
+const howOf=(h,l)=>det[h.id]?.como_llegar?.[l]||RT[h.id]?.ruta?.[LI[l]]||'';
+/* requisito y jefe de una hoguera, en una línea */
+const gate=(id,l)=>{const r=RT[id],T=ui[l];if(!r)return '';return [r.jefe[LI[l]]&&`${T.boss}: ${r.jefe[LI[l]]}`,r.req[LI[l]]&&`${T.req}: ${r.req[LI[l]]}`].filter(Boolean).join(' · ')};
+// imágenes de Fextralife alojadas en public/img (scripts/imagenes.mjs)
+const img=(dir,id)=>{for(const e of ['webp','png','jpg'])if(existsSync(`public/img/${dir}/${id}.${e}`))return `/img/${dir}/${id}.${e}`;return ''};
 const nm=(o,l,k)=>o[k+'_'+l];
 const url=(l,a,h)=>`/${l}/${a?a.slug[l]+'/':''}${h?h.slug[l]+'/':''}`;
 const abs=u=>SITE+u;
-const hue=id=>{let h=2166136261;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)%360};
 
 const wikiUrl=h=>det[h.id]?.wiki||'https://darksouls2.wiki.fextralife.com/'+encodeURIComponent(h.nombre_en).replace(/%20/g,'+').replace(/'/g,"%27");
 const ytSearch=h=>'https://www.youtube.com/results?search_query='+encodeURIComponent('Dark Souls 2 '+h.nombre_en+' bonfire');
@@ -35,40 +47,46 @@ function head({l,title,desc,path,type='website',extra=''}){
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${abs(path[l])}">${alts}
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="${esc(T.site)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${abs(path[l])}"><meta property="og:locale" content="${T.locale}">${LANGS.filter(x=>x!==l).map(x=>`<meta property="og:locale:alternate" content="${ui[x].locale}">`).join('')}<meta property="og:image" content="${SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css">${extra}`;
+<link rel="preload" href="/img/fondo-menu.webp" as="image" type="image/webp" fetchpriority="high"><link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=${V.css}">${extra}`;
 }
 
+const hue=id=>{let h=2166136261;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)%360};
 function detail(l,a,h){
  const T=ui[l],i=all.findIndex(x=>x.h===h),prev=all[i-1],next=all[i+1],d=det[h.id]||{};
- const how=d.como_llegar?.[l];
+ const how=howOf(h,l),r=RT[h.id],g=gate(h.id,l);
  const other=l==='es'?h.nombre_en:h.nombre_es;
- const chips=[`<span class="chip">${T.fOrder} ${h.orden}/${total}</span>`,`<span class="chip${a.dlc?' dlc':''}">${a.dlc?'DLC · '+esc(a.dlc):T.fBase}</span>`].join('');
- const route=`<ol class="route">${a.hogueras.map(y=>y===h?`<li class="cur" aria-current="step"><span>${esc(nm(y,l,'nombre'))}</span></li>`:`<li><a class="nav" href="${url(l,a,y)}">${esc(nm(y,l,'nombre'))}</a></li>`).join('')}</ol>`;
+ const chips=`<span class="chip">${T.fOrder} ${h.orden}/${total}</span><span class="chip${a.dlc?' dlc':''}">${a.dlc?'DLC · '+esc(a.dlc):T.fBase}</span>`;
  const rows=[[T.fArea,`<a class="nav" href="${url(l,a)}">${esc(nm(a,l,'area'))}</a>`],[T.fNameEn,esc(h.nombre_en)],[T.fNameEs,esc(h.nombre_es)]];
  if(a.nota&&l==='es')rows.push([T.fNote,esc(a.nota)]);
  if(h.duda&&l==='es')rows.push([T.fDoubt,esc(h.duda)]);
  for(const [k,v] of Object.entries(d.datos?.[l]||{}))rows.push([esc(k),esc(v)]);
  const nav=(x,cls,lab)=>x?`<a class="nav ${cls}" href="${url(l,x.a,x.h)}"><small>${lab}</small><span>${esc(nm(x.h,l,'nombre'))}</span></a>`:`<span class="${cls} off"></span>`;
  const video=d.youtube?`<div class="video"><button type="button" data-yt="${esc(d.youtube)}" data-title="${esc(nm(h,l,'nombre'))}"><span>▶</span>${T.loadVideo}</button></div>`:`<a class="btn" href="${ytSearch(h)}" target="_blank" rel="noopener">▶ ${T.videoSearch} ↗</a>`;
+ const chain_=`<ol class="chain">${chain(h.id).map((id,i)=>{const x=byId[id],gg=i?gate(id,l):'';return `<li${id===h.id?' class="here"':''}><a class="nav" href="${url(l,x.a,x.h)}">${esc(nm(x.h,l,'nombre'))}</a> <small>${esc(nm(x.a,l,'area'))}</small>${gg?`<span class="cr">${esc(gg)}</span>`:''}</li>`}).join('')}</ol>`;
  return `<button id="close" type="button" aria-label="${T.close}">✕</button>
 <header class="dhead" style="--h:${hue(h.id)}"><p class="crumb"><a class="nav" href="${url(l,a)}">${esc(nm(a,l,'area'))}</a></p>
 <h1>${esc(nm(h,l,'nombre'))}</h1><p class="alt" lang="${l==='es'?'en':'es'}">${esc(other)}</p><div class="chips">${chips}</div></header>
 ${d.imagen?`<img class="shot" src="/${esc(d.imagen)}" alt="${esc(nm(h,l,'nombre'))}" width="480" height="270">`:''}
-<div class="dbody"><section class="card"><h2>${T.how}</h2>${how?how.split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join(''):`<p class="muted">${T.howPending}</p>${route}`}</section>
+<div class="dbody"><section class="card"><h2>${T.how}</h2>${how?how.split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join(''):`<p class="muted">${T.howPending}</p>`}${g?`<p class="req">${esc(g)}</p>`:''}${r?.conf==='b'?`<p class="unsure">${T.unsure}</p>`:''}
+<h3>${T.unlock}</h3><p class="req">${T.unlockIntro}</p>${chain_}<p><button type="button" class="mapbtn" data-map="${h.id}">${T.seeMap}</button></p></section>
 <section class="card"><h2>${T.video}</h2>${video}</section>
 <section class="card"><h2>${T.data}</h2><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></section>
 <a class="btn wiki" href="${esc(wikiUrl(h))}" target="_blank" rel="noopener">${T.wiki} ↗</a></div>
 <p class="credit">${T.credits}</p>
-<footer class="dnav">${nav(prev,'prev','← '+T.prev)}${nav(next,'next',T.next+' →')}</footer>`;
+<footer class="dnav pn">${nav(prev,'prev','← '+T.prev)}${nav(next,'next',T.next+' →')}</footer>`;
 }
-
 function meta(l,a,h){
  const T=ui[l];
- if(h){const n=nm(h,l,'nombre'),an=nm(a,l,'area');return{title:fmt(T.bonfireTitle,{b:n,a:an}),desc:fmt(det[h.id]?.como_llegar?.[l]?T.bonfireDescHow:T.bonfireDesc,{b:n,a:an,n:h.orden,t:total})}}
+ if(h){const n=nm(h,l,'nombre'),an=nm(a,l,'area');return{title:fmt(T.bonfireTitle,{b:n,a:an}),desc:fmt(howOf(h,l)?T.bonfireDescHow:T.bonfireDesc,{b:n,a:an,n:h.orden,t:total})}}
  if(a){const an=nm(a,l,'area');return{title:fmt(T.areaTitle,{a:an}),desc:fmt(T.areaDesc,{a:an,list:a.hogueras.map(x=>nm(x,l,'nombre')).join(', ')})}}
  return{title:T.homeTitle,desc:T.homeDesc};
 }
 
+// orden de las áreas en el menú de viaje del juego (difiere del orden de la ruta)
+const swap=(arr,a,b)=>{const i=arr.findIndex(x=>x.id===a),j=arr.findIndex(x=>x.id===b);[arr[i],arr[j]]=[arr[j],arr[i]];return arr};
+const menu=swap(swap([...areas],'things-betwixt','majula'),'belfry-luna','sinner-s-rise');
+// adorno dorado del centro del marco
+const ORN=`<svg class="orn" viewBox="0 0 130 18" aria-hidden="true"><g fill="none" stroke="#b39556" stroke-width="1.3"><path d="M2 9h40M88 9h40"/><path d="M42 9c6-7 14-7 18 0M88 9c-6-7-14-7-18 0"/><path d="M60 9c2 4 8 4 10 0M42 9c6 6 12 6 16 2M88 9c-6 6-12 6-16 2"/><circle cx="65" cy="6" r="2.4" fill="#b39556"/></g></svg>`;
 function page(l,a,h){
  const T=ui[l];
  const cur=a||areas.find(x=>x.slug.es==='majula');
@@ -76,29 +94,33 @@ function page(l,a,h){
  const {title,desc}=meta(l,a,h);
  const crumbs=[[T.site,url(l)],...(a?[[nm(a,l,'area'),url(l,a)]]:[]),...(h?[[nm(h,l,'nombre'),url(l,a,h)]]:[])];
  const ld=`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c[0],item:abs(c[1])}))})}</script>`;
- const tiles=areas.map(x=>`<a class="tile" href="${url(l,x)}" data-id="${x.id}" data-slug="${x.slug[l]}" data-name="${esc(nm(x,l,'area'))}" data-title="${esc(meta(l,x).title)}" data-desc="${esc(meta(l,x).desc)}" style="--h:${hue(x.id)}"><span class="nm">${esc(nm(x,l,'area'))}</span></a>`).join('');
- const strips=areas.map(x=>`<div class="strip" data-area="${x.slug[l]}" role="list" aria-label="${T.bonfiresOf}: ${esc(nm(x,l,'area'))}"${x===cur?'':' hidden'}>${x.hogueras.map((y,i)=>`<a class="bf" role="listitem" href="${url(l,x,y)}" data-id="${y.id}" data-slug="${y.slug[l]}" data-name="${esc(nm(y,l,'nombre'))}" style="--h:${hue(y.id)}"${det[y.id]?.imagen?` data-img="/${esc(det[y.id].imagen)}"`:''}><span class="n">${i+1}</span><span class="bn">${esc(nm(y,l,'nombre'))}</span></a>`).join('')}${'<span class="bf empty" aria-hidden="true"></span>'.repeat(Math.max(0,5-x.hogueras.length))}</div>`).join('');
+ const tiles=menu.map(x=>`<a class="tile" href="${url(l,x)}" data-id="${x.id}" data-slug="${x.slug[l]}" data-name="${esc(nm(x,l,'area'))}" data-title="${esc(meta(l,x).title)}" data-desc="${esc(meta(l,x).desc)}"${img('areas',x.id)?` data-img="${img('areas',x.id)}"`:''}><span class="nm">${esc(nm(x,l,'area'))}</span></a>`).join('');
+ const strips=menu.map(x=>`<div class="strip" data-area="${x.slug[l]}" role="list" aria-label="${T.bonfiresOf}: ${esc(nm(x,l,'area'))}"${x===cur?'':' hidden'}>${x.hogueras.map((y,i)=>`<a class="bf" role="listitem" href="${url(l,x,y)}" data-id="${y.id}" data-slug="${y.slug[l]}" data-name="${esc(nm(y,l,'nombre'))}"${(det[y.id]?.imagen?'/'+det[y.id].imagen:img('hogueras',y.id))?` data-img="${esc(det[y.id]?.imagen?'/'+det[y.id].imagen:img('hogueras',y.id))}"`:''}><span class="bn">${esc(nm(y,l,'nombre'))}</span><span class="n" title="Intensidad">1</span></a>`).join('')}${'<span class="bf empty" aria-hidden="true"></span>'.repeat(Math.max(0,5-x.hogueras.length))}</div>`).join('');
  const langs=LANGS.map(x=>`<a href="${path[x]}" hreflang="${x}" lang="${x}"${x===l?' aria-current="true"':''}>${x.toUpperCase()}</a>`).join('');
  const barTitle=cur.slug[l]&&nm(cur,l,'area');
  const home=areas[1].hogueras[0];
  const heading=`<div class="title" id="btitle">${esc(nm(h||home,l,'nombre'))}</div>`;
  return `<!DOCTYPE html><html lang="${T.htmlLang}"><head>${head({l,title,desc,path,extra:ld})}</head><body>
 <div id="bg"></div><canvas id="embers"></canvas><div class="vignette"></div>
-<main id="app" data-ui='${esc(JSON.stringify({home:nm(home,l,'nombre'),homeTitle:meta(l).title,homeDesc:meta(l).desc,tapArea:T.tapArea,tapBonfire:T.tapBonfire,unknown:T.unknown,selectArea:T.selectArea,selectBonfire:T.selectBonfire,play:T.play,pause:T.pause,mute:T.mute,unmute:T.unmute,playing:T.playing}))}'>
+<main id="app" data-ui='${esc(JSON.stringify({home:nm(home,l,'nombre'),unknown:T.unknown,selectArea:T.selectArea,selectBonfire:T.selectBonfire,play:T.play,pause:T.pause,mute:T.mute,unmute:T.unmute,playing:T.playing,close:T.close,map:T.map,mapIntro:T.mapIntro,optional:T.optional,toConfirm:T.toConfirm,routes:`/${l}/rutas.json?v=${V.rt}`}))}'>
 <section class="panel" aria-label="${T.menu}">
  ${h?'':`<h1 class="sr">${esc(a?barTitle:T.site)}</h1>`}
- <div class="bar" id="bar">${heading}<nav class="langs" aria-label="${T.langLabel}">${langs}</nav></div>
+ ${ORN}${ORN.replace('class="orn"','class="orn b"')}<svg class="cor tl" viewBox="0 0 44 22" aria-hidden="true"><g fill="none" stroke="#b39556" stroke-width="1.4"><path d="M3 19V7c0-3 2-4 5-4h33"/><path d="M8 3c4 0 6 3 4 6s-6 1-5-2"/><path d="M15 3c3 2 6 2 8 0"/></g><circle cx="6" cy="6" r="1.6" fill="#d2b46a"/></svg><svg class="cor tr" viewBox="0 0 44 22" aria-hidden="true"><g fill="none" stroke="#b39556" stroke-width="1.4"><path d="M3 19V7c0-3 2-4 5-4h33"/><path d="M8 3c4 0 6 3 4 6s-6 1-5-2"/><path d="M15 3c3 2 6 2 8 0"/></g><circle cx="6" cy="6" r="1.6" fill="#d2b46a"/></svg><svg class="cor bl" viewBox="0 0 44 22" aria-hidden="true"><g fill="none" stroke="#b39556" stroke-width="1.4"><path d="M3 19V7c0-3 2-4 5-4h33"/><path d="M8 3c4 0 6 3 4 6s-6 1-5-2"/><path d="M15 3c3 2 6 2 8 0"/></g><circle cx="6" cy="6" r="1.6" fill="#d2b46a"/></svg><svg class="cor br" viewBox="0 0 44 22" aria-hidden="true"><g fill="none" stroke="#b39556" stroke-width="1.4"><path d="M3 19V7c0-3 2-4 5-4h33"/><path d="M8 3c4 0 6 3 4 6s-6 1-5-2"/><path d="M15 3c3 2 6 2 8 0"/></g><circle cx="6" cy="6" r="1.6" fill="#d2b46a"/></svg>
+ <div class="bar" id="bar">${heading}</div>
  <div class="sub" id="bonfire">${esc(barTitle)}</div>
- <div class="gridwrap"><nav class="grid" id="grid" aria-label="${T.areas}">${tiles}</nav></div>
+ <div class="gridwrap" id="gridwrap"><nav class="grid" id="grid" aria-label="${T.areas}">${tiles}</nav></div>
+ <div class="scroll" aria-hidden="true"><span class="up"></span><span class="th" id="thumb"></span><span class="dn"></span></div>
  <div id="strips">${strips}</div>
- ${a&&!h?`<p class="areanote">${esc(l==='es'&&a.nota?a.nota:'')}</p>`:''}
- <div class="foot"><div class="hint"><div id="prompt">${T.selectArea}</div><div class="pad"><b class="kD">✥</b>:${T.select} <button type="button" class="kbtn kA" data-act="ok">A</button>:${T.done} <button type="button" class="kbtn kB" data-act="back">B</button>:${T.back}</div></div>
-  <div class="controls"><button class="ctl" id="play" aria-pressed="false">${T.play}</button><button class="ctl" id="mute" aria-pressed="false">${T.mute}</button><label class="ctl">${T.loadMusic}<input type="file" id="file" accept="audio/*"></label></div></div>
- <div class="note" id="note">${fmt(T.tagline,{n:total,m:areas.length})} ${T.credits}</div>
-</section></main>
-<aside id="detail" class="${h?'open':''}" role="dialog" aria-modal="true" aria-label="${esc(h?nm(h,l,'nombre'):'')}"${h?'':' inert'}><div class="sheet" id="sheet">${h?detail(l,a,h):''}</div></aside>
+</section>
+<div class="hint"><div id="prompt">${T.selectArea}</div><div><i class="ki d" role="img" aria-label="✥"></i>: ${T.select} <i class="ki a" role="img" aria-label="A"></i>: ${T.done} <i class="ki b" role="img" aria-label="B"></i>: ${T.back} <i class="ki x" role="img" aria-label="X">X</i>: ${T.mapShort}</div></div>
+<div class="souls" title="${fmt(T.tagline,{n:total,m:areas.length})}"><i>S</i>${total}</div>
+</main>
+<div class="top"><nav class="langs" aria-label="${T.langLabel}">${langs}</nav><button class="ctl" id="mapb" type="button">${T.map}</button><button class="ctl" id="play" aria-pressed="false">${T.play}</button><button class="ctl" id="mute" aria-pressed="false">${T.mute}</button><label class="ctl">${T.loadMusic}<input type="file" id="file" accept="audio/*"></label></div>
+<div class="note" id="note">${fmt(T.tagline,{n:total,m:areas.length})} ${T.credits}</div>
+<div id="dim"></div><aside id="detail" role="dialog" aria-label="${esc(h?nm(h,l,'nombre'):'')}"${h?'':' hidden'}>${h?detail(l,a,h):''}</aside>
+<aside id="routes" aria-label="${T.map}" hidden></aside>
 <audio id="aud" loop preload="none" src="/majula.mp3"></audio>
-<script src="/app.js" defer></script></body></html>`;
+<script src="/app.js?v=${V.js}" defer></script></body></html>`;
 }
 
 rmSync('dist',{recursive:true,force:true});mkdirSync('dist',{recursive:true});
@@ -108,6 +130,8 @@ for(const l of LANGS){
  write(url(l)+'index.html',page(l));urls.push(url(l));
  for(const a of areas){write(url(l,a)+'index.html',page(l,a));urls.push(url(l,a));
   for(const h of a.hogueras){write(url(l,a,h)+'index.html',page(l,a,h));urls.push(url(l,a,h))}}
+ /* árbol para el mapa de rutas: i = orden en la ruta, p = hoguera anterior */
+ write(url(l)+'rutas.json',JSON.stringify(all.map(({a,h},i)=>({id:h.id,i,n:nm(h,l,'nombre'),a:nm(a,l,'area'),u:url(l,a,h),p:RT[h.id].from,g:gate(h.id,l),o:RT[h.id].opt,c:RT[h.id].conf}))));
  write(url(l)+'details.json',JSON.stringify(Object.fromEntries(all.map(({a,h})=>[url(l,a,h),{...meta(l,a,h),h:detail(l,a,h)}]))));
  write(url(l)+'data.json',JSON.stringify(areas.map(a=>({id:a.id,name:nm(a,l,'area'),dlc:a.dlc,url:url(l,a),bonfires:a.hogueras.map(h=>({id:h.id,name:nm(h,l,'nombre'),url:url(l,a,h)}))}))));
 }
@@ -119,5 +143,5 @@ write('index.html',`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><
 write('404.html',`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{background:#1a0f07;color:#e8e2d4;font:22px/1.5 Georgia,serif;display:grid;place-items:center;height:100vh;margin:0;text-align:center}a{color:#f6c77a}</style></head><body><p>404 — ???<br><a href="/es/">Hogueras de Drangleic</a> · <a href="/en/">Bonfires of Drangleic</a></p></body></html>`);
 cpSync('public','dist',{recursive:true});
 cpSync('src/style.css','dist/style.css');cpSync('src/app.js','dist/app.js');
-if(existsSync('majula.mp3'))cpSync('majula.mp3','dist/majula.mp3'); // solo local: tiene derechos y no se versiona
+if(existsSync('majula.mp3'))cpSync('majula.mp3','dist/majula.mp3')
 console.log(`OK: ${urls.length} páginas, ${total} hogueras, ${areas.length} áreas, SITE=${SITE}`);

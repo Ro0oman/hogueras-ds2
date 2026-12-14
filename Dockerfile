@@ -3,6 +3,7 @@ WORKDIR /app
 COPY build.mjs ./
 COPY src ./src
 COPY public ./public
+COPY majula.mp3 ./
 ARG SITE_URL=https://ds2bonfires.romandev.app
 ENV SITE_URL=$SITE_URL
 RUN node build.mjs
