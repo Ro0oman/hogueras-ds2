@@ -2,6 +2,9 @@
 import {readFileSync,writeFileSync,mkdirSync,rmSync,cpSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 
+import {createHash} from 'node:crypto';
+const ver=f=>createHash('sha1').update(readFileSync(f)).digest('hex').slice(0,8); // evita cachés viejas
+const V={css:ver('src/style.css'),js:ver('src/app.js')};
 const SITE=(process.env.SITE_URL||'https://ds2bonfires.romandev.app').replace(/\/$/,'');
 const LANGS=['es','en'], DEFAULT='es';
 const data=JSON.parse(readFileSync('src/hogueras.json','utf8'));
@@ -20,6 +23,8 @@ for(const l of LANGS){
 }
 const all=areas.flatMap(a=>a.hogueras.map(h=>({a,h})));
 const total=all.length;
+// imágenes de Fextralife alojadas en public/img (scripts/imagenes.mjs)
+const img=(dir,id)=>{for(const e of ['png','jpg','webp'])if(existsSync(`public/img/${dir}/${id}.${e}`))return `/img/${dir}/${id}.${e}`;return ''};
 const nm=(o,l,k)=>o[k+'_'+l];
 const url=(l,a,h)=>`/${l}/${a?a.slug[l]+'/':''}${h?h.slug[l]+'/':''}`;
 const abs=u=>SITE+u;
@@ -34,7 +39,7 @@ function head({l,title,desc,path,type='website',extra=''}){
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${abs(path[l])}">${alts}
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="${esc(T.site)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${abs(path[l])}"><meta property="og:locale" content="${T.locale}">${LANGS.filter(x=>x!==l).map(x=>`<meta property="og:locale:alternate" content="${ui[x].locale}">`).join('')}<meta property="og:image" content="${SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css">${extra}`;
+<link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=${V.css}">${extra}`;
 }
 
 function detail(l,a,h){
@@ -59,6 +64,11 @@ ${d.imagen?`<img src="/${esc(d.imagen)}" alt="${esc(nm(h,l,'nombre'))}" width="4
 <p class="credit">${T.credits}</p>`;
 }
 
+// orden de las áreas en el menú de viaje del juego (difiere del orden de la ruta)
+const swap=(arr,a,b)=>{const i=arr.findIndex(x=>x.id===a),j=arr.findIndex(x=>x.id===b);[arr[i],arr[j]]=[arr[j],arr[i]];return arr};
+const menu=swap(swap([...areas],'things-betwixt','majula'),'belfry-luna','sinner-s-rise');
+// adorno dorado del centro del marco
+const ORN=`<svg class="orn" viewBox="0 0 130 18" aria-hidden="true"><g fill="none" stroke="#b39556" stroke-width="1.3"><path d="M2 9h40M88 9h40"/><path d="M42 9c6-7 14-7 18 0M88 9c-6-7-14-7-18 0"/><path d="M60 9c2 4 8 4 10 0M42 9c6 6 12 6 16 2M88 9c-6 6-12 6-16 2"/><circle cx="65" cy="6" r="2.4" fill="#b39556"/></g></svg>`;
 function page(l,a,h){
  const T=ui[l];
  const cur=a||areas.find(x=>x.slug.es==='majula');
@@ -69,8 +79,8 @@ function page(l,a,h){
  else{title=T.homeTitle;desc=T.homeDesc}
  const crumbs=[[T.site,url(l)],...(a?[[nm(a,l,'area'),url(l,a)]]:[]),...(h?[[nm(h,l,'nombre'),url(l,a,h)]]:[])];
  const ld=`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c[0],item:abs(c[1])}))})}</script>`;
- const tiles=areas.map(x=>`<a class="tile" href="${url(l,x)}" data-id="${x.id}" data-slug="${x.slug[l]}" data-name="${esc(nm(x,l,'area'))}"><span class="nm">${esc(nm(x,l,'area'))}</span></a>`).join('');
- const strips=areas.map(x=>`<div class="strip" data-area="${x.slug[l]}" role="list" aria-label="${T.bonfiresOf}: ${esc(nm(x,l,'area'))}"${x===cur?'':' hidden'}>${x.hogueras.map((y,i)=>`<a class="bf" role="listitem" href="${url(l,x,y)}" data-id="${y.id}" data-slug="${y.slug[l]}" data-name="${esc(nm(y,l,'nombre'))}"${det[y.id]?.imagen?` data-img="/${esc(det[y.id].imagen)}"`:''}><span class="bn">${esc(nm(y,l,'nombre'))}</span><span class="n">${i+1}</span></a>`).join('')}${'<span class="bf empty" aria-hidden="true"></span>'.repeat(Math.max(0,5-x.hogueras.length))}</div>`).join('');
+ const tiles=menu.map(x=>`<a class="tile" href="${url(l,x)}" data-id="${x.id}" data-slug="${x.slug[l]}" data-name="${esc(nm(x,l,'area'))}"${img('areas',x.id)?` data-img="${img('areas',x.id)}"`:''}><span class="nm">${esc(nm(x,l,'area'))}</span></a>`).join('');
+ const strips=menu.map(x=>`<div class="strip" data-area="${x.slug[l]}" role="list" aria-label="${T.bonfiresOf}: ${esc(nm(x,l,'area'))}"${x===cur?'':' hidden'}>${x.hogueras.map((y,i)=>`<a class="bf" role="listitem" href="${url(l,x,y)}" data-id="${y.id}" data-slug="${y.slug[l]}" data-name="${esc(nm(y,l,'nombre'))}"${(det[y.id]?.imagen?'/'+det[y.id].imagen:img('hogueras',y.id))?` data-img="${esc(det[y.id]?.imagen?'/'+det[y.id].imagen:img('hogueras',y.id))}"`:''}><span class="bn">${esc(nm(y,l,'nombre'))}</span><span class="n">${i+1}</span></a>`).join('')}${'<span class="bf empty" aria-hidden="true"></span>'.repeat(Math.max(0,5-x.hogueras.length))}</div>`).join('');
  const langs=LANGS.map(x=>`<a href="${path[x]}" hreflang="${x}" lang="${x}"${x===l?' aria-current="true"':''}>${x.toUpperCase()}</a>`).join('');
  const barTitle=cur.slug[l]&&nm(cur,l,'area');
  const home=areas[1].hogueras[0];
@@ -80,18 +90,21 @@ function page(l,a,h){
 <main id="app" data-ui='${esc(JSON.stringify({home:nm(home,l,'nombre'),unknown:T.unknown,selectArea:T.selectArea,selectBonfire:T.selectBonfire,play:T.play,pause:T.pause,mute:T.mute,unmute:T.unmute,playing:T.playing}))}'>
 <section class="panel" aria-label="${T.menu}">
  ${h?'':`<h1 class="sr">${esc(a?barTitle:T.site)}</h1>`}
- <div class="bar" id="bar">${heading}<nav class="langs" aria-label="${T.langLabel}">${langs}</nav></div>
+ ${ORN}${ORN.replace('class="orn"','class="orn b"')}
+ <div class="bar" id="bar">${heading}</div>
  <div class="sub" id="bonfire">${esc(barTitle)}</div>
- <div class="gridwrap"><nav class="grid" id="grid" aria-label="${T.areas}">${tiles}</nav></div>
+ <div class="gridwrap" id="gridwrap"><nav class="grid" id="grid" aria-label="${T.areas}">${tiles}</nav></div>
+ <div class="scroll" aria-hidden="true"><span class="up"></span><span class="th" id="thumb"></span><span class="dn"></span></div>
  <div id="strips">${strips}</div>
- ${a&&!h?`<p class="areanote">${esc(l==='es'&&a.nota?a.nota:'')}</p>`:''}
- <div class="foot"><div class="hint"><div id="prompt">${T.selectArea}</div><div><b class="kD">✥</b>:${T.select} <b class="kA">A</b>:${T.done} <b class="kB">B</b>:${T.back}</div></div>
-  <div class="controls"><button class="ctl" id="play" aria-pressed="false">${T.play}</button><button class="ctl" id="mute" aria-pressed="false">${T.mute}</button><label class="ctl">${T.loadMusic}<input type="file" id="file" accept="audio/*"></label></div></div>
- <div class="note" id="note">${fmt(T.tagline,{n:total,m:areas.length})} ${T.credits}</div>
-</section></main>
+</section>
+<div class="hint"><div id="prompt">${T.selectArea}</div><div><b class="k kD">✥</b>: ${T.select} ${l==='es'?'<b class="k kX">✕</b>':'<b class="k kA">A</b>'}: ${T.done} ${l==='es'?'<b class="k kO">○</b>':'<b class="k kB">B</b>'}: ${T.back}</div></div>
+<div class="souls" title="${fmt(T.tagline,{n:total,m:areas.length})}"><i>S</i>${total}</div>
+</main>
+<div class="top"><nav class="langs" aria-label="${T.langLabel}">${langs}</nav><button class="ctl" id="play" aria-pressed="false">${T.play}</button><button class="ctl" id="mute" aria-pressed="false">${T.mute}</button><label class="ctl">${T.loadMusic}<input type="file" id="file" accept="audio/*"></label></div>
+<div class="note" id="note">${fmt(T.tagline,{n:total,m:areas.length})} ${T.credits}</div>
 <aside id="detail" aria-label="${esc(h?nm(h,l,'nombre'):'')}"${h?'':' hidden'}>${h?detail(l,a,h):''}</aside>
 <audio id="aud" loop preload="none" src="/majula.mp3"></audio>
-<script src="/app.js" defer></script></body></html>`;
+<script src="/app.js?v=${V.js}" defer></script></body></html>`;
 }
 
 rmSync('dist',{recursive:true,force:true});mkdirSync('dist',{recursive:true});
