@@ -22,7 +22,7 @@ function thumb(name,w,h){const c=document.createElement('canvas');c.width=w;c.he
 
 const paint=(el,key,w,h,l)=>{if(el.dataset.img)el.style.backgroundImage=`url(${el.dataset.img})`;else el.style.backgroundImage=`url(${thumb(key,w,h,l)})`};
 tiles.forEach(t=>paint(t,'A:'+t.dataset.id,320,180,false));
-document.querySelectorAll('a.bf[data-img]').forEach(b=>b.style.backgroundImage=`url(${b.dataset.img})`);
+/* en el juego las ranuras de hoguera son losas de piedra gris con su número, sin imagen */
 
 const curStrip=()=>strips[ai];
 const bfs=()=>[...curStrip().querySelectorAll('a.bf')];
