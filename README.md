@@ -10,7 +10,7 @@ Menú de viaje entre hogueras de Dark Souls II (77 hogueras, 34 áreas, DLC incl
 - `public/`: fuentes (EB Garamond, licencia OFL), `og.png` e imágenes del juego en `public/img/`.
 
 ## Imágenes
-Capturas de la [wiki de Fextralife](https://darksouls2.wiki.fextralife.com): miniatura de cada área (`public/img/areas/`, sacadas con `node scripts/imagenes.mjs`), de cada hoguera (`public/img/hogueras/`, lista en `scripts/hogueras-img.txt`) y el fondo de Majula (`public/img/majula-bg.jpg`, recorte de una captura de la página de Majula). Faltan imágenes de 14 hogueras (Undead Refuge, King's Gate, Brume Tower, Iron Passage, Frozen Eleum Loyce y Grand Cathedral); sus ranuras salen vacías como en el juego. Las de Shrine of Amana y Shulva usan la de su primera hoguera.
+Capturas de la [wiki de Fextralife](https://darksouls2.wiki.fextralife.com): miniatura de cada área (`public/img/areas/`, sacadas con `node scripts/imagenes.mjs`), de cada hoguera (`public/img/hogueras/`, lista en `scripts/hogueras-img.txt`) y el fondo de Majula (`public/img/majula-bg.jpg`, recorte de una captura de la página de Majula). Faltan imágenes de 14 hogueras (Undead Refuge, King's Gate, Brume Tower, Iron Passage, Frozen Eleum Loyce y Grand Cathedral); sus ranuras salen vacías como en el juego. Las de Shrine of Amana y Shulva usan la de su primera hoguera, y Grand Cathedral la de Frozen Eleum Loyce (la wiki solo tiene un mapa).
 
 ## Local
 ```

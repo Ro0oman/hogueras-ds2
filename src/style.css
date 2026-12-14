@@ -40,7 +40,8 @@ main{position:fixed;z-index:2;left:50%;top:50%;width:calc(1280*var(--u));height:
  background:linear-gradient(#56626d,#3a434b 50%,#262c31);border:calc(1*var(--u)) solid #6f7c87;border-bottom-color:#1a1e22;white-space:nowrap}
 
 /* rejilla de áreas: 4 columnas, 3 filas visibles */
-.gridwrap{position:absolute;left:calc(50*var(--u));top:calc(91*var(--u));width:calc(758*var(--u));height:calc(326*var(--u));overflow:hidden}
+.gridwrap{position:absolute;left:calc(50*var(--u));top:calc(91*var(--u));width:calc(758*var(--u));height:calc(326*var(--u));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gridwrap::-webkit-scrollbar{display:none}
 .grid{display:grid;grid-template-columns:repeat(4,calc(180*var(--u)));grid-auto-rows:calc(102*var(--u));column-gap:calc(12*var(--u));row-gap:calc(8*var(--u));padding:calc(2*var(--u))}
 .tile{position:relative;display:block;background:#0c0d0f center/cover;border:calc(2*var(--u)) solid #d8dade;box-shadow:0 0 0 calc(1*var(--u)) #000,inset 0 0 0 calc(1*var(--u)) #000;outline:none;text-decoration:none}
 .tile .nm{position:absolute;left:calc(6*var(--u));right:calc(6*var(--u));bottom:calc(4*var(--u));font-size:calc(13*var(--u));color:#e8e2d4;text-shadow:0 1px 3px #000;opacity:0}
@@ -53,7 +54,7 @@ main{position:fixed;z-index:2;left:50%;top:50%;width:calc(1280*var(--u));height:
 /* barra de desplazamiento */
 .scroll{position:absolute;left:calc(813*var(--u));top:calc(93*var(--u));width:calc(8*var(--u));height:calc(318*var(--u))}
 .scroll::before{content:"";position:absolute;left:calc(3*var(--u));top:calc(10*var(--u));bottom:calc(10*var(--u));width:calc(2*var(--u));background:#14161a;box-shadow:0 0 0 calc(1*var(--u)) #4c5257}
-.scroll .up,.scroll .dn{position:absolute;left:0;width:0;height:0;border-left:calc(4*var(--u)) solid transparent;border-right:calc(4*var(--u)) solid transparent}
+.scroll .up,.scroll .dn{position:absolute;cursor:pointer;left:0;width:0;height:0;border-left:calc(4*var(--u)) solid transparent;border-right:calc(4*var(--u)) solid transparent}
 .scroll .up{top:0;border-bottom:calc(8*var(--u)) solid #d9a93e}.scroll .dn{bottom:0;border-top:calc(8*var(--u)) solid #d9a93e}
 .scroll .th{position:absolute;left:calc(1*var(--u));width:calc(6*var(--u));background:linear-gradient(90deg,#5a5f64,#30353a);border:calc(1*var(--u)) solid #777}
 
@@ -112,19 +113,24 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}dt{c
 .credit{margin-top:22px;font-size:13px;color:#999}
 /* móvil / pantallas verticales: lienzo de 900x720 que ocupa todo el ancho, textos y barras más grandes */
 @media(max-aspect-ratio:1/1){
- :root{--u:min(calc(100vw / 900),calc(100vh / 720))}
- main{width:calc(900*var(--u))}
- .panel{left:calc(22*var(--u));top:calc(20*var(--u));height:calc(560*var(--u))}
+ :root{--u:min(calc(100vw / 900),calc(100vh / 1000))}
+ main{width:calc(900*var(--u));height:calc(1000*var(--u))}
+ .panel{left:calc(22*var(--u));top:calc(20*var(--u));height:calc(860*var(--u))}
+ /* 3 columnas de miniaturas grandes y 4 filas visibles */
+ .gridwrap{height:calc(580*var(--u))}
+ .grid{grid-template-columns:repeat(3,calc(244*var(--u)));grid-auto-rows:calc(138*var(--u))}
+ .scroll{height:calc(574*var(--u))}
+ #strips{top:calc(712*var(--u));height:calc(118*var(--u))}
  .bar{height:calc(44*var(--u))}
  .title{font-size:calc(32*var(--u))}
  .sub{top:calc(75*var(--u));height:calc(36*var(--u));font-size:calc(28*var(--u))}
  .gridwrap{top:calc(117*var(--u))}
  .scroll{top:calc(119*var(--u))}
- #strips{top:calc(448*var(--u))}
+
  .bf .n{font-size:calc(28*var(--u))}
- .hint{left:calc(40*var(--u));top:calc(592*var(--u));font-size:calc(28*var(--u))}
+ .hint{left:calc(40*var(--u));top:calc(892*var(--u));font-size:calc(28*var(--u))}
  .k{width:calc(28*var(--u));height:calc(28*var(--u));font-size:calc(19*var(--u))}
- .souls{left:calc(560*var(--u));top:calc(600*var(--u));width:calc(318*var(--u));height:calc(52*var(--u));font-size:calc(32*var(--u));padding-left:calc(64*var(--u))}
+ .souls{left:calc(560*var(--u));top:calc(900*var(--u));width:calc(318*var(--u));height:calc(52*var(--u));font-size:calc(32*var(--u));padding-left:calc(64*var(--u))}
  .souls i{width:calc(36*var(--u));height:calc(36*var(--u));font-size:calc(24*var(--u))}
  .top{opacity:.7;left:8px;right:8px;top:8px;justify-content:center;flex-wrap:wrap}
  .langs a,button.ctl,label.ctl{font-size:13px;padding:3px 8px;min-height:30px;white-space:nowrap}
