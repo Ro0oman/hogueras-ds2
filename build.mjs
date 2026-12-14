@@ -24,7 +24,7 @@ for(const l of LANGS){
 const all=areas.flatMap(a=>a.hogueras.map(h=>({a,h})));
 const total=all.length;
 // imágenes de Fextralife alojadas en public/img (scripts/imagenes.mjs)
-const img=(dir,id)=>{for(const e of ['png','jpg','webp'])if(existsSync(`public/img/${dir}/${id}.${e}`))return `/img/${dir}/${id}.${e}`;return ''};
+const img=(dir,id)=>{for(const e of ['webp','png','jpg'])if(existsSync(`public/img/${dir}/${id}.${e}`))return `/img/${dir}/${id}.${e}`;return ''};
 const nm=(o,l,k)=>o[k+'_'+l];
 const url=(l,a,h)=>`/${l}/${a?a.slug[l]+'/':''}${h?h.slug[l]+'/':''}`;
 const abs=u=>SITE+u;
@@ -39,7 +39,7 @@ function head({l,title,desc,path,type='website',extra=''}){
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${abs(path[l])}">${alts}
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="${esc(T.site)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${abs(path[l])}"><meta property="og:locale" content="${T.locale}">${LANGS.filter(x=>x!==l).map(x=>`<meta property="og:locale:alternate" content="${ui[x].locale}">`).join('')}<meta property="og:image" content="${SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=${V.css}">${extra}`;
+<link rel="preload" href="/img/fondo-menu.webp" as="image" type="image/webp" fetchpriority="high"><link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=${V.css}">${extra}`;
 }
 
 function detail(l,a,h){

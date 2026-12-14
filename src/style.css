@@ -11,12 +11,12 @@ a{color:#f0d38c}
 /* escena de fondo: Majula (captura de Fextralife) */
 /* fondo: la escena de Majula de la captura de referencia. Dentro del lienzo va a tamaño exacto (el menú original queda bajo el nuestro);
    fuera, la misma imagen desenfocada rellena los bordes en pantallas que no son 16:9 */
-#bg{position:fixed;inset:-40px;z-index:0;background:#4a3826 url(/img/fondo-menu.jpg) center/cover no-repeat;filter:blur(18px) brightness(.8)}
+#bg{position:fixed;inset:-40px;z-index:0;background:#4a3826 url(/img/fondo-menu.webp) center/cover no-repeat;filter:blur(18px) brightness(.8)}
 #embers{display:none}
 .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 100% at 50% 45%,transparent 55%,rgba(0,0,0,.45))}
 
 /* lienzo 1280x720 centrado */
-main{position:fixed;z-index:2;left:50%;top:50%;width:calc(1280*var(--u));height:calc(720*var(--u));transform:translate(-50%,-50%);background:url(/img/fondo-menu.jpg) 0 0/calc(1280*var(--u)) calc(720*var(--u)) no-repeat}
+main{position:fixed;z-index:2;left:50%;top:50%;width:calc(1280*var(--u));height:calc(720*var(--u));transform:translate(-50%,-50%);background:url(/img/fondo-menu.webp) 0 0/calc(1280*var(--u)) calc(720*var(--u)) no-repeat}
 
 /* marco de piedra */
 .panel{position:absolute;left:calc(180*var(--u));top:calc(85*var(--u));width:calc(855*var(--u));height:calc(530*var(--u));
@@ -157,9 +157,9 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}dt{c
  :root{--u:min(calc(100vw / 880),calc(100vh / 760))}
  main{width:calc(880*var(--u));height:calc(760*var(--u));background:none}
  main::before{content:"";position:absolute;left:0;top:0;width:calc(880*var(--u));height:calc(550*var(--u));
-  background:url(/img/fondo-menu.jpg) calc(-170*var(--u)) calc(-75*var(--u))/calc(1280*var(--u)) calc(720*var(--u)) no-repeat}
+  background:url(/img/fondo-menu.webp) calc(-170*var(--u)) calc(-75*var(--u))/calc(1280*var(--u)) calc(720*var(--u)) no-repeat}
  main::after{content:"";position:absolute;left:calc(520*var(--u));top:calc(680*var(--u));width:calc(319*var(--u));height:calc(56*var(--u));
-  background:url(/img/fondo-menu.jpg) calc(-1346.8*var(--u)) calc(-882*var(--u))/calc(1792*var(--u)) calc(1008*var(--u)) no-repeat}
+  background:url(/img/fondo-menu.webp) calc(-1346.8*var(--u)) calc(-882*var(--u))/calc(1792*var(--u)) calc(1008*var(--u)) no-repeat}
  .panel{left:calc(10*var(--u));top:calc(10*var(--u))}
  .hint{left:calc(24*var(--u));top:calc(568*var(--u));font-size:calc(30*var(--u));line-height:calc(44*var(--u));letter-spacing:calc(1.5*var(--u))}
  .ki{width:calc(27*var(--u));height:calc(27*var(--u));vertical-align:calc(-5*var(--u))}.ki.d{width:calc(33*var(--u));height:calc(33*var(--u));vertical-align:calc(-8*var(--u))}

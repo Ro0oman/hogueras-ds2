@@ -7,21 +7,10 @@ const tiles=[...document.querySelectorAll('.tile')];
 const strips=[...document.querySelectorAll('.strip')];
 const T=i=>tiles[i];
 
-const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
-const rng=seed=>()=>((seed=Math.imul(seed^seed>>>15,seed|1)+0x6D2B79F5|0)>>>0)/4294967296;
-/* paisaje generado: cielo, luz, siluetas por capas y niebla; mismo resultado para el mismo nombre */
-function thumb(name,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),r=rng(hash(name));
- const pal=[[205,35],[30,70],[45,60],[120,35],[260,25],[15,65],[190,45],[90,40]][Math.floor(r()*8)],hue=pal[0],sat=pal[1],day=r()<.55;
- const sky=x.createLinearGradient(0,0,0,h);sky.addColorStop(0,`hsl(${hue},${sat}%,${day?55:14}%)`);sky.addColorStop(.6,`hsl(${hue+15},${sat}%,${day?72:30}%)`);sky.addColorStop(1,`hsl(${hue},${sat-10}%,${day?40:10}%)`);x.fillStyle=sky;x.fillRect(0,0,w,h);
- const lx=w*(.15+r()*.7),ly=h*(.2+r()*.3),g=x.createRadialGradient(lx,ly,0,lx,ly,w*.5);g.addColorStop(0,`hsla(${hue+30},90%,85%,.9)`);g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,w,h);
- for(let L=0;L<4;L++){const base=h*(.45+L*.13),amp=h*(.18-L*.03),li=(day?45:12)-L*(day?10:3);x.fillStyle=`hsl(${hue+20*L},${sat-5}%,${Math.max(3,li)}%)`;x.beginPath();x.moveTo(0,h);let y=base;
-  for(let px=0;px<=w;px+=w/24){y+= (r()-.5)*amp*.6;y=Math.min(h,Math.max(base-amp,y));if(r()<.08){x.lineTo(px,y-amp*1.4);x.lineTo(px+w/60,y-amp*1.4)}x.lineTo(px,y)}x.lineTo(w,h);x.fill()}
- const f=x.createLinearGradient(0,h*.5,0,h);f.addColorStop(0,'transparent');f.addColorStop(1,`hsla(${hue},30%,${day?70:25}%,.35)`);x.fillStyle=f;x.fillRect(0,0,w,h);
- const v=x.createRadialGradient(w/2,h/2,h*.3,w/2,h/2,w*.7);v.addColorStop(0,'transparent');v.addColorStop(1,'rgba(0,0,0,.6)');x.fillStyle=v;x.fillRect(0,0,w,h);
- return c.toDataURL('image/webp',.85)}
-
-const paint=(el,key,w,h,l)=>{if(el.dataset.img)el.style.backgroundImage=`url(${el.dataset.img})`;else el.style.backgroundImage=`url(${thumb(key,w,h,l)})`};
-tiles.forEach(t=>paint(t,'A:'+t.dataset.id,320,180,false));
+/* miniaturas: se piden al acercarse a la zona visible de la rejilla (las 3 primeras filas, al momento) */
+const paint=el=>{if(el.dataset.img&&!el.style.backgroundImage)el.style.backgroundImage=`url(${el.dataset.img})`};
+/* pinta las filas visibles y media pantalla por arriba y por abajo */
+function paintVisible(){const g=$('gridwrap'),t0=g.scrollTop-g.clientHeight*.5,t1=g.scrollTop+g.clientHeight*1.5;tiles.forEach(t=>{if(t.offsetTop+t.offsetHeight>t0&&t.offsetTop<t1)paint(t)})}
 document.querySelectorAll('a.bf[data-img]').forEach(b=>b.style.backgroundImage=`url(${b.dataset.img})`);
 
 const curStrip=()=>strips[ai];
@@ -36,7 +25,7 @@ function show(){
  $('btitle').textContent=bn||L.home;$('bonfire').textContent=a.dataset.name;
  $('prompt').textContent=focus==='strip'?L.selectBonfire:L.selectArea;
  a.scrollIntoView({block:'nearest',inline:'nearest'});
- thumb();
+ thumb();paintVisible();
 }
 /* barra de desplazamiento: pista entre las flechas (6% arriba y abajo) */
 function thumb(){
@@ -44,7 +33,7 @@ function thumb(){
  const hh=Math.max(10,tk*gw.clientHeight/gw.scrollHeight);th.style.height=hh+'px';th.style.top=pad+(tk-hh)*(max>0?gw.scrollTop/max:0)+'px';
 }
 /* la rejilla se desplaza con la rueda, el dedo y las flechas doradas */
-$('gridwrap').addEventListener('scroll',thumb,{passive:true});addEventListener('resize',thumb);
+$('gridwrap').addEventListener('scroll',()=>{thumb();paintVisible()},{passive:true});addEventListener('resize',thumb);
 document.querySelectorAll('.scroll .up,.scroll .dn').forEach(b=>b.addEventListener('click',()=>{const g=$('gridwrap'),row=tiles[0].offsetHeight+8;g.scrollBy({top:b.classList.contains('up')?-row:row,behavior:'smooth'})}));
 function setArea(i){ai=(i+tiles.length)%tiles.length;bi=-1;show()}
 
@@ -113,7 +102,7 @@ $('mute').onclick=()=>{muted=!muted;try{localStorage.setItem('ds2-muted',muted?'
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;stop();aud.src=URL.createObjectURL(f);$('note').textContent=L.playing+f.name;play()};
 const first=e=>{if(e.target.closest?.('#play,#mute,label.ctl'))return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(!playing&&!muted)play()};
 addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
-aud.preload='auto';ui();
+ui();
 
 /* brasas */
 const cv=$('embers'),cx=cv.getContext('2d');let P=[];
