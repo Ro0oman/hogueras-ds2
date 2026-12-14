@@ -169,3 +169,6 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}dt{c
 }
 }
 @media(prefers-reduced-motion:reduce){#embers{display:none}}
+
+/* mando: se marca el enlace o botón con el foco en la ficha */
+.gp #detail .gpf{outline:2px solid #f0d38c;outline-offset:2px}

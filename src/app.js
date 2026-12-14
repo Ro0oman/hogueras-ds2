@@ -57,10 +57,13 @@ async function go(url,push=true){
   document.querySelectorAll('.langs a').forEach((a,i)=>a.href=doc.querySelectorAll('.langs a')[i].href);
   if(push)history.pushState(null,'',url);
   fromPath();
-  if(!$('detail').hidden)$('close')?.focus({preventScroll:true});
+  if(!$('detail').hidden)gpFocus($('close'));
  }catch{location.href=url}
 }
-const closeDetail=()=>{const a=T(ai).href;go(a)};
+/* al cerrar la ficha se vuelve a la fila de hogueras, con la misma hoguera elegida (como B en el juego) */
+const closeDetail=async()=>{const keep=bi;await go(T(ai).href);if(keep>=0&&bfs()[keep]){focus='strip';bi=keep;show();bfs()[bi].focus({preventScroll:true})}else T(ai).focus({preventScroll:true})};
+/* hoguera anterior (0) o siguiente (1) desde la ficha */
+const pn=i=>{const a=$('detail').querySelectorAll('.pn > *')[i];if(a?.href)go(a.href)};
 
 document.addEventListener('click',e=>{
  const a=e.target.closest('a.tile,a.bf,#detail a.nav');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0){e.preventDefault();go(a.href)}
@@ -72,7 +75,7 @@ addEventListener('popstate',()=>go(location.href,false));
 document.addEventListener('keydown',e=>{
  if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;
  const k=e.key;let used=true;const open=!$('detail').hidden;
- if(open){if(k==='Escape'||k==='Backspace')closeDetail();else used=false}
+ if(open){if(k==='Escape'||k==='Backspace')closeDetail();else if(k==='ArrowLeft'||k==='ArrowRight')pn(k==='ArrowLeft'?0:1);else used=false}
  else if(focus==='grid'){
   if(k==='ArrowRight')setArea(ai+1);else if(k==='ArrowLeft')setArea(ai-1);
   else if(k==='ArrowDown'||k==='ArrowUp'){const c=getComputedStyle(tiles[0].parentNode).gridTemplateColumns.split(' ').length;setArea(k==='ArrowDown'?Math.min(ai+c,tiles.length-1):Math.max(ai-c,0))}
@@ -88,6 +91,53 @@ document.addEventListener('keydown',e=>{
  }
  if(used)e.preventDefault();
 });
+/* mando (Gamepad API, distribución estándar: Xbox, PlayStation, Switch Pro...)
+   cruceta o stick izquierdo: moverse · A: aceptar · B: atrás · LB/RB: área (o hoguera, en la ficha) anterior/siguiente
+   stick derecho: desplazar · Y: cargar el vídeo · Start: música · View/Select: idioma */
+const key=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
+const gpOn=()=>document.documentElement.classList.add('gp');
+addEventListener('pointerdown',()=>document.documentElement.classList.remove('gp'),true);
+/* en la ficha, arriba/abajo va de enlace en enlace por lo que se ve y, si no hay más, desplaza el texto */
+function detailStep(dir){
+ const d=$('detail'),r=d.getBoundingClientRect(),f=[...d.querySelectorAll('a[href],button')].filter(x=>x.offsetParent);
+ const vis=f.filter(x=>{const b=x.getBoundingClientRect();return b.top>=r.top-2&&b.bottom<=r.bottom+2});
+ const cur=document.activeElement,n=vis.includes(cur)?f[f.indexOf(cur)+dir]:(dir>0?vis[0]:vis[vis.length-1]);
+ if(n&&vis.includes(n))gpFocus(n);else d.scrollBy({top:dir*d.clientHeight*.45,behavior:'smooth'});
+}
+/* el elemento elegido en la ficha se marca con .gpf (no depende de que la ventana tenga el foco) */
+const gpFocus=el=>{document.querySelector('.gpf')?.classList.remove('gpf');if(!el)return;el.focus({preventScroll:true});el.classList.add('gpf')};
+document.addEventListener('focusin',e=>{if($('detail').contains(e.target))gpFocus(e.target)});
+const GP={a:0,b:1,y:3,lb:4,rb:5,view:8,start:9,up:12,down:13,left:14,right:15};
+let prev={},held={},gpLoop=0;
+function press(b){
+ gpOn();if(!playing&&!muted)play();
+ const open=!$('detail').hidden;
+ if(b==='up'||b==='down'){if(open)detailStep(b==='up'?-1:1);else key(b==='up'?'ArrowUp':'ArrowDown')}
+ else if(b==='left'||b==='right')key(b==='left'?'ArrowLeft':'ArrowRight');
+ else if(b==='a'){if(open){const x=document.activeElement;if(x&&$('detail').contains(x))x.click()}else key('Enter')}
+ else if(b==='b')key('Escape');
+ else if(b==='lb'||b==='rb'){const dir=b==='lb'?-1:1;if(open)pn(dir<0?0:1);else{focus='grid';setArea(ai+dir);T(ai).focus({preventScroll:true})}}
+ else if(b==='y'){if(open)$('detail').querySelector('[data-yt]')?.click()}
+ else if(b==='start')$('play').click();
+ else if(b==='view'){const l=document.querySelector('.langs a:not([aria-current])');if(l)location.href=l.href}
+}
+function poll(t){
+ const g=[...(navigator.getGamepads?.()||[])].find(x=>x&&x.connected);
+ if(!g){gpLoop=0;return}
+ const ax=g.axes,btn=i=>!!g.buttons[i]?.pressed;
+ const now={};for(const[n,i]of Object.entries(GP))now[n]=btn(i);
+ now.left||=ax[0]<-.55;now.right||=ax[0]>.55;now.up||=ax[1]<-.55;now.down||=ax[1]>.55;
+ for(const n in now){
+  if(now[n]&&!prev[n]){press(n);held[n]=t+380}
+  else if(now[n]&&['up','down','left','right'].includes(n)&&t>=held[n]){press(n);held[n]=t+120}
+ }
+ prev=now;
+ const ry=ax[3]||0;if(Math.abs(ry)>.2){gpOn();($('detail').hidden?$('gridwrap'):$('detail')).scrollBy({top:ry*18})}
+ gpLoop=requestAnimationFrame(poll);
+}
+const startGp=()=>{if(!gpLoop)gpLoop=requestAnimationFrame(poll)};
+addEventListener('gamepadconnected',startGp);
+if([...(navigator.getGamepads?.()||[])].some(Boolean))startGp();
 tiles.forEach((t,i)=>t.addEventListener('focus',()=>{if(ai!==i&&focus==='grid')setArea(i)}));
 bfs; fromPath();
 

@@ -12,6 +12,11 @@ Menú de viaje entre hogueras de Dark Souls II (77 hogueras, 34 áreas, DLC incl
 ## Imágenes
 Capturas de la [wiki de Fextralife](https://darksouls2.wiki.fextralife.com): miniatura de cada área (`public/img/areas/`, sacadas con `node scripts/imagenes.mjs`), de cada hoguera (`public/img/hogueras/`, lista en `scripts/hogueras-img.txt`). El menú en sí sale de una captura propia del juego (Scholar of the First Sin, 2560x1440): `public/img/fondo-menu.jpg` es esa captura con el menú vacío (sin textos, miniaturas ni números), y de ella salen también las 10 primeras miniaturas de área en orden de menú, la imagen de la hoguera de Majula y los iconos de los botones (`public/img/btn-*.png`). En escritorio la web dibuja encima, a las mismas coordenadas, solo lo que cambia. Todas las imágenes van en WebP (el build elige `.webp` antes que `.png`/`.jpg`); para convertir una nueva: `ffmpeg -i in.png -vf "scale='min(362,iw)':-2" -c:v libwebp -quality 82 out.webp`. Faltan imágenes de 14 hogueras (Undead Refuge, King's Gate, Brume Tower, Iron Passage, Frozen Eleum Loyce y Grand Cathedral); sus ranuras salen vacías como en el juego. Las de Shrine of Amana y Shulva usan la de su primera hoguera, y Grand Cathedral la de Frozen Eleum Loyce (la wiki solo tiene un mapa).
 
+## Controles
+
+- **Teclado:** flechas para moverse, Enter para aceptar, Esc para volver; en la ficha, ← → pasan a la hoguera anterior o siguiente.
+- **Mando** (Gamepad API, cualquier mando con distribución estándar: Xbox, PlayStation, Switch Pro…): cruceta o stick izquierdo para moverse, A para aceptar y B para volver (desde la ficha vuelve a la fila de hogueras, y otra vez B a la rejilla). LB/RB cambian de área, o de hoguera con la ficha abierta. En la ficha, arriba/abajo recorre sus enlaces y desplaza el texto; el stick derecho desplaza. Y carga el vídeo, Start pone o quita la música y View/Select cambia de idioma.
+
 ## Local
 ```
 node build.mjs && npx http-server dist -p 8080
