@@ -1,5 +1,14 @@
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY build.mjs ./
+COPY src ./src
+COPY public ./public
+ARG SITE_URL=https://ds2bonfires.romandev.app
+ENV SITE_URL=$SITE_URL
+RUN node build.mjs
+
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY index.html hogueras.json /usr/share/nginx/html/
+COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
-HEALTHCHECK CMD wget -qO- http://127.0.0.1/ >/dev/null || exit 1
+HEALTHCHECK CMD wget -qO- http://127.0.0.1/es/ >/dev/null || exit 1
