@@ -147,7 +147,7 @@ let mapMode='path',mapTgt=null,mapQ='',mapG=new Set();
 const imgB=id=>`/img/hogueras/${id}.webp`,imgA=id=>`/img/areas/${id.split('--')[0]}.webp`,areaOf=id=>id.split('--')[0];
 const nrm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const mtags=n=>[n.b&&`<span class="tag boss"><em>${escH(L.boss)}</em> ${escH(n.b)}</span>`,n.q&&`<span class="tag req"><em>${escH(L.req)}</em> ${escH(n.q)}</span>`,n.o&&`<span class="tag opt">${escH(L.optional)}</span>`,n.c==='b'&&`<span class="tag opt">${escH(L.toConfirm)}</span>`].filter(Boolean).join('');
-const mrow=(n,cls)=>`<a class="rt${cls}" href="${n.u}" data-id="${n.id}"><img src="${imgB(n.id)}" alt="" width="72" height="44" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${imgA(n.id)}'"><span class="t"><b>${escH(n.n)}</b>${mtags(n)}</span></a>`;
+const mrow=(n,cls)=>`<a class="rt${cls}" href="${n.u}" data-id="${n.id}"><img src="${n.g?imgB(n.id):imgA(n.id)}" alt="" width="72" height="44" loading="lazy" decoding="async"><span class="t"><b>${escH(n.n)}</b>${mtags(n)}</span></a>`;
 const nb=n=>n+' '+(n===1?L.mapBonfire:L.mapBonfires);
 const mgroups=list=>{const g=[];for(const n of list){const k=areaOf(n.id),l=g[g.length-1];if(l&&l.k===k)l.items.push(n);else g.push({k,name:n.a,items:[n]})}return g};
 const mbanner=(g,extra)=>`<span class="ag" style="--bg:url(${imgA(g.items[0].id)})"><b>${escH(g.name)}</b><small>${extra}</small></span>`;
