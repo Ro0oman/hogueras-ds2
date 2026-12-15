@@ -114,7 +114,7 @@ function page(l,a,h){
  const home=areas[1].hogueras[0];
  const heading=`<div class="title" id="btitle">${esc(nm(h||home,l,'nombre'))}</div>`;
  return `<!DOCTYPE html><html lang="${T.htmlLang}"><head>${head({l,title,desc,path,extra:ld,image:h?img('hogueras',h.id):a?img('areas',a.id):'',type:h?'article':'website'})}</head><body>
-<div id="bg"></div><canvas id="embers"></canvas><div class="vignette"></div>
+<div id="bg"></div><div class="vignette"></div>
 <main id="app" data-ui='${esc(JSON.stringify({home:nm(home,l,'nombre'),unknown:T.unknown,selectArea:T.selectArea,selectBonfire:T.selectBonfire,play:T.play,pause:T.pause,mute:T.mute,unmute:T.unmute,playing:T.playing,close:T.close,map:T.map,mapIntro:T.mapIntro,optional:T.optional,toConfirm:T.toConfirm,boss:T.boss,req:T.req,mapPath:T.mapPath,mapAll:T.mapAll,mapIntroPath:T.mapIntroPath,routes:`/${l}/rutas.json?v=${V.rt}`}))}'>
 <section class="panel" aria-label="${T.menu}">
  ${h?'':`<h1 class="sr">${esc(a?barTitle:T.site)}</h1>`}

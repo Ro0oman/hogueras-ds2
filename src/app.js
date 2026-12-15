@@ -258,13 +258,4 @@ $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;stop();aud.src=URL
 const first=e=>{if(e.target.closest?.('#play,#mute,label.ctl'))return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(!playing&&!muted)play()};
 addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
 ui();
-
-/* brasas */
-const cv=$('embers'),cx=cv.getContext('2d');let P=[];
-const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);
-const spawn=()=>({x:Math.random()*cv.width,y:cv.height+10,vx:(Math.random()-.5)*.4,vy:-(.4+Math.random()*1.1),r:.6+Math.random()*2,l:0,m:300+Math.random()*400});
-for(let i=0;i<70;i++){const p=spawn();p.y=Math.random()*cv.height;P.push(p)}
-(function loop(){cx.clearRect(0,0,cv.width,cv.height);cx.globalCompositeOperation='lighter';
- for(const p of P){p.x+=p.vx+Math.sin((p.l+p.x)/40)*.3;p.y+=p.vy;p.l++;const a=Math.max(0,1-p.l/p.m);cx.fillStyle=`rgba(255,${140+Math.random()*60|0},60,${a})`;cx.shadowColor='#ff9a3c';cx.shadowBlur=8;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();if(p.l>p.m||p.y<-10)Object.assign(p,spawn())}
- requestAnimationFrame(loop)})();
 })();
