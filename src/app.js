@@ -105,6 +105,7 @@ function closeDetail(){
 /* hoguera anterior (0) o siguiente (1) desde la ficha */
 const pn=i=>{const a=$('detail').querySelectorAll('.pn > *')[i];if(a?.href)go(a.href,'replace')};
 
+document.addEventListener('input',e=>{if(e.target.id==='msearch'){mapQ=e.target.value;renderBody()}});
 document.addEventListener('click',e=>{
  const a=e.target.closest('a.tile,a.bf,#detail a.nav');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0){e.preventDefault();
   if(a.matches('a.tile')){const i=tiles.indexOf(a);if($('detail').hidden){focus='grid';setArea(i);history.replaceState(null,'',a.href);setMeta(a.dataset.title,a.dataset.desc,a.href);swapLang(new URL(a.href).pathname)}else go(a.href,'replace')}
@@ -142,30 +143,44 @@ function mapTarget(){
  const b=bfs()[bi];if(b&&(focus==='strip'||!$('detail').hidden))return b.dataset.id;
  return strips[ai]?.querySelector('.bf')?.dataset.id;
 }
-let mapMode='path',mapTgt=null;
-function renderMap(target){
- const kids=new Map(),by={};for(const n of RD){by[n.id]=n;if(!kids.has(n.p))kids.set(n.p,[]);kids.get(n.p).push(n)}
- const chain=[];for(let n=by[target];n;n=by[n.p])chain.unshift(n);
- const path=new Set(chain.map(n=>n.id));
- const tags=n=>[n.b&&`<span class="tag boss">${escH(L.boss)}: ${escH(n.b)}</span>`,n.q&&`<span class="tag req">${escH(L.req)}: ${escH(n.q)}</span>`,n.o&&`<span class="tag opt">${escH(L.optional)}</span>`,n.c==='b'&&`<span class="tag opt">${escH(L.toConfirm)}</span>`].filter(Boolean).join('');
- let body;
+let mapMode='path',mapTgt=null,mapQ='',mapG=new Set();
+const imgB=id=>`/img/hogueras/${id}.webp`,imgA=id=>`/img/areas/${id.split('--')[0]}.webp`,areaOf=id=>id.split('--')[0];
+const nrm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const mtags=n=>[n.b&&`<span class="tag boss"><em>${escH(L.boss)}</em> ${escH(n.b)}</span>`,n.q&&`<span class="tag req"><em>${escH(L.req)}</em> ${escH(n.q)}</span>`,n.o&&`<span class="tag opt">${escH(L.optional)}</span>`,n.c==='b'&&`<span class="tag opt">${escH(L.toConfirm)}</span>`].filter(Boolean).join('');
+const mrow=(n,cls)=>`<a class="rt${cls}" href="${n.u}" data-id="${n.id}"><img src="${imgB(n.id)}" alt="" width="72" height="44" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${imgA(n.id)}'"><span class="t"><b>${escH(n.n)}</b>${mtags(n)}</span></a>`;
+const nb=n=>n+' '+(n===1?L.mapBonfire:L.mapBonfires);
+const mgroups=list=>{const g=[];for(const n of list){const k=areaOf(n.id),l=g[g.length-1];if(l&&l.k===k)l.items.push(n);else g.push({k,name:n.a,items:[n]})}return g};
+const mbanner=(g,extra)=>`<span class="ag" style="--bg:url(${imgA(g.items[0].id)})"><b>${escH(g.name)}</b><small>${extra}</small></span>`;
+function renderBody(){
+ const T=mapTgt,by={};for(const n of RD)by[n.id]=n;
+ const chain=[];for(let n=by[T];n;n=by[n.p])chain.unshift(n);
+ const path=new Set(chain.map(n=>n.id));let html;
  if(mapMode==='path'){
-  body=`<ol class="tl">${chain.map((n,i)=>`<li><a class="rt${n.id===target?' tg':''}" href="${n.u}" data-id="${n.id}"><i>${i+1}</i><span class="t"><b>${escH(n.n)}</b><small>${escH(n.a)}</small>${tags(n)}</span></a></li>`).join('')}</ol>`;
+  const gs=mgroups(chain);let c=0;
+  const chips=gs.map((g,i)=>`<button type="button" class="chip" data-go="g${i}"><i>${i+1}</i>${escH(g.name)}</button>`).join('');
+  const boss=chain.filter(n=>n.b).length;
+  html=`<p class="sum"><b>${chain.length}</b> ${escH(L.mapBonfires)} · <b>${boss}</b> ${escH(L.mapBosses)}</p><div class="chips2">${chips}</div>`+gs.map((g,i)=>`<section class="grpp" id="g${i}">${mbanner(g,nb(g.items.length))}<ol class="tl">${g.items.map(n=>{c++;return `<li><i>${c}</i>${mrow(n,n.id===T?' tg':'')}</li>`}).join('')}</ol></section>`).join('');
  }else{
-  const size=n=>1+(kids.get(n.id)||[]).reduce((s,c)=>s+size(c),0);
-  const rows=[];
-  const walk=(n,ind)=>{rows.push([n,ind]);const ch=[...(kids.get(n.id)||[])];if(!ch.length)return;
-   const main=ch.reduce((a,b)=>size(b)>size(a)?b:a);ch.splice(ch.indexOf(main),1);ch.sort((a,b)=>a.i-b.i).forEach(c=>walk(c,ind+1));walk(main,ind)};
-  (kids.get(null)||[]).forEach(n=>walk(n,0));
-  body=`<div class="tree">${rows.map(([n,ind])=>`<a class="rt${path.has(n.id)?' on':''}${n.id===target?' tg':''}${n.o?' opt':''}" href="${n.u}" data-id="${n.id}" style="--i:${ind}"><span class="t"><b>${escH(n.n)}</b><small>${escH(n.a)}</small>${tags(n)}</span></a>`).join('')}</div>`;
+  const q=nrm(mapQ.trim());const all=[...RD].sort((x,y)=>x.i-y.i);
+  const gs=mgroups(all.slice().sort((x,y)=>areaOf(x.id)<areaOf(y.id)?-1:areaOf(x.id)>areaOf(y.id)?1:x.i-y.i));
+  gs.sort((x,y)=>x.items[0].i-y.items[0].i);
+  const out=[];
+  for(const g of gs){const it=q?g.items.filter(n=>nrm(n.n+' '+n.a).includes(q)):g.items;if(!it.length)continue;
+   const on=g.items.filter(n=>path.has(n.id)).length,open=q||mapG.has(g.k);
+   out.push(`<section class="grpp${on?' on':''}"><button type="button" class="grp" data-g="${g.k}" aria-expanded="${!!open}">${mbanner(g,(on?on+' / ':'')+nb(g.items.length))}<s aria-hidden="true">${open?'−':'+'}</s></button>${open?`<div class="gl">${it.map(n=>mrow(n,(path.has(n.id)?' on':'')+(n.id===T?' tg':'')+(n.o?' opt':''))).join('')}</div>`:''}</section>`)}
+  html=out.join('')||`<p class="sum">${escH(L.mapNone)}</p>`;
  }
+ $('mbody').innerHTML=html;
+}
+function renderMap(target){
+ mapTgt=target;
  const seg=(m,t)=>`<button type="button" data-m="${m}" aria-pressed="${mapMode===m}">${escH(t)}</button>`;
- RO.innerHTML=`<div class="mhead"><h1>${escH(L.map)}</h1><button id="rclose" type="button">${escH(L.close)} ✕</button></div><div class="seg">${seg('path',L.mapPath)}${seg('all',L.mapAll)}</div><p class="intro">${escH(mapMode==='path'?L.mapIntroPath:L.mapIntro)}</p>${body}`;
- RO.scrollTop=0;
+ RO.innerHTML=`<div class="mhead"><h1>${escH(L.map)}</h1><button id="rclose" type="button">${escH(L.close)} ✕</button></div><div class="seg">${seg('path',L.mapPath)}${seg('all',L.mapAll)}</div><p class="intro">${escH(mapMode==='path'?L.mapIntroPath:L.mapIntro)}</p>${mapMode==='all'?`<input id="msearch" type="search" placeholder="${escH(L.mapSearch)}" aria-label="${escH(L.mapSearch)}" value="${escH(mapQ)}" autocomplete="off">`:''}<div id="mbody"></div>`;
+ renderBody();RO.scrollTop=0;
 }
 async function openMap(target=mapTarget()){
  if(!RD){try{RD=await(await fetch(L.routes)).json()}catch{return}}
- mapTgt=target;mapMode='path';renderMap(target);
+ mapMode='path';mapQ='';renderMap(target);
  mapFrom=document.activeElement;RO.hidden=false;
  const t=RO.querySelector('.rt.tg')||RO.querySelector('.rt');t.scrollIntoView({block:'center'});gpFocus(t);
 }
@@ -173,7 +188,9 @@ function closeMap(){RO.hidden=true;document.querySelector('.gpf')?.classList.rem
 document.addEventListener('click',e=>{
  const m=e.target.closest('#mapb,.mapbtn');if(m){e.preventDefault();openMap(m.dataset.map||undefined);return}
  if(e.target.closest('#rclose')){closeMap();return}
- const sg=e.target.closest('#routes [data-m]');if(sg){mapMode=sg.dataset.m;renderMap(mapTgt);const t=RO.querySelector('.rt.tg')||RO.querySelector('.rt');t?.scrollIntoView({block:'center'});gpFocus(RO.querySelector(`[data-m="${mapMode}"]`));return}
+ const sg=e.target.closest('#routes [data-m]');if(sg){mapMode=sg.dataset.m;mapQ='';if(mapMode==='all'){const by={};for(const n of RD)by[n.id]=n;mapG=new Set();for(let n=by[mapTgt];n;n=by[n.p])mapG.add(areaOf(n.id))}renderMap(mapTgt);const t=RO.querySelector('.rt.tg')||RO.querySelector('.rt');t?.scrollIntoView({block:'center'});gpFocus(RO.querySelector(`[data-m="${mapMode}"]`));return}
+ const gp=e.target.closest('#routes .grp');if(gp){const k=gp.dataset.g,y=RO.scrollTop;mapG.has(k)?mapG.delete(k):mapG.add(k);renderBody();RO.scrollTop=y;gpFocus(RO.querySelector(`.grp[data-g="${k}"]`));return}
+ const ch=e.target.closest('#routes [data-go]');if(ch){const s=$(ch.dataset.go);if(s)RO.scrollTo({top:s.offsetTop-RO.querySelector('.mhead').offsetHeight-8,behavior:'smooth'});return}
  const a=e.target.closest('#routes a.rt');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0){e.preventDefault();RO.hidden=true;go(a.href)}
 });
 /* teclado: M abre/cierra el mapa; con el mapa abierto, flechas, Enter y Esc actúan dentro de él */
