@@ -10,6 +10,8 @@ const LANGS=['es','en'], DEFAULT='es';
 const data=JSON.parse(readFileSync('src/hogueras.json','utf8'));
 const ui=JSON.parse(readFileSync('src/i18n.json','utf8'));
 const det=JSON.parse(readFileSync('src/detalles.json','utf8'));
+const VID=JSON.parse(readFileSync('src/videos.json','utf8')); // un vídeo completo por idioma con el segundo de cada hoguera
+const hms=n=>{const h=Math.floor(n/3600),m=Math.floor(n%3600/60),x=n%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 const RT=JSON.parse(readFileSync('src/rutas.json','utf8')); // árbol de desbloqueo: from, req, jefe, ruta, opt, conf // { "<id hoguera>": {como_llegar:{es,en}, youtube, wiki, imagen, datos:{es:{},en:{}}} }
 const MOD=data.generado||new Date().toISOString().slice(0,10); // fecha de los datos (lastmod / dateModified)
 /* primera frase del texto (o hasta max caracteres cortando en palabra) para la meta description */
@@ -64,7 +66,8 @@ function detail(l,a,h){
  for(const [k,v] of Object.entries(d.datos?.[l]||{}))rows.push([esc(k),esc(v)]);
  const nav=(x,cls,lab)=>x?`<a class="nav ${cls}" href="${url(l,x.a,x.h)}"><small>${lab}</small><span>${esc(nm(x.h,l,'nombre'))}</span></a>`:`<span class="${cls} off"></span>`;
  const shot=img('hogueras',h.id)||img('areas',a.id);
- const video=d.youtube?`<div class="video"><button type="button" data-yt="${esc(d.youtube)}" data-title="${esc(nm(h,l,'nombre'))}"><span>▶</span>${T.loadVideo}</button></div>`:`<a class="vthumb" href="${ytSearch(h)}" target="_blank" rel="noopener">${shot?`<img src="${shot}" alt="${esc(nm(h,l,'nombre'))}" width="352" height="191" loading="lazy" decoding="async">`:''}<span>▶ ${T.videoSearch} ↗</span></a>`;
+ const vm=VID[l]?.marks[h.id],vi=vm&&VID[l].videos[vm[0]];
+ const video=d.youtube?`<div class="video"><button type="button" data-yt="${esc(d.youtube)}" data-title="${esc(nm(h,l,'nombre'))}"><span>▶</span>${T.loadVideo}</button></div>`:vm?`<div class="video vp"><button type="button" data-yt="${vm[0]}" data-t="${vm[1]}" data-title="${esc(nm(h,l,'nombre'))}">${shot?`<img src="${shot}" alt="" width="352" height="191" loading="lazy" decoding="async">`:''}<span>▶ ${T.watchAt} ${hms(vm[1])}</span></button></div><p class="vcredit">${T.videoBy} <a href="https://youtu.be/${vm[0]}?t=${vm[1]}" target="_blank" rel="noopener">${esc(vi.by)} ↗</a></p>`:`<a class="vthumb" href="${ytSearch(h)}" target="_blank" rel="noopener">${shot?`<img src="${shot}" alt="${esc(nm(h,l,'nombre'))}" width="352" height="191" loading="lazy" decoding="async">`:''}<span>▶ ${T.videoSearch} ↗</span></a>`;
  const chain_=`<ol class="chain">${chain(h.id).map((id,i)=>{const x=byId[id],gg=i?gate(id,l):'';return `<li data-id="${id}"${id===h.id?' class="here"':''}><a class="nav" href="${url(l,x.a,x.h)}">${esc(nm(x.h,l,'nombre'))}</a> <small>${esc(nm(x.a,l,'area'))}</small>${gg?`<span class="cr">${esc(gg)}</span>`:''}</li>`}).join('')}</ol>`;
  return `<button id="close" type="button" aria-label="${T.close}">✕</button>
 <header class="dhead"><p class="crumb"><a class="nav" href="${url(l,a)}">${esc(nm(a,l,'area'))}</a></p>
