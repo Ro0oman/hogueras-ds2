@@ -136,6 +136,7 @@ ${intro}
 <div class="souls" id="souls" title="${T.litTitle}"><i>S</i><span id="litn">${total}</span></div>
 </main>
 <div class="top" id="top"><button class="ctl" id="menub" type="button" aria-expanded="false" aria-controls="tmenu">☰ ${T.menuLbl}</button><button class="ctl" id="mapb" type="button">${T.map}</button><div class="tmenu" id="tmenu"><nav class="langs" aria-label="${T.langLabel}">${langs}</nav><button class="ctl" id="play" aria-pressed="false">${T.play}</button><button class="ctl" id="mute" aria-pressed="false">${T.mute}</button><label class="vol"><span aria-hidden="true">♪</span><input type="range" id="vol" min="0" max="100" step="1" value="25" aria-label="${T.volume}"></label><label class="ctl">${T.loadMusic}<input type="file" id="file" accept="audio/*"></label><button class="ctl" id="resetp" type="button" hidden>${T.resetProgress}</button></div></div>
+<nav class="sites" aria-label="${T.moreSites}"><span>${T.moreSites}:</span><a href="https://ds1bonfires.romandev.app/${l}/" rel="noopener">${T.siteDs1}</a><a href="https://romandev.app/${l==='en'?'en/':''}" rel="noopener">${T.myWeb}</a></nav>
 <div class="note" id="note">${fmt(T.tagline,{n:total,m:areas.length})} ${T.credits}</div>
 <div id="dim"></div><aside id="detail" role="dialog" aria-label="${esc(h?nm(h,l,'nombre'):'')}"${h?' data-initial':' hidden'}>${h?detail(l,a,h):''}</aside>
 <aside id="routes" aria-label="${T.map}" hidden></aside>

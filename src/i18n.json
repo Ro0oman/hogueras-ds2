@@ -79,7 +79,10 @@
   "resetConfirm": "¿Borrar las hogueras marcadas como encendidas en este navegador?",
   "litTitle": "Hogueras encendidas en tu partida (se guardan en este navegador)",
   "watchAt": "Ver en el vídeo desde",
-  "videoBy": "Vídeo de"
+  "videoBy": "Vídeo de",
+  "moreSites": "Más hogueras y proyectos",
+  "myWeb": "Mi web personal",
+  "siteDs1": "Dark Souls"
  },
  "en": {
   "locale": "en_US",
@@ -161,6 +164,9 @@
   "resetConfirm": "Clear the bonfires marked as lit in this browser?",
   "litTitle": "Bonfires lit in your playthrough (saved in this browser)",
   "watchAt": "Watch from",
-  "videoBy": "Video by"
+  "videoBy": "Video by",
+  "moreSites": "More bonfires & projects",
+  "myWeb": "My personal website",
+  "siteDs1": "Dark Souls"
  }
 }
