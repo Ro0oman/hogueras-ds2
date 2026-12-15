@@ -6,6 +6,8 @@ let ai=0,bi=-1,focus='grid';
 const tiles=[...document.querySelectorAll('.tile')];
 const strips=[...document.querySelectorAll('.strip')];
 const T=i=>tiles[i];
+/* estadísticas sin cookies (Umami): solo el nombre del evento, nada personal */
+const tr=(n,d)=>{try{window.umami?.track(n,d)}catch{}};
 /* Mi partida: hogueras encendidas, guardadas solo en este navegador (localStorage ds2-lit).
    Sin nada marcado todo se ve normal; con alguna marcada, las áreas sin hogueras encendidas
    se oscurecen como en el juego y el contador pasa a «encendidas/77» */
@@ -21,7 +23,7 @@ function syncLit(){
  document.querySelectorAll('#detail .chain li[data-id],#routes .rt[data-id]').forEach(x=>x.classList.toggle('lit',LIT.has(x.dataset.id)));
  const rp=$('resetp');if(rp)rp.hidden=!on;
 }
-function toggleLit(id){if(!id)return;LIT.has(id)?LIT.delete(id):LIT.add(id);saveLit();syncLit()}
+function toggleLit(id){if(!id)return;const on=!LIT.has(id);on?LIT.add(id):LIT.delete(id);saveLit();syncLit();tr(on?'bonfire-lit':'bonfire-unlit')}
 addEventListener('storage',e=>{if(e.key==='ds2-lit'){try{LIT=new Set(JSON.parse(e.newValue||'[]'))}catch{}syncLit()}});
 
 /* miniaturas: se piden al acercarse a la zona visible de la rejilla (las 3 primeras filas, al momento) */
@@ -127,7 +129,7 @@ document.addEventListener('input',e=>{if(e.target.id==='msearch'){mapQ=e.target.
 /* Mi partida y menú superior (en móvil, desplegable) */
 document.addEventListener('click',e=>{
  const lb=e.target.closest('.litbtn');if(lb){toggleLit(lb.dataset.lit);return}
- if(e.target.closest('#resetp')){if(confirm(L.resetConfirm)){LIT.clear();saveLit();syncLit()}return}
+ if(e.target.closest('#resetp')){if(confirm(L.resetConfirm)){LIT.clear();saveLit();syncLit();tr('progress-reset')}return}
  const top=$('top'),mb=e.target.closest('#menub');
  if(mb){const o=top.classList.toggle('open');mb.setAttribute('aria-expanded',o);return}
  if(top.classList.contains('open')&&!e.target.closest('#tmenu')){top.classList.remove('open');$('menub').setAttribute('aria-expanded','false')}
@@ -142,7 +144,7 @@ document.addEventListener('click',e=>{
   if(a.matches('a.tile')){const i=tiles.indexOf(a);if($('detail').hidden){focus='grid';setArea(i);history.replaceState(null,'',a.href);setMeta(a.dataset.title,a.dataset.desc,a.href);swapLang(JSON.parse(a.dataset.x))}else go(a.href,'replace')}
   else go(a.href,a.matches('a.bf')?true:'replace')}
  if(e.target.closest('#close')||e.target.id==='dim')closeDetail();
- const v=e.target.closest('[data-yt]');if(v){if(playing)stop();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0'+(v.dataset.t?'&start='+v.dataset.t:'');f.allow='autoplay;encrypted-media;fullscreen';f.allowFullscreen=true;f.title=v.dataset.title;(v.closest('.video')||v).classList.add('on');v.replaceWith(f)}
+ const v=e.target.closest('[data-yt]');if(v){tr('video-play');if(playing)stop();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0'+(v.dataset.t?'&start='+v.dataset.t:'');f.allow='autoplay;encrypted-media;fullscreen';f.allowFullscreen=true;f.title=v.dataset.title;(v.closest('.video')||v).classList.add('on');v.replaceWith(f)}
 });
 addEventListener('popstate',()=>{if(quiet){quiet=0;return}go(location.href,false)});
 
@@ -210,6 +212,7 @@ function renderMap(target){
  renderBody();RO.scrollTop=0;
 }
 async function openMap(target=mapTarget()){
+ tr('map-open');
  if(!RD){try{RD=await(await fetch(L.routes)).json()}catch{return}}
  mapMode='path';mapQ='';renderMap(target);
  mapFrom=document.activeElement;RO.hidden=false;
@@ -240,7 +243,7 @@ document.addEventListener('keydown',e=>{
    cruceta o stick izquierdo: moverse · A: aceptar · B: atrás · LB/RB: área (o hoguera, en la ficha) anterior/siguiente
    stick derecho: desplazar · Y: cargar el vídeo · Start: música · View/Select: idioma */
 const key=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
-const gpOn=()=>document.documentElement.classList.add('gp');
+let gpSeen=0;const gpOn=()=>{document.documentElement.classList.add('gp');if(!gpSeen){gpSeen=1;tr('gamepad')}};
 addEventListener('pointerdown',()=>document.documentElement.classList.remove('gp'),true);
 /* en la ficha, arriba/abajo va de enlace en enlace por lo que se ve y, si no hay más, desplaza el texto */
 function detailStep(dir,d=$('detail')){
@@ -297,7 +300,7 @@ bfs; fromPath();
 /* música: /majula.mp3 en bucle; los navegadores exigen un gesto del usuario, así que arranca con el primer clic o tecla */
 const aud=$('aud');aud.loop=true;let vol=25;try{const s=localStorage.getItem('ds2-vol');if(s!==null)vol=Math.min(100,Math.max(0,+s||0))}catch{}const vi=$('vol');vi.value=vol;const setVol=()=>{aud.volume=Math.pow(vi.value/100,2);vi.style.setProperty('--p',vi.value+'%')};setVol();vi.oninput=()=>{setVol();try{localStorage.setItem('ds2-vol',vi.value)}catch{}};let playing=false,muted=false;
 try{muted=localStorage.getItem('ds2-muted')==='1'}catch{}
-async function play(){try{await aud.play();playing=true}catch{playing=false}ui()}
+async function play(){try{await aud.play();playing=true;tr('music-play')}catch{playing=false}ui()}
 function stop(){aud.pause();playing=false;ui()}
 function ui(){$('play').textContent=playing?L.pause:L.play;$('play').setAttribute('aria-pressed',playing);$('mute').textContent=muted?L.unmute:L.mute;$('mute').setAttribute('aria-pressed',muted);aud.muted=muted}
 $('play').onclick=e=>{e.stopPropagation();playing?stop():play()};

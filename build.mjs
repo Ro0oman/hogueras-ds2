@@ -10,6 +10,9 @@ const LANGS=['es','en'], DEFAULT='es';
 const data=JSON.parse(readFileSync('src/hogueras.json','utf8'));
 const ui=JSON.parse(readFileSync('src/i18n.json','utf8'));
 const det=JSON.parse(readFileSync('src/detalles.json','utf8'));
+// Estadísticas sin cookies (Umami propio, https://stats.romandev.app). Solo cuenta en el dominio real y respeta «no rastrear».
+const UMAMI_ID=process.env.UMAMI_ID??'caa2a1c6-e18e-4914-baaf-a9ed3cbb3c91',UMAMI_SRC=process.env.UMAMI_SRC||'https://stats.romandev.app/script.js';
+const STATS=UMAMI_ID?`<script defer src="${UMAMI_SRC}" data-website-id="${UMAMI_ID}" data-domains="${new URL(SITE).hostname}" data-do-not-track="true"></script>`:'';
 const VID=JSON.parse(readFileSync('src/videos.json','utf8')); // un vídeo completo por idioma con el segundo de cada hoguera
 const hms=n=>{const h=Math.floor(n/3600),m=Math.floor(n%3600/60),x=n%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 const RT=JSON.parse(readFileSync('src/rutas.json','utf8')); // árbol de desbloqueo: from, req, jefe, ruta, opt, conf // { "<id hoguera>": {como_llegar:{es,en}, youtube, wiki, imagen, datos:{es:{},en:{}}} }
@@ -52,7 +55,7 @@ function head({l,title,desc,path,type='website',extra='',image=''}){
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${abs(path[l])}">${alts}
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="${esc(T.site)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${abs(path[l])}"><meta property="og:locale" content="${T.locale}">${LANGS.filter(x=>x!==l).map(x=>`<meta property="og:locale:alternate" content="${ui[x].locale}">`).join('')}<meta property="og:image" content="${SITE}${image||'/og.png'}"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:card" content="${image?'summary':'summary_large_image'}"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#1b1209"><link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="preload" href="/img/fondo-menu.webp" as="image" type="image/webp" fetchpriority="high"><link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=${V.css}">${extra}`;
+${STATS}<link rel="preload" href="/img/fondo-menu.webp" as="image" type="image/webp" fetchpriority="high"><link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=${V.css}">${extra}`;
 }
 
 function detail(l,a,h){
