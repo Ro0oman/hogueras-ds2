@@ -71,7 +71,13 @@
   "mapIntroPath": "Las hogueras que hay que encender, en orden, desde el inicio hasta esta.",
   "areaIntro": "{a} en Dark Souls II: {n} hogueras de viaje ({list}).",
   "areaDlc": "Zona del DLC {d}.",
-  "homeIntro": "Menú de viaje de Dark Souls II con {n} hogueras repartidas en {m} áreas, del juego base y los tres DLC. Elige un área y una hoguera para ver cómo llegar, el camino de desbloqueo y un vídeo."
+  "homeIntro": "Menú de viaje de Dark Souls II con {n} hogueras repartidas en {m} áreas, del juego base y los tres DLC. Elige un área y una hoguera para ver cómo llegar, el camino de desbloqueo y un vídeo.",
+  "menuLbl": "Menú",
+  "markLit": "Marcar como encendida",
+  "lit": "Encendida ✓",
+  "resetProgress": "Reiniciar mi partida",
+  "resetConfirm": "¿Borrar las hogueras marcadas como encendidas en este navegador?",
+  "litTitle": "Hogueras encendidas en tu partida (se guardan en este navegador)"
  },
  "en": {
   "locale": "en_US",
@@ -145,6 +151,12 @@
   "mapIntroPath": "The bonfires to light, in order, from the start to this one.",
   "areaIntro": "{a} in Dark Souls II: {n} travel bonfires ({list}).",
   "areaDlc": "Area from the {d} DLC.",
-  "homeIntro": "Dark Souls II fast-travel menu with {n} bonfires across {m} areas, from the base game and the three DLCs. Pick an area and a bonfire to see how to get there, the unlock path and a video."
+  "homeIntro": "Dark Souls II fast-travel menu with {n} bonfires across {m} areas, from the base game and the three DLCs. Pick an area and a bonfire to see how to get there, the unlock path and a video.",
+  "menuLbl": "Menu",
+  "markLit": "Mark as lit",
+  "lit": "Lit ✓",
+  "resetProgress": "Reset my playthrough",
+  "resetConfirm": "Clear the bonfires marked as lit in this browser?",
+  "litTitle": "Bonfires lit in your playthrough (saved in this browser)"
  }
 }

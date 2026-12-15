@@ -6,6 +6,23 @@ let ai=0,bi=-1,focus='grid';
 const tiles=[...document.querySelectorAll('.tile')];
 const strips=[...document.querySelectorAll('.strip')];
 const T=i=>tiles[i];
+/* Mi partida: hogueras encendidas, guardadas solo en este navegador (localStorage ds2-lit).
+   Sin nada marcado todo se ve normal; con alguna marcada, las áreas sin hogueras encendidas
+   se oscurecen como en el juego y el contador pasa a «encendidas/77» */
+let LIT=new Set();try{LIT=new Set(JSON.parse(localStorage.getItem('ds2-lit')||'[]'))}catch{}
+const TOTAL=document.querySelectorAll('a.bf').length;
+const saveLit=()=>{try{localStorage.setItem('ds2-lit',JSON.stringify([...LIT]))}catch{}};
+function syncLit(){
+ const on=LIT.size>0;document.documentElement.classList.toggle('prog',on);
+ document.querySelectorAll('a.bf').forEach(b=>b.classList.toggle('lit',LIT.has(b.dataset.id)));
+ tiles.forEach((t,i)=>t.classList.toggle('dark',on&&![...(strips[i]?.querySelectorAll('.bf')||[])].some(b=>LIT.has(b.dataset.id))));
+ const n=$('litn');if(n)n.textContent=on?`${LIT.size}/${TOTAL}`:TOTAL;
+ document.querySelectorAll('.litbtn').forEach(b=>{const v=LIT.has(b.dataset.lit);b.setAttribute('aria-pressed',v);b.textContent=v?L.lit:L.markLit});
+ document.querySelectorAll('#detail .chain li[data-id],#routes .rt[data-id]').forEach(x=>x.classList.toggle('lit',LIT.has(x.dataset.id)));
+ const rp=$('resetp');if(rp)rp.hidden=!on;
+}
+function toggleLit(id){if(!id)return;LIT.has(id)?LIT.delete(id):LIT.add(id);saveLit();syncLit()}
+addEventListener('storage',e=>{if(e.key==='ds2-lit'){try{LIT=new Set(JSON.parse(e.newValue||'[]'))}catch{}syncLit()}});
 
 /* miniaturas: se piden al acercarse a la zona visible de la rejilla (las 3 primeras filas, al momento) */
 const paint=el=>{if(el.dataset.img&&!el.style.backgroundImage)el.style.backgroundImage=`url(${el.dataset.img})`};
@@ -25,7 +42,7 @@ function show(){
  $('btitle').textContent=bn||L.home;$('bonfire').textContent=a.dataset.name;
  $('prompt').textContent=focus==='strip'?L.selectBonfire:L.selectArea;
  a.scrollIntoView({block:'nearest',inline:'nearest'});
- thumb();paintVisible();
+ thumb();paintVisible();syncLit();
 }
 /* barra de desplazamiento: pista entre las flechas (6% arriba y abajo) */
 function thumb(){
@@ -58,6 +75,7 @@ function setMeta(title,desc,url){
  for(const [q,v] of[['meta[property="og:title"]',title],['meta[property="og:description"]',desc],['meta[property="og:url"]',url],['link[rel=canonical]',url]]){const n=document.querySelector(q);if(n)n[n.tagName==='LINK'?'href':'content']=v}
 }
 async function go(url,mode=true){
+ $('detail').removeAttribute('data-initial');
  const u=new URL(url,location.href),path=u.pathname;
  try{
   const area=tiles.find(t=>new URL(t.href).pathname===path);
@@ -106,6 +124,19 @@ function closeDetail(){
 const pn=i=>{const a=$('detail').querySelectorAll('.pn > *')[i];if(a?.href)go(a.href,'replace')};
 
 document.addEventListener('input',e=>{if(e.target.id==='msearch'){mapQ=e.target.value;renderBody()}});
+/* Mi partida y menú superior (en móvil, desplegable) */
+document.addEventListener('click',e=>{
+ const lb=e.target.closest('.litbtn');if(lb){toggleLit(lb.dataset.lit);return}
+ if(e.target.closest('#resetp')){if(confirm(L.resetConfirm)){LIT.clear();saveLit();syncLit()}return}
+ const top=$('top'),mb=e.target.closest('#menub');
+ if(mb){const o=top.classList.toggle('open');mb.setAttribute('aria-expanded',o);return}
+ if(top.classList.contains('open')&&!e.target.closest('#tmenu')){top.classList.remove('open');$('menub').setAttribute('aria-expanded','false')}
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==='Escape'&&$('top').classList.contains('open')){$('top').classList.remove('open');$('menub').setAttribute('aria-expanded','false');e.stopImmediatePropagation();return}
+ if((e.key==='e'||e.key==='E')&&!$('detail').hidden){toggleLit($('detail').querySelector('.litbtn')?.dataset.lit);e.preventDefault()}
+},true);
 document.addEventListener('click',e=>{
  const a=e.target.closest('a.tile,a.bf,#detail a.nav');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0){e.preventDefault();
   if(a.matches('a.tile')){const i=tiles.indexOf(a);if($('detail').hidden){focus='grid';setArea(i);history.replaceState(null,'',a.href);setMeta(a.dataset.title,a.dataset.desc,a.href);swapLang(JSON.parse(a.dataset.x))}else go(a.href,'replace')}
@@ -170,7 +201,7 @@ function renderBody(){
    out.push(`<section class="grpp${on?' on':''}"><button type="button" class="grp" data-g="${g.k}" aria-expanded="${!!open}">${mbanner(g,(on?on+' / ':'')+nb(g.items.length))}<s aria-hidden="true">${open?'−':'+'}</s></button>${open?`<div class="gl">${it.map(n=>mrow(n,(path.has(n.id)?' on':'')+(n.id===T?' tg':'')+(n.o?' opt':''))).join('')}</div>`:''}</section>`)}
   html=out.join('')||`<p class="sum">${escH(L.mapNone)}</p>`;
  }
- $('mbody').innerHTML=html;
+ $('mbody').innerHTML=html;syncLit();
 }
 function renderMap(target){
  mapTgt=target;
@@ -238,7 +269,7 @@ function press(b){
  else if(b==='a'){if(open){const x=document.activeElement;if(x&&$('detail').contains(x))x.click()}else key('Enter')}
  else if(b==='b')key('Escape');
  else if(b==='lb'||b==='rb'){const dir=b==='lb'?-1:1;if(open)pn(dir<0?0:1);else{focus='grid';setArea(ai+dir);T(ai).focus({preventScroll:true})}}
- else if(b==='y'){if(open)$('detail').querySelector('[data-yt]')?.click()}
+ else if(b==='y'){if(open)toggleLit($('detail').querySelector('.litbtn')?.dataset.lit)}
  else if(b==='start')$('play').click();
  else if(b==='view'){const l=document.querySelector('.langs a:not([aria-current])');if(l)location.href=l.href}
 }

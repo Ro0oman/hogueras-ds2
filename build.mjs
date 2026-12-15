@@ -53,7 +53,6 @@ function head({l,title,desc,path,type='website',extra='',image=''}){
 <link rel="preload" href="/img/fondo-menu.webp" as="image" type="image/webp" fetchpriority="high"><link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=${V.css}">${extra}`;
 }
 
-const hue=id=>{let h=2166136261;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)%360};
 function detail(l,a,h){
  const T=ui[l],i=all.findIndex(x=>x.h===h),prev=all[i-1],next=all[i+1],d=det[h.id]||{};
  const how=howOf(h,l),r=RT[h.id],g=gate(h.id,l);
@@ -64,11 +63,12 @@ function detail(l,a,h){
  if(h.duda&&l==='es')rows.push([T.fDoubt,esc(h.duda)]);
  for(const [k,v] of Object.entries(d.datos?.[l]||{}))rows.push([esc(k),esc(v)]);
  const nav=(x,cls,lab)=>x?`<a class="nav ${cls}" href="${url(l,x.a,x.h)}"><small>${lab}</small><span>${esc(nm(x.h,l,'nombre'))}</span></a>`:`<span class="${cls} off"></span>`;
- const video=d.youtube?`<div class="video"><button type="button" data-yt="${esc(d.youtube)}" data-title="${esc(nm(h,l,'nombre'))}"><span>▶</span>${T.loadVideo}</button></div>`:`<a class="btn" href="${ytSearch(h)}" target="_blank" rel="noopener">▶ ${T.videoSearch} ↗</a>`;
- const chain_=`<ol class="chain">${chain(h.id).map((id,i)=>{const x=byId[id],gg=i?gate(id,l):'';return `<li${id===h.id?' class="here"':''}><a class="nav" href="${url(l,x.a,x.h)}">${esc(nm(x.h,l,'nombre'))}</a> <small>${esc(nm(x.a,l,'area'))}</small>${gg?`<span class="cr">${esc(gg)}</span>`:''}</li>`}).join('')}</ol>`;
+ const shot=img('hogueras',h.id)||img('areas',a.id);
+ const video=d.youtube?`<div class="video"><button type="button" data-yt="${esc(d.youtube)}" data-title="${esc(nm(h,l,'nombre'))}"><span>▶</span>${T.loadVideo}</button></div>`:`<a class="vthumb" href="${ytSearch(h)}" target="_blank" rel="noopener">${shot?`<img src="${shot}" alt="${esc(nm(h,l,'nombre'))}" width="352" height="191" loading="lazy" decoding="async">`:''}<span>▶ ${T.videoSearch} ↗</span></a>`;
+ const chain_=`<ol class="chain">${chain(h.id).map((id,i)=>{const x=byId[id],gg=i?gate(id,l):'';return `<li data-id="${id}"${id===h.id?' class="here"':''}><a class="nav" href="${url(l,x.a,x.h)}">${esc(nm(x.h,l,'nombre'))}</a> <small>${esc(nm(x.a,l,'area'))}</small>${gg?`<span class="cr">${esc(gg)}</span>`:''}</li>`}).join('')}</ol>`;
  return `<button id="close" type="button" aria-label="${T.close}">✕</button>
-<header class="dhead" style="--h:${hue(h.id)}"><p class="crumb"><a class="nav" href="${url(l,a)}">${esc(nm(a,l,'area'))}</a></p>
-<h1>${esc(nm(h,l,'nombre'))}</h1><p class="alt" lang="${l==='es'?'en':'es'}">${esc(other)}</p><div class="chips">${chips}</div></header>
+<header class="dhead"><p class="crumb"><a class="nav" href="${url(l,a)}">${esc(nm(a,l,'area'))}</a></p>
+<h1>${esc(nm(h,l,'nombre'))}</h1><p class="alt" lang="${l==='es'?'en':'es'}">${esc(other)}</p><div class="chips">${chips}<button type="button" class="litbtn" data-lit="${h.id}" aria-pressed="false">${T.markLit}</button></div></header>
 ${d.imagen?`<img class="shot" src="/${esc(d.imagen)}" alt="${esc(nm(h,l,'nombre'))}" width="480" height="270">`:''}
 <div class="dbody"><section class="card"><h2>${T.how}</h2>${how?how.split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join(''):`<p class="muted">${T.howPending}</p>`}${g?`<p class="req">${esc(g)}</p>`:''}${r?.conf==='b'?`<p class="unsure">${T.unsure}</p>`:''}
 <h3>${T.unlock}</h3><p class="req">${T.unlockIntro}</p>${chain_}<p><button type="button" class="mapbtn" data-map="${h.id}">${T.seeMap}</button></p></section>
@@ -115,7 +115,7 @@ function page(l,a,h){
  const heading=`<div class="title" id="btitle">${esc(nm(h||home,l,'nombre'))}</div>`;
  return `<!DOCTYPE html><html lang="${T.htmlLang}"><head>${head({l,title,desc,path,extra:ld,image:h?img('hogueras',h.id):a?img('areas',a.id):'',type:h?'article':'website'})}</head><body>
 <div id="bg"></div><div class="vignette"></div>
-<main id="app" data-ui='${esc(JSON.stringify({home:nm(home,l,'nombre'),unknown:T.unknown,selectArea:T.selectArea,selectBonfire:T.selectBonfire,play:T.play,pause:T.pause,mute:T.mute,unmute:T.unmute,playing:T.playing,close:T.close,map:T.map,mapIntro:T.mapIntro,optional:T.optional,toConfirm:T.toConfirm,boss:T.boss,req:T.req,mapPath:T.mapPath,mapBonfires:T.mapBonfires,mapBonfire:T.mapBonfire,mapBosses:T.mapBosses,mapSearch:T.mapSearch,mapNone:T.mapNone,mapAll:T.mapAll,mapIntroPath:T.mapIntroPath,routes:`/${l}/rutas.json?v=${V.rt}`}))}'>
+<main id="app" data-ui='${esc(JSON.stringify({markLit:T.markLit,lit:T.lit,resetConfirm:T.resetConfirm,home:nm(home,l,'nombre'),unknown:T.unknown,selectArea:T.selectArea,selectBonfire:T.selectBonfire,play:T.play,pause:T.pause,mute:T.mute,unmute:T.unmute,playing:T.playing,close:T.close,map:T.map,mapIntro:T.mapIntro,optional:T.optional,toConfirm:T.toConfirm,boss:T.boss,req:T.req,mapPath:T.mapPath,mapBonfires:T.mapBonfires,mapBonfire:T.mapBonfire,mapBosses:T.mapBosses,mapSearch:T.mapSearch,mapNone:T.mapNone,mapAll:T.mapAll,mapIntroPath:T.mapIntroPath,routes:`/${l}/rutas.json?v=${V.rt}`}))}'>
 <section class="panel" aria-label="${T.menu}">
  ${h?'':`<h1 class="sr">${esc(a?barTitle:T.site)}</h1>`}
  ${ORN}${ORN.replace('class="orn"','class="orn b"')}<svg class="cor tl" viewBox="0 0 44 22" aria-hidden="true"><g fill="none" stroke="#b39556" stroke-width="1.4"><path d="M3 19V7c0-3 2-4 5-4h33"/><path d="M8 3c4 0 6 3 4 6s-6 1-5-2"/><path d="M15 3c3 2 6 2 8 0"/></g><circle cx="6" cy="6" r="1.6" fill="#d2b46a"/></svg><svg class="cor tr" viewBox="0 0 44 22" aria-hidden="true"><g fill="none" stroke="#b39556" stroke-width="1.4"><path d="M3 19V7c0-3 2-4 5-4h33"/><path d="M8 3c4 0 6 3 4 6s-6 1-5-2"/><path d="M15 3c3 2 6 2 8 0"/></g><circle cx="6" cy="6" r="1.6" fill="#d2b46a"/></svg><svg class="cor bl" viewBox="0 0 44 22" aria-hidden="true"><g fill="none" stroke="#b39556" stroke-width="1.4"><path d="M3 19V7c0-3 2-4 5-4h33"/><path d="M8 3c4 0 6 3 4 6s-6 1-5-2"/><path d="M15 3c3 2 6 2 8 0"/></g><circle cx="6" cy="6" r="1.6" fill="#d2b46a"/></svg><svg class="cor br" viewBox="0 0 44 22" aria-hidden="true"><g fill="none" stroke="#b39556" stroke-width="1.4"><path d="M3 19V7c0-3 2-4 5-4h33"/><path d="M8 3c4 0 6 3 4 6s-6 1-5-2"/><path d="M15 3c3 2 6 2 8 0"/></g><circle cx="6" cy="6" r="1.6" fill="#d2b46a"/></svg>
@@ -127,11 +127,11 @@ function page(l,a,h){
 </section>
 ${intro}
 <div class="hint"><div id="prompt">${T.selectArea}</div><div><i class="ki d" role="img" aria-label="✥"></i>: ${T.select} <i class="ki a" role="img" aria-label="A"></i>: ${T.done} <i class="ki b" role="img" aria-label="B"></i>: ${T.back} <i class="ki x" role="img" aria-label="X">X</i>: ${T.mapShort}</div></div>
-<div class="souls" title="${fmt(T.tagline,{n:total,m:areas.length})}"><i>S</i>${total}</div>
+<div class="souls" id="souls" title="${T.litTitle}"><i>S</i><span id="litn">${total}</span></div>
 </main>
-<div class="top"><nav class="langs" aria-label="${T.langLabel}">${langs}</nav><button class="ctl" id="mapb" type="button">${T.map}</button><button class="ctl" id="play" aria-pressed="false">${T.play}</button><button class="ctl" id="mute" aria-pressed="false">${T.mute}</button><label class="vol"><span aria-hidden="true">♪</span><input type="range" id="vol" min="0" max="100" step="1" value="25" aria-label="${T.volume}"></label><label class="ctl">${T.loadMusic}<input type="file" id="file" accept="audio/*"></label></div>
+<div class="top" id="top"><button class="ctl" id="menub" type="button" aria-expanded="false" aria-controls="tmenu">☰ ${T.menuLbl}</button><button class="ctl" id="mapb" type="button">${T.map}</button><div class="tmenu" id="tmenu"><nav class="langs" aria-label="${T.langLabel}">${langs}</nav><button class="ctl" id="play" aria-pressed="false">${T.play}</button><button class="ctl" id="mute" aria-pressed="false">${T.mute}</button><label class="vol"><span aria-hidden="true">♪</span><input type="range" id="vol" min="0" max="100" step="1" value="25" aria-label="${T.volume}"></label><label class="ctl">${T.loadMusic}<input type="file" id="file" accept="audio/*"></label><button class="ctl" id="resetp" type="button" hidden>${T.resetProgress}</button></div></div>
 <div class="note" id="note">${fmt(T.tagline,{n:total,m:areas.length})} ${T.credits}</div>
-<div id="dim"></div><aside id="detail" role="dialog" aria-label="${esc(h?nm(h,l,'nombre'):'')}"${h?'':' hidden'}>${h?detail(l,a,h):''}</aside>
+<div id="dim"></div><aside id="detail" role="dialog" aria-label="${esc(h?nm(h,l,'nombre'):'')}"${h?' data-initial':' hidden'}>${h?detail(l,a,h):''}</aside>
 <aside id="routes" aria-label="${T.map}" hidden></aside>
 <audio id="aud" loop preload="none" src="/majula.mp3"></audio>
 <script src="/app.js?v=${V.js}" defer></script></body></html>`;

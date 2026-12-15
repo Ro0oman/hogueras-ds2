@@ -20,8 +20,11 @@ Con eso el build genera, en cada ficha, la cadena de hogueras desde el inicio, y
 
 ## Controles
 
-- **Teclado:** flechas para moverse, Enter para aceptar, Esc para volver, M para el mapa de rutas; en la ficha, ← → pasan a la hoguera anterior o siguiente.
-- **Mando** (Gamepad API, cualquier mando con distribución estándar: Xbox, PlayStation, Switch Pro…): cruceta o stick izquierdo para moverse, A para aceptar y B para volver (desde la ficha vuelve a la fila de hogueras, y otra vez B a la rejilla). LB/RB cambian de área, o de hoguera con la ficha abierta. En la ficha, arriba/abajo recorre sus enlaces y desplaza el texto; el stick derecho desplaza. X abre el mapa de rutas, Y carga el vídeo, Start pone o quita la música y View/Select cambia de idioma.
+- **Teclado:** flechas para moverse, Enter para aceptar, Esc para volver, M para el mapa de rutas; en la ficha, ← → pasan a la hoguera anterior o siguiente. E marca la hoguera como encendida.
+- **Mando** (Gamepad API, cualquier mando con distribución estándar: Xbox, PlayStation, Switch Pro…): cruceta o stick izquierdo para moverse, A para aceptar y B para volver (desde la ficha vuelve a la fila de hogueras, y otra vez B a la rejilla). LB/RB cambian de área, o de hoguera con la ficha abierta. En la ficha, arriba/abajo recorre sus enlaces y desplaza el texto; el stick derecho desplaza. X abre el mapa de rutas, Y marca la hoguera como encendida, Start pone o quita la música y View/Select cambia de idioma.
+
+## Mi partida
+En la ficha, «Marcar como encendida» (o E en el teclado, Y en el mando) guarda la hoguera en el navegador (`localStorage` `ds2-lit`). Con alguna marcada, el contador pasa a «encendidas/77», las áreas sin ninguna encendida se oscurecen como en el juego, y la ruta y el mapa muestran ✓ en las encendidas. «Reiniciar mi partida», en el menú superior, lo borra.
 
 ## Local
 ```

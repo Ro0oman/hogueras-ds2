@@ -125,7 +125,7 @@ body:has(#detail:not([hidden])) #dim{opacity:1;visibility:visible;transition:opa
 #close{position:sticky;top:10px;float:right;z-index:3;width:44px;height:44px;margin:10px 10px -54px 0}
 #rclose{float:right;margin:0 0 8px 8px;padding:4px 12px;font-size:16px}
 #close:hover{border-color:#f0d38c;color:#f0d38c}
-.dhead{padding:26px 70px 18px 26px;background:radial-gradient(120% 140% at 15% 0,hsl(var(--h) 40% 26%/.75),transparent 65%),linear-gradient(#2a2d31,#1b1d20);border-bottom:2px solid #8f7a4c}
+.dhead{padding:26px 70px 18px 26px;background:linear-gradient(#4a6584,#30465f 48%,#1f2d3e);box-shadow:inset 0 1px 0 #9fb2c8;border-bottom:2px solid #8f7a4c}
 .crumb{margin:0 0 4px;font-size:15px;letter-spacing:.06em;text-transform:uppercase}.crumb a{text-decoration:none;color:#b9c6d4}.crumb a:hover{color:#f0d38c}
 .dhead h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.08;font-weight:600;color:#f6f1e6;text-shadow:0 2px 6px #000}
 .alt{margin:2px 0 0;font-style:italic;color:#aeb4ba;font-size:19px}
@@ -317,3 +317,31 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font
 #msearch:focus{outline:2px solid #f0d38c;outline-offset:1px}
 #mbody{padding-bottom:28px}
 @media(max-width:700px){#routes a.rt img{width:60px;height:38px}.tl li{padding-left:44px}.tl li::before{left:17px}.tl li>i{width:36px;height:36px;font-size:16px}}
+
+/* ficha: imagen de la hoguera en la tarjeta de vídeo, enlazada a la búsqueda de YouTube */
+.vthumb{position:relative;display:block;border:1px solid #6f7479;box-shadow:0 0 0 2px #0c0c0d;text-decoration:none;color:#f1ede4;background:#0c0d0f}
+.vthumb img{display:block;width:100%;height:auto;aspect-ratio:352/191;object-fit:cover;filter:brightness(.8)}
+.vthumb span{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font-size:16px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.vthumb:hover img,.vthumb:focus-visible img{filter:brightness(1)}
+.vthumb:focus-visible{outline:2px solid #f0d38c;outline-offset:2px}
+/* Mi partida */
+.litbtn{font:400 15px var(--serif);color:#e8e2d4;background:rgba(0,0,0,.25);border:1px solid #8f7a4c;padding:3px 12px;cursor:pointer}
+.litbtn[aria-pressed="true"]{color:#1b1209;background:linear-gradient(#f3d58f,#c99a45);border-color:#f3d58f}
+.litbtn:focus-visible{outline:2px solid #f0d38c;outline-offset:2px}
+.prog .tile.dark:not(.sel){filter:brightness(.4) grayscale(.6)}
+.prog .tile.dark.sel{filter:brightness(.65) grayscale(.4)}
+.prog a.bf:not(.lit)[data-img]{filter:grayscale(1) brightness(.45)}
+#detail .chain li.lit>a::after,#routes .rt.lit b::after{content:" ✓";color:#e5b964}
+#detail[data-initial]{animation:none!important}
+/* menú superior: en escritorio todo en fila; en móvil, «Menú» y «Mapa» con el resto desplegable */
+#menub{display:none}
+.tmenu{display:contents}
+@media(max-aspect-ratio:1/1){
+ .top{overflow:visible!important;flex-wrap:nowrap}
+ #menub{display:inline-flex;align-items:center}
+ .tmenu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px 14px;background:rgba(14,13,12,.97);border-bottom:1px solid #4a4a4e;box-shadow:0 12px 30px rgba(0,0,0,.7)}
+ .top.open .tmenu{display:flex}
+ .tmenu .langs{display:flex;gap:8px}
+ .tmenu .ctl,.tmenu .vol{justify-content:center;text-align:center}
+ .tmenu .vol{display:flex;align-items:center;gap:8px}.tmenu .vol input{flex:1}
+}

@@ -4,7 +4,7 @@ import {join} from 'node:path';
 const SITE=(process.env.SITE_URL||'https://ds2bonfires.romandev.app').replace(/\/$/,'');
 const files=[];(function walk(d){for(const f of readdirSync(d)){const p=join(d,f);statSync(p).isDirectory()?walk(p):f==='index.html'&&files.push(p)}})('dist');
 const errs=[],warns=[],titles=new Map(),descs=new Map();
-const pathOf=f=>'/'+f.replace(/^dist\//,'').replace(/index\.html$/,'');
+const pathOf=f=>'/'+f.replace(/\\/g,'/').replace(/^dist\//,'').replace(/index\.html$/,'');
 const known=new Set(files.map(pathOf));
 const dec=t=>t&&t.replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 const get=(h,re)=>dec((h.match(re)||[])[1]);
