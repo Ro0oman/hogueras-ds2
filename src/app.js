@@ -247,7 +247,7 @@ tiles.forEach((t,i)=>t.addEventListener('focus',()=>{if(ai!==i&&focus==='grid')s
 bfs; fromPath();
 
 /* música: /majula.mp3 en bucle; los navegadores exigen un gesto del usuario, así que arranca con el primer clic o tecla */
-const aud=$('aud');aud.loop=true;aud.volume=.6;let playing=false,muted=false;
+const aud=$('aud');aud.loop=true;let vol=25;try{const s=localStorage.getItem('ds2-vol');if(s!==null)vol=Math.min(100,Math.max(0,+s||0))}catch{}const vi=$('vol');vi.value=vol;const setVol=()=>{aud.volume=Math.pow(vi.value/100,2);vi.style.setProperty('--p',vi.value+'%')};setVol();vi.oninput=()=>{setVol();try{localStorage.setItem('ds2-vol',vi.value)}catch{}};let playing=false,muted=false;
 try{muted=localStorage.getItem('ds2-muted')==='1'}catch{}
 async function play(){try{await aud.play();playing=true}catch{playing=false}ui()}
 function stop(){aud.pause();playing=false;ui()}
@@ -255,7 +255,7 @@ function ui(){$('play').textContent=playing?L.pause:L.play;$('play').setAttribut
 $('play').onclick=e=>{e.stopPropagation();playing?stop():play()};
 $('mute').onclick=()=>{muted=!muted;try{localStorage.setItem('ds2-muted',muted?'1':'0')}catch{}ui()};
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;stop();aud.src=URL.createObjectURL(f);$('note').textContent=L.playing+f.name;play()};
-const first=e=>{if(e.target.closest?.('#play,#mute,label.ctl'))return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(!playing&&!muted)play()};
+const first=e=>{if(e.target.closest?.('#play,#mute,label.ctl,.vol'))return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(!playing&&!muted)play()};
 addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
 ui();
 })();
