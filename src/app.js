@@ -6,8 +6,33 @@ let ai=0,bi=-1,focus='grid';
 const tiles=[...document.querySelectorAll('.tile')];
 const strips=[...document.querySelectorAll('.strip')];
 const T=i=>tiles[i];
-/* estadísticas sin cookies (Umami): solo el nombre del evento, nada personal */
-const tr=(n,d)=>{try{window.umami?.track(n,d)}catch{}};
+/* ===== estadísticas sin cookies (Umami propio): eventos con propiedades, nada personal =====
+   input = cómo se usa (mouse, touch, keyboard, gamepad); via = de dónde viene la acción */
+let inp='',via='';const seenInp={};
+/* ids neutros al idioma (los mismos en /es/ y /en/), para poder cruzar y sumar */
+const pathInfo=()=>{const p=location.pathname.split('/').filter(Boolean);const b=p[2]&&document.querySelector(`a.bf[href="${location.pathname}"]`)?.dataset.id;const t=p[1]&&document.querySelector(`a.tile[href="/${p[0]}/${p[1]}/"]`)?.dataset.id;return{lang:p[0]||'',area:b?b.split('--')[0]:(t||''),bonfire:b||''}};
+const tr=(n,d)=>{try{window.umami?.track(n,{input:inp||'unknown',...d})}catch{}};
+const setInp=v=>{inp=v;via=v;if(!seenInp[v]){seenInp[v]=1;tr('input-first',{type:v})}};
+addEventListener('pointerdown',e=>{inp=e.pointerType==='touch'?'touch':'mouse'},true);
+addEventListener('keydown',e=>{if(e.isTrusted)setInp('keyboard')},true);
+document.addEventListener('click',e=>{
+ const t=e.target;if(!t.closest)return;
+ via=t.closest('#mapb')?'topbar':t.closest('#routes')?'map':t.closest('.pn')?'prev-next':t.closest('.chain')?'route':t.closest('.bf')?'strip':t.closest('.tile')?'grid':t.closest('#detail')?'detail':'other';
+ const a=t.closest('a[href]');
+ if(a&&/^https?:/.test(a.href)&&a.host!==location.host){const h=a.host;tr('outbound',{kind:/youtu/.test(h)?(a.classList.contains('vthumb')?'youtube-search':'youtube'):/fextralife/.test(h)?'wiki':'other',host:h,...pathInfo()})}
+ const lg=t.closest('.langs a');if(lg&&!lg.hasAttribute('aria-current'))tr('lang-switch',{to:lg.hreflang||lg.textContent.trim().toLowerCase()});
+ if(t.closest('#menub')&&!$('top').classList.contains('open'))tr('menu-open');
+},true);
+/* calidad real que ven los visitantes y errores de JavaScript */
+{
+ let lcp=0,cls=0,sent=0,errN=0;
+ try{new PerformanceObserver(l=>{const x=l.getEntries();lcp=x[x.length-1].startTime}).observe({type:'largest-contentful-paint',buffered:true});
+  new PerformanceObserver(l=>{for(const x of l.getEntries())if(!x.hadRecentInput)cls+=x.value}).observe({type:'layout-shift',buffered:true})}catch{}
+ const send=()=>{if(sent||!lcp)return;sent=1;const n=performance.getEntriesByType('navigation')[0];tr('web-vitals',{lcp:Math.round(lcp),cls:+cls.toFixed(3),ttfb:Math.round(n?.responseStart||0),load:Math.round(n?.loadEventEnd||0),kind:$('detail').hidden?'list':'bonfire'})};
+ addEventListener('load',()=>setTimeout(send,4000));addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')send()});
+ addEventListener('error',e=>{if(errN++<3)tr('js-error',{msg:String(e.message).slice(0,80),src:String(e.filename||'').split('/').pop().slice(0,40),line:e.lineno})});
+ addEventListener('unhandledrejection',e=>{if(errN++<3)tr('js-error',{msg:String(e.reason?.message||e.reason).slice(0,80),src:'promise'})});
+}
 /* Mi partida: hogueras encendidas, guardadas solo en este navegador (localStorage ds2-lit).
    Sin nada marcado todo se ve normal; con alguna marcada, las áreas sin hogueras encendidas
    se oscurecen como en el juego y el contador pasa a «encendidas/77» */
@@ -23,7 +48,12 @@ function syncLit(){
  document.querySelectorAll('#detail .chain li[data-id],#routes .rt[data-id]').forEach(x=>x.classList.toggle('lit',LIT.has(x.dataset.id)));
  const rp=$('resetp');if(rp)rp.hidden=!on;
 }
-function toggleLit(id){if(!id)return;const on=!LIT.has(id);on?LIT.add(id):LIT.delete(id);saveLit();syncLit();tr(on?'bonfire-lit':'bonfire-unlit')}
+addEventListener('load',()=>{
+ let ref='direct';try{if(document.referrer){const h=new URL(document.referrer).host;ref=h===location.host?'internal':h.replace(/^www\./,'')}}catch{}
+ if(!$('detail').hidden)tr('landing',{...pathInfo(),ref,kind:'bonfire'});else if(pathInfo().area)tr('landing',{...pathInfo(),ref,kind:'area'});
+ if(LIT.size)tr('progress-loaded',{count:LIT.size});
+});
+function toggleLit(id){if(!id)return;const on=!LIT.has(id);on?LIT.add(id):LIT.delete(id);saveLit();syncLit();tr(on?'bonfire-lit':'bonfire-unlit',{bonfire:id,count:LIT.size});if(on&&(LIT.size%10===0||LIT.size===TOTAL))tr('progress-milestone',{count:LIT.size})}
 addEventListener('storage',e=>{if(e.key==='ds2-lit'){try{LIT=new Set(JSON.parse(e.newValue||'[]'))}catch{}syncLit()}});
 
 /* miniaturas: se piden al acercarse a la zona visible de la rejilla (las 3 primeras filas, al momento) */
@@ -54,7 +84,7 @@ function thumb(){
 /* la rejilla se desplaza con la rueda, el dedo y las flechas doradas */
 $('gridwrap').addEventListener('scroll',()=>{thumb();paintVisible()},{passive:true});addEventListener('resize',thumb);
 document.querySelectorAll('.scroll .up,.scroll .dn').forEach(b=>b.addEventListener('click',()=>{const g=$('gridwrap'),row=tiles[0].offsetHeight+8;g.scrollBy({top:b.classList.contains('up')?-row:row,behavior:'smooth'})}));
-function setArea(i){ai=(i+tiles.length)%tiles.length;bi=-1;show()}
+function setArea(i){const n=(i+tiles.length)%tiles.length;if(n!==ai)tr('area-select',{area:T(n).dataset.id,via});ai=n;bi=-1;show()}
 
 /* estado inicial desde la URL (/lang/area/bonfire/) */
 function fromPath(){
@@ -93,11 +123,13 @@ async function go(url,mode=true){
   setMeta(c.t,c.d,u.href);swapLang(c.x);
   if(mode==='replace')history.replaceState(c.h!==null?{d:1}:null,'',u.href);else if(mode)history.pushState(c.h!==null?{d:1}:null,'',u.href);
   fromPath();
+  if(c.h!==null)tr('bonfire-open',{...pathInfo(),via});else if(area)tr('area-open',{...pathInfo(),via});
   if(c.h!==null){det.scrollTop=0;if(was)det.animate([{opacity:0,transform:'translate(-50%,-50%) translateX(14px)'},{opacity:1,transform:'translate(-50%,-50%)'}],{duration:200,easing:'ease-out'});gpFocus($('close'))}
  }catch{location.href=url}
 }
 /* al cerrar la ficha se vuelve a la fila de hogueras, con la misma hoguera elegida (como B en el juego) */
 function closeDetail(){
+ tr('detail-close',{bonfire:pathInfo().bonfire,via});
  const keep=bi,t=T(ai);
  if(history.state?.d){quiet=1;history.back()}else history.replaceState(null,'',t.href);
  setMeta(t.dataset.title,t.dataset.desc,t.href);swapLang(JSON.parse(t.dataset.x));
@@ -117,7 +149,7 @@ function closeDetail(){
  const end=e=>{
   if(!on)return;on=false;if(dy<=0){reset();return}
   const fast=dy/(e.timeStamp-t0)>.6;
-  if(dy>110||fast){d.style.transition='transform .18s ease-in';d.style.transform='translateY(100%)';dim.style.transition='opacity .18s';dim.style.opacity=0;setTimeout(()=>{closeDetail();reset()},180)}
+  if(dy>110||fast){d.style.transition='transform .18s ease-in';d.style.transform='translateY(100%)';dim.style.transition='opacity .18s';dim.style.opacity=0;setTimeout(()=>{via='swipe';closeDetail();reset()},180)}
   else{d.style.transition='transform .2s cubic-bezier(.2,.8,.2,1)';d.style.transform='';dim.style.transition='opacity .2s';dim.style.opacity='';setTimeout(reset,220)}
  };
  d.addEventListener('touchend',end);d.addEventListener('touchcancel',end);
@@ -125,11 +157,11 @@ function closeDetail(){
 /* hoguera anterior (0) o siguiente (1) desde la ficha */
 const pn=i=>{const a=$('detail').querySelectorAll('.pn > *')[i];if(a?.href)go(a.href,'replace')};
 
-document.addEventListener('input',e=>{if(e.target.id==='msearch'){mapQ=e.target.value;renderBody()}});
+let mst;document.addEventListener('input',e=>{if(e.target.id==='msearch'){mapQ=e.target.value;renderBody();clearTimeout(mst);mst=setTimeout(()=>{const q=mapQ.trim().toLowerCase().slice(0,30);if(q.length>1)tr('map-search',{q,results:RO.querySelectorAll('a.rt').length})},1200)}});
 /* Mi partida y menú superior (en móvil, desplegable) */
 document.addEventListener('click',e=>{
  const lb=e.target.closest('.litbtn');if(lb){toggleLit(lb.dataset.lit);return}
- if(e.target.closest('#resetp')){if(confirm(L.resetConfirm)){LIT.clear();saveLit();syncLit();tr('progress-reset')}return}
+ if(e.target.closest('#resetp')){if(confirm(L.resetConfirm)){const n=LIT.size;LIT.clear();saveLit();syncLit();tr('progress-reset',{count:n})}return}
  const top=$('top'),mb=e.target.closest('#menub');
  if(mb){const o=top.classList.toggle('open');mb.setAttribute('aria-expanded',o);return}
  if(top.classList.contains('open')&&!e.target.closest('#tmenu')){top.classList.remove('open');$('menub').setAttribute('aria-expanded','false')}
@@ -144,7 +176,7 @@ document.addEventListener('click',e=>{
   if(a.matches('a.tile')){const i=tiles.indexOf(a);if($('detail').hidden){focus='grid';setArea(i);history.replaceState(null,'',a.href);setMeta(a.dataset.title,a.dataset.desc,a.href);swapLang(JSON.parse(a.dataset.x))}else go(a.href,'replace')}
   else go(a.href,a.matches('a.bf')?true:'replace')}
  if(e.target.closest('#close')||e.target.id==='dim')closeDetail();
- const v=e.target.closest('[data-yt]');if(v){tr('video-play');if(playing)stop();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0'+(v.dataset.t?'&start='+v.dataset.t:'');f.allow='autoplay;encrypted-media;fullscreen';f.allowFullscreen=true;f.title=v.dataset.title;(v.closest('.video')||v).classList.add('on');v.replaceWith(f)}
+ const v=e.target.closest('[data-yt]');if(v){tr('video-play',{...pathInfo(),t:+v.dataset.t||0});if(playing)stop();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0'+(v.dataset.t?'&start='+v.dataset.t:'');f.allow='autoplay;encrypted-media;fullscreen';f.allowFullscreen=true;f.title=v.dataset.title;(v.closest('.video')||v).classList.add('on');v.replaceWith(f)}
 });
 addEventListener('popstate',()=>{if(quiet){quiet=0;return}go(location.href,false)});
 
@@ -212,7 +244,7 @@ function renderMap(target){
  renderBody();RO.scrollTop=0;
 }
 async function openMap(target=mapTarget()){
- tr('map-open');
+ tr('map-open',{from:via,bonfire:typeof target==='string'?target:''});
  if(!RD){try{RD=await(await fetch(L.routes)).json()}catch{return}}
  mapMode='path';mapQ='';renderMap(target);
  mapFrom=document.activeElement;RO.hidden=false;
@@ -222,10 +254,10 @@ function closeMap(){RO.hidden=true;document.querySelector('.gpf')?.classList.rem
 document.addEventListener('click',e=>{
  const m=e.target.closest('#mapb,.mapbtn');if(m){e.preventDefault();openMap(m.dataset.map||undefined);return}
  if(e.target.closest('#rclose')){closeMap();return}
- const sg=e.target.closest('#routes [data-m]');if(sg){mapMode=sg.dataset.m;mapQ='';if(mapMode==='all'){const by={};for(const n of RD)by[n.id]=n;mapG=new Set();for(let n=by[mapTgt];n;n=by[n.p])mapG.add(areaOf(n.id))}renderMap(mapTgt);const t=RO.querySelector('.rt.tg')||RO.querySelector('.rt');t?.scrollIntoView({block:'center'});gpFocus(RO.querySelector(`[data-m="${mapMode}"]`));return}
+ const sg=e.target.closest('#routes [data-m]');if(sg){mapMode=sg.dataset.m;tr('map-tab',{mode:mapMode});mapQ='';if(mapMode==='all'){const by={};for(const n of RD)by[n.id]=n;mapG=new Set();for(let n=by[mapTgt];n;n=by[n.p])mapG.add(areaOf(n.id))}renderMap(mapTgt);const t=RO.querySelector('.rt.tg')||RO.querySelector('.rt');t?.scrollIntoView({block:'center'});gpFocus(RO.querySelector(`[data-m="${mapMode}"]`));return}
  const gp=e.target.closest('#routes .grp');if(gp){const k=gp.dataset.g,y=RO.scrollTop;mapG.has(k)?mapG.delete(k):mapG.add(k);renderBody();RO.scrollTop=y;gpFocus(RO.querySelector(`.grp[data-g="${k}"]`));return}
  const ch=e.target.closest('#routes [data-go]');if(ch){const s=$(ch.dataset.go);if(s)RO.scrollTo({top:s.offsetTop-RO.querySelector('.mhead').offsetHeight-8,behavior:'smooth'});return}
- const a=e.target.closest('#routes a.rt');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0){e.preventDefault();RO.hidden=true;go(a.href)}
+ const a=e.target.closest('#routes a.rt');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0){e.preventDefault();tr('map-jump',{bonfire:a.dataset.id,mode:mapMode});RO.hidden=true;go(a.href)}
 });
 /* teclado: M abre/cierra el mapa; con el mapa abierto, flechas, Enter y Esc actúan dentro de él */
 document.addEventListener('keydown',e=>{
@@ -243,7 +275,7 @@ document.addEventListener('keydown',e=>{
    cruceta o stick izquierdo: moverse · A: aceptar · B: atrás · LB/RB: área (o hoguera, en la ficha) anterior/siguiente
    stick derecho: desplazar · Y: cargar el vídeo · Start: música · View/Select: idioma */
 const key=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
-let gpSeen=0;const gpOn=()=>{document.documentElement.classList.add('gp');if(!gpSeen){gpSeen=1;tr('gamepad')}};
+const gpOn=()=>{document.documentElement.classList.add('gp');if(inp!=='gamepad')setInp('gamepad')};
 addEventListener('pointerdown',()=>document.documentElement.classList.remove('gp'),true);
 /* en la ficha, arriba/abajo va de enlace en enlace por lo que se ve y, si no hay más, desplaza el texto */
 function detailStep(dir,d=$('detail')){
@@ -298,14 +330,14 @@ tiles.forEach((t,i)=>t.addEventListener('focus',()=>{if(ai!==i&&focus==='grid')s
 bfs; fromPath();
 
 /* música: /majula.mp3 en bucle; los navegadores exigen un gesto del usuario, así que arranca con el primer clic o tecla */
-const aud=$('aud');aud.loop=true;let vol=25;try{const s=localStorage.getItem('ds2-vol');if(s!==null)vol=Math.min(100,Math.max(0,+s||0))}catch{}const vi=$('vol');vi.value=vol;const setVol=()=>{aud.volume=Math.pow(vi.value/100,2);vi.style.setProperty('--p',vi.value+'%')};setVol();vi.oninput=()=>{setVol();try{localStorage.setItem('ds2-vol',vi.value)}catch{}};let playing=false,muted=false;
+const aud=$('aud');aud.loop=true;let vol=25;try{const s=localStorage.getItem('ds2-vol');if(s!==null)vol=Math.min(100,Math.max(0,+s||0))}catch{}const vi=$('vol');vi.value=vol;const setVol=()=>{aud.volume=Math.pow(vi.value/100,2);vi.style.setProperty('--p',vi.value+'%')};setVol();let vt;vi.oninput=()=>{setVol();clearTimeout(vt);vt=setTimeout(()=>tr('music-volume',{vol:+vi.value}),1000);try{localStorage.setItem('ds2-vol',vi.value)}catch{}};let playing=false,muted=false;
 try{muted=localStorage.getItem('ds2-muted')==='1'}catch{}
 async function play(){try{await aud.play();playing=true;tr('music-play')}catch{playing=false}ui()}
 function stop(){aud.pause();playing=false;ui()}
 function ui(){$('play').textContent=playing?L.pause:L.play;$('play').setAttribute('aria-pressed',playing);$('mute').textContent=muted?L.unmute:L.mute;$('mute').setAttribute('aria-pressed',muted);aud.muted=muted}
-$('play').onclick=e=>{e.stopPropagation();playing?stop():play()};
-$('mute').onclick=()=>{muted=!muted;try{localStorage.setItem('ds2-muted',muted?'1':'0')}catch{}ui()};
-$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;stop();aud.src=URL.createObjectURL(f);$('note').textContent=L.playing+f.name;play()};
+$('play').onclick=e=>{e.stopPropagation();if(playing){stop();tr('music-pause')}else play()};
+$('mute').onclick=()=>{muted=!muted;tr('music-mute',{on:muted});try{localStorage.setItem('ds2-muted',muted?'1':'0')}catch{}ui()};
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;tr('music-upload');stop();aud.src=URL.createObjectURL(f);$('note').textContent=L.playing+f.name;play()};
 const first=e=>{if(e.target.closest?.('#play,#mute,label.ctl,.vol'))return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(!playing&&!muted)play()};
 addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
 ui();
