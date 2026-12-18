@@ -1,0 +1,2458 @@
+{
+ "_nota": "Fichas de la wiki interna. Datos resumidos de darksouls2.wiki.fextralife.com; imágenes en public/img/wiki/<id>.webp.",
+ "entradas": [
+  {
+   "id": "milfanito",
+   "cat": "npc",
+   "es": "Hermanas Milfanito",
+   "en": "Milfanito",
+   "alias": [
+    "Hermanas Milfanito",
+    "Milfanito"
+   ],
+   "pagina": "Milfanito",
+   "desc": "Las Milfanito son cuatro hermanas que cantan a los no muertos. No tienen nombre propio y se consideran un solo ser. Su canto calma a quien lo escucha; la primera vive en el Santuario de Amana y las demás están repartidas por Drangleic.",
+   "datos": [
+    [
+     "Ubicación",
+     "Santuario de Amana"
+    ],
+    [
+     "Almas",
+     "1.650"
+    ]
+   ]
+  },
+  {
+   "id": "lucatiel",
+   "cat": "npc",
+   "es": "Lucatiel de Mirrah",
+   "en": "Lucatiel of Mirrah",
+   "alias": [
+    "Lucatiel de Mirrah",
+    "Lucatiel of Mirrah",
+    "Lucatiel"
+   ],
+   "pagina": "Lucatiel_of_Mirrah",
+   "desc": "Guerrera de Mirrah, en el lejano este, que busca a su hermano Aslatiel. Lleva una máscara y teme perder la memoria por la maldición de los no muertos. Aparece en varios sitios y se la puede invocar contra varios jefes.",
+   "datos": [
+    [
+     "Primera aparición",
+     "Muelle de nadie"
+    ],
+    [
+     "Almas",
+     "1.700"
+    ],
+    [
+     "Suelta",
+     "Lucatiel's Mask"
+    ]
+   ]
+  },
+  {
+   "id": "aslatiel",
+   "cat": "npc",
+   "es": "Aslatiel de Mirrah",
+   "en": "Aslatiel of Mirrah",
+   "alias": [
+    "Aslatiel de Mirrah",
+    "Aslatiel of Mirrah",
+    "Aslatiel"
+   ],
+   "pagina": "Aslatiel_of_Mirrah",
+   "desc": "Hermano mayor de Lucatiel de Mirrah. Fue uno de los mejores espadachines de Mirrah, cayó en la maldición de los no muertos y viajó a Drangleic buscando cura. Nadie volvió a saber de él… hasta que aparece como enemigo en el Torreón de Aldia.",
+   "datos": [
+    [
+     "Tipo",
+     "enemigo"
+    ],
+    [
+     "Ubicación",
+     "Torreón de Aldia"
+    ],
+    [
+     "PV",
+     "2.300"
+    ],
+    [
+     "Suelta",
+     "Old Mirrah Greatsword (muy raro)"
+    ]
+   ]
+  },
+  {
+   "id": "benhart",
+   "cat": "npc",
+   "es": "Benhart de Jugo",
+   "en": "Benhart of Jugo",
+   "alias": [
+    "Benhart de Jugo",
+    "Benhart of Jugo",
+    "Benhart"
+   ],
+   "pagina": "Benhart_of_Jugo",
+   "desc": "Espadachín errante que quiere demostrar su valor venciendo a enemigos poderosos. Está orgulloso de su espada, una reliquia familiar. Espera en el camino entre Majula y los Bosques sombríos y se le puede invocar en varios combates.",
+   "datos": [
+    [
+     "Ubicación inicial",
+     "Majula (camino a los Bosques sombríos)"
+    ],
+    [
+     "Almas",
+     "2.000"
+    ],
+    [
+     "Suelta",
+     "Bluemoon Greatsword"
+    ],
+    [
+     "Gesto",
+     "Joy (tras despetrificar a Rosabeth)"
+    ]
+   ]
+  },
+  {
+   "id": "pate",
+   "cat": "npc",
+   "es": "Pate",
+   "en": "Mild Mannered Pate",
+   "alias": [
+    "Pate",
+    "Mild Mannered Pate"
+   ],
+   "pagina": "Mild_Mannered_Pate",
+   "desc": "Se presenta como un viajero humilde y cazador de tesoros, pero tiende trampas. Si agotas su diálogo tras su trampa en el Bosque de los Gigantes caídos te da la White Sign Soapstone y se le puede invocar contra el Último Gigante. Si lo matas, se le puede revivir por 2.000 almas pasada una hora de juego.",
+   "datos": [
+    [
+     "Ubicación inicial",
+     "Bosque de los Gigantes caídos"
+    ],
+    [
+     "Almas",
+     "1.100"
+    ],
+    [
+     "Suelta",
+     "Pate's Spear, Ring of Thorns"
+    ]
+   ]
+  },
+  {
+   "id": "creighton",
+   "cat": "npc",
+   "es": "Creighton el Errante",
+   "en": "Creighton the Wanderer",
+   "alias": [
+    "Creighton el Errante",
+    "Creighton the Wanderer",
+    "Creighton"
+   ],
+   "pagina": "Creighton_the_Wanderer",
+   "desc": "Espadachín de Mirrah al que engañaron y encerraron en una celda de la Arboleda del cazador. Al liberarlo cuenta que busca vengarse del hombre que le traicionó por la espalda, y recorre el país buscándolo. Enseña el gesto «Fist pump».",
+   "datos": [
+    [
+     "Ubicación inicial",
+     "Arboleda del cazador"
+    ],
+    [
+     "Almas",
+     "1.450"
+    ],
+    [
+     "Suelta",
+     "Creighton's Steel Mask"
+    ]
+   ]
+  },
+  {
+   "id": "navlaan",
+   "cat": "npc",
+   "es": "Navlaan",
+   "en": "Royal Sorcerer Navlaan",
+   "alias": [
+    "Navlaan",
+    "Royal Sorcerer Navlaan"
+   ],
+   "pagina": "Royal_Sorcerer_Navlaan",
+   "desc": "Hechicero real encerrado tras una barrera en el Torreón de Aldia. Tiene doble personalidad según hables con él en forma humana o hueca: hueco, te encarga una serie de asesinatos de otros PNJ. La wiki avisa: no tires de la palanca de su sala si quieres hacer su misión.",
+   "datos": [
+    [
+     "Ubicación",
+     "Torreón de Aldia"
+    ],
+    [
+     "Almas",
+     "2.200"
+    ],
+    [
+     "Suelta",
+     "Chaos Hood"
+    ]
+   ]
+  },
+  {
+   "id": "gilligan",
+   "cat": "npc",
+   "es": "Gilligan",
+   "en": "Laddersmith Gilligan",
+   "alias": [
+    "Gilligan",
+    "Laddersmith Gilligan"
+   ],
+   "pagina": "Laddersmith_Gilligan",
+   "desc": "Mercader que vive de las escaleras y del dinero. El herrero Lenigrast dice que en su pueblo es un sinvergüenza. Vende escaleras que abren atajos y zonas nuevas, y la Ladder Miniature.",
+   "datos": [
+    [
+     "Ubicación inicial",
+     "Pico terrenal"
+    ],
+    [
+     "Almas",
+     "3.250"
+    ],
+    [
+     "Suelta",
+     "Melu Scimitar, Ladder Miniature"
+    ]
+   ]
+  },
+  {
+   "id": "cale",
+   "cat": "npc",
+   "es": "Cale el cartógrafo",
+   "en": "Cale the Cartographer",
+   "alias": [
+    "Cale el cartógrafo",
+    "Cale the Cartographer",
+    "Cale"
+   ],
+   "pagina": "Cale_the_Cartographer",
+   "desc": "Cartógrafo que se encuentra en una cueva del Bosque de los Gigantes caídos. Te da la llave de la mansión cerrada junto al pozo de Majula y luego se muda a su sótano. Su mapa se va iluminando según avanzas en la historia.",
+   "datos": [
+    [
+     "Ubicación inicial",
+     "Bosque de los Gigantes caídos"
+    ],
+    [
+     "Suelta",
+     "Cale's Helm"
+    ]
+   ]
+  },
+  {
+   "id": "felkin",
+   "cat": "npc",
+   "es": "Felkin el Proscrito",
+   "en": "Felkin the Outcast",
+   "alias": [
+    "Felkin el Proscrito",
+    "Felkin the Outcast",
+    "Felkin"
+   ],
+   "pagina": "Felkin_the_Outcast",
+   "desc": "Proscrito sentado en una silla justo antes de la hoguera del Refugio no muerto, en la Arboleda del cazador. Enseña y vende maleficios. Necesita 8 de Fe e Inteligencia (sin contar equipo) para tratar contigo; con 20 y 20 te regala el Hexer's Set y el Sunset Staff.",
+   "datos": [
+    [
+     "Ubicación",
+     "Arboleda del cazador"
+    ],
+    [
+     "Almas",
+     "1.750"
+    ],
+    [
+     "Suelta",
+     "Sunset Staff"
+    ]
+   ]
+  },
+  {
+   "id": "guardiana-esmeralda",
+   "cat": "npc",
+   "es": "Guardiana esmeralda",
+   "en": "Emerald Herald",
+   "alias": [
+    "Guardiana esmeralda",
+    "Emerald Herald"
+   ],
+   "pagina": "Emerald_Herald",
+   "desc": "Sentada en el acantilado de Majula. Te da el Frasco de Estus y es quien te sube de nivel en Dark Souls II (en vez de las hogueras); también aumenta tus frascos si le llevas fragmentos de Estus. Su nombre real es Shanalotte.",
+   "datos": [
+    [
+     "Ubicación",
+     "Majula"
+    ],
+    [
+     "Suelta",
+     "Aged Feather"
+    ],
+    [
+     "Voz original",
+     "Ruth Negga"
+    ]
+   ]
+  },
+  {
+   "id": "straid",
+   "cat": "npc",
+   "es": "Straid de Olaphis",
+   "en": "Straid of Olaphis",
+   "alias": [
+    "Straid de Olaphis",
+    "Straid of Olaphis",
+    "Straid"
+   ],
+   "pagina": "Straid_of_Olaphis",
+   "desc": "Hechicero de la antigua Olaphis, petrificado en una celda de la Fortaleza perdida. Se libera con una Fragrant Branch of Yore y luego cambia almas de jefe por armas, hechizos y objetos únicos. No habla contigo si tienes menos de 3 de Inteligencia y 3 de Fe.",
+   "datos": [
+    [
+     "Ubicación",
+     "Fortaleza perdida"
+    ],
+    [
+     "Almas",
+     "1.800"
+    ],
+    [
+     "Suelta",
+     "Black Hood"
+    ],
+    [
+     "Gesto",
+     "Mock"
+    ]
+   ]
+  },
+  {
+   "id": "ornifex",
+   "cat": "npc",
+   "es": "Ornifex",
+   "en": "Weaponsmith Ornifex",
+   "alias": [
+    "Ornifex",
+    "Weaponsmith Ornifex"
+   ],
+   "pagina": "Weaponsmith_Ornifex",
+   "desc": "Herrera encerrada en una cueva bajo un suelo falso, cerca de la hoguera de las Ruinas sombrías. La Fang Key la libera. Es una de las dos personas que transforman almas de jefe en equipo (la otra es Straid), y el primer cambio es gratis.",
+   "datos": [
+    [
+     "Ubicación inicial",
+     "Bosques sombríos"
+    ],
+    [
+     "Almas",
+     "2.100"
+    ]
+   ]
+  },
+  {
+   "id": "rosabeth",
+   "cat": "npc",
+   "es": "Rosabeth de Melfia",
+   "en": "Rosabeth of Melfia",
+   "alias": [
+    "Rosabeth de Melfia",
+    "Rosabeth of Melfia",
+    "Rosabeth"
+   ],
+   "pagina": "Rosabeth_of_Melfia",
+   "desc": "Piromántica petrificada en Majula, ante la puerta de los Bosques sombríos. Tras despetrificarla con una Fragrant Branch of Yore vende piromancias y mejora el Lanzallamas piromántico con Fire Seeds.",
+   "datos": [
+    [
+     "Ubicación",
+     "Majula"
+    ],
+    [
+     "Almas",
+     "1.300"
+    ],
+    [
+     "Suelta",
+     "Fire Seed"
+    ]
+   ]
+  },
+  {
+   "id": "carhillion",
+   "cat": "npc",
+   "es": "Carhillion",
+   "en": "Carhillion of the Fold",
+   "alias": [
+    "Carhillion",
+    "Carhillion of the Fold"
+   ],
+   "pagina": "Carhillion_of_the_Fold",
+   "desc": "Maestro de hechicería que espera en una plataforma lateral del Muelle de nadie, antes del Centinela flexible. No te habla con menos de 8 de Inteligencia natural. Si cumples, se muda a Majula.",
+   "datos": [
+    [
+     "Ubicación inicial",
+     "Muelle de nadie"
+    ],
+    [
+     "Almas",
+     "3.250"
+    ],
+    [
+     "Suelta",
+     "Northern Ritual Band +1"
+    ]
+   ]
+  },
+  {
+   "id": "vengarl",
+   "cat": "npc",
+   "es": "Vengarl",
+   "en": "Head of Vengarl",
+   "alias": [
+    "Vengarl",
+    "Head of Vengarl"
+   ],
+   "pagina": "Head_of_Vengarl",
+   "desc": "Soldado caído del monarca: su cabeza sigue viva en un claro de los Bosques sombríos, mirando el cielo por las noches y aprendiendo cosas nuevas. Su cuerpo, sin cabeza, se puede invocar como fantasma.",
+   "datos": [
+    [
+     "Ubicación",
+     "Bosques sombríos (claro de la niebla)"
+    ],
+    [
+     "Almas",
+     "8.000"
+    ],
+    [
+     "Suelta",
+     "Vengarl's Helm"
+    ]
+   ]
+  },
+  {
+   "id": "grandahl",
+   "cat": "npc",
+   "es": "Grandahl",
+   "en": "Darkdiver Grandahl",
+   "alias": [
+    "Grandahl",
+    "Darkdiver Grandahl"
+   ],
+   "pagina": "Darkdiver_Grandahl",
+   "desc": "Anciano con túnica oscura en una silla de ruedas de respaldo alto. Lidera los Peregrinos de la Oscuridad: hay que encontrarlo en el Desfiladero negro, las Ruinas sombrías y el Castillo de Drangleic para unirse. Si muere suelta un Dragon Chime.",
+   "datos": [
+    [
+     "Aparece en",
+     "Bosques sombríos, Desfiladero negro, Castillo de Drangleic"
+    ],
+    [
+     "Almas",
+     "2.700"
+    ],
+    [
+     "Suelta",
+     "Dragon Chime"
+    ]
+   ]
+  },
+  {
+   "id": "agdayne",
+   "cat": "npc",
+   "es": "Agdayne",
+   "en": "Grave Warden Agdayne",
+   "alias": [
+    "Agdayne",
+    "Grave Warden Agdayne"
+   ],
+   "pagina": "Grave_Warden_Agdayne",
+   "desc": "Guardián de la Cripta de los no muertos. Vende hechizos como Lanza de alma, y es el único que vende Warmth. Si hablas con él antes, se le puede invocar contra Velstadt. Es inmune al veneno y a la Niebla oscura.",
+   "datos": [
+    [
+     "Ubicación",
+     "Cripta de los no muertos"
+    ],
+    [
+     "Almas",
+     "4.000"
+    ],
+    [
+     "Suelta",
+     "Agdayne's Kilt"
+    ]
+   ]
+  },
+  {
+   "id": "gavlan",
+   "cat": "npc",
+   "es": "Gavlan",
+   "en": "Lonesome Gavlan",
+   "alias": [
+    "Gavlan",
+    "Lonesome Gavlan"
+   ],
+   "pagina": "Lonesome_Gavlan",
+   "desc": "Mercader que repite su nombre sin parar («Gavlan wheel, Gavlan deal»). Te compra objetos a cambio de almas. Tras gastar 15.000 almas con él te regala la Gyrm Greataxe.",
+   "datos": [
+    [
+     "Ubicación inicial",
+     "Muelle de nadie"
+    ],
+    [
+     "Almas",
+     "1.300"
+    ],
+    [
+     "Suelta",
+     "Gyrm Greataxe"
+    ]
+   ]
+  },
+  {
+   "id": "maughlin",
+   "cat": "npc",
+   "es": "Maughlin el armero",
+   "en": "Maughlin the Armourer",
+   "alias": [
+    "Maughlin el armero",
+    "Maughlin the Armourer",
+    "Maughlin"
+   ],
+   "pagina": "Maughlin_the_Armourer",
+   "desc": "Armero jovial de Majula. Amplía su tienda a medida que le compras (1.000 y 15.000 almas gastadas), y su obsesión por enriquecerse acaba mal.",
+   "datos": [
+    [
+     "Ubicación",
+     "Majula"
+    ],
+    [
+     "Almas",
+     "900"
+    ],
+    [
+     "Suelta",
+     "Tseldora Set"
+    ]
+   ]
+  },
+  {
+   "id": "melentia",
+   "cat": "npc",
+   "es": "Melentia",
+   "en": "Merchant Hag Melentia",
+   "alias": [
+    "Melentia",
+    "Merchant Hag Melentia"
+   ],
+   "pagina": "Merchant_Hag_Melentia",
+   "desc": "Mercader ambulante que vende armas, armaduras, consumibles y hechizos, y también la armadura de cualquier PNJ que hayas matado. Al gastar 10.000 almas con ella te regala el Covetous Silver Serpent Ring +1.",
+   "datos": [
+    [
+     "Ubicación inicial",
+     "Bosque de los Gigantes caídos (Torre cardinal)"
+    ],
+    [
+     "Almas",
+     "750"
+    ]
+   ]
+  },
+  {
+   "id": "cromwell",
+   "cat": "npc",
+   "es": "Cromwell el Perdonador",
+   "en": "Cromwell the Pardoner",
+   "alias": [
+    "Cromwell el Perdonador",
+    "Cromwell the Pardoner",
+    "Cromwell"
+   ],
+   "pagina": "Cromwell_the_Pardoner",
+   "desc": "Perdonador escondido en una hornacina de Ensenada Piedra brillante Tseldora, de camino a la capilla del Mago merodeador. Absuelve pecados a 1.000 almas por nivel; solo quita la hostilidad de los PNJ, no el nivel de pecado. Con más de 35 de Fe te da el Ring of Resistance.",
+   "datos": [
+    [
+     "Ubicación",
+     "Ensenada Piedra brillante Tseldora"
+    ],
+    [
+     "Almas",
+     "3.000"
+    ]
+   ]
+  },
+  {
+   "id": "saulden",
+   "cat": "npc",
+   "es": "Saulden",
+   "en": "Crestfallen Saulden",
+   "alias": [
+    "Saulden",
+    "Crestfallen Saulden"
+   ],
+   "pagina": "Crestfallen_Saulden",
+   "desc": "El abatido de Majula, sentado junto al acantilado. Da consejos al principio, lidera el Camino del Azul y te regala el Ring of Steel Protection si mueres 100 veces.",
+   "datos": [
+    [
+     "Ubicación",
+     "Majula"
+    ],
+    [
+     "Almas",
+     "800"
+    ]
+   ]
+  },
+  {
+   "id": "tark",
+   "cat": "npc",
+   "es": "Tark",
+   "en": "Manscorpion Tark",
+   "alias": [
+    "Tark",
+    "Manscorpion Tark"
+   ],
+   "pagina": "Manscorpion_Tark",
+   "desc": "Hombre escorpión de los Bosques sombríos. Solo puedes hablar con él llevando el Ring of Whispers. Se le puede invocar contra la Escorpiona Najka, te da una Fragrant Branch of Yore tras vencerla y el Second Dragon Ring cuando matas a la Duquesa Freja.",
+   "datos": [
+    [
+     "Ubicación",
+     "Bosques sombríos"
+    ],
+    [
+     "Almas",
+     "1.200"
+    ]
+   ]
+  },
+  {
+   "id": "vendrick",
+   "cat": "npc",
+   "es": "Rey Vendrick",
+   "en": "Vendrick",
+   "alias": [
+    "Rey Vendrick",
+    "Vendrick"
+   ],
+   "pagina": "Vendrick",
+   "desc": "El rey de Drangleic. Camina en círculos por la Cripta de los no muertos, arrastrando su espada y gimiendo, sin atacar hasta que le haces bastante daño. Es un jefe opcional durísimo: divide tu daño por 32/16/8/4/2/1 según tengas 0 a 5 Souls of a Giant.",
+   "datos": [
+    [
+     "Ubicación",
+     "Cripta de los no muertos"
+    ],
+    [
+     "PV",
+     "11.450"
+    ],
+    [
+     "Debilidad",
+     "ninguna"
+    ],
+    [
+     "Inmune",
+     "veneno"
+    ]
+   ]
+  },
+  {
+   "id": "mcduff",
+   "cat": "npc",
+   "es": "McDuff",
+   "en": "Steady Hand McDuff",
+   "alias": [
+    "McDuff",
+    "Steady Hand McDuff"
+   ],
+   "pagina": "Steady_Hand_McDuff",
+   "desc": "Herrero de la Fortaleza perdida y el único que infunde armas (2.000 almas y la piedra correspondiente). Hay que darle el Dull Ember para que trabaje.",
+   "datos": [
+    [
+     "Ubicación",
+     "Fortaleza perdida"
+    ],
+    [
+     "Almas",
+     "1.600"
+    ],
+    [
+     "Suelta",
+     "Titanite Slab"
+    ]
+   ]
+  },
+  {
+   "id": "licia",
+   "cat": "npc",
+   "es": "Licia de Lindelt",
+   "en": "Licia of Lindelt",
+   "alias": [
+    "Licia de Lindelt",
+    "Licia of Lindelt",
+    "Licia"
+   ],
+   "pagina": "Licia_of_Lindeldt",
+   "desc": "Vende milagros junto a una hoguera de la Torre de la Llama de Heide. Por 2.000 almas abre el mecanismo que da paso a la Arboleda del cazador. Con 30 de Fe te regala el Idol's Chime y el Saint's Set.",
+   "datos": [
+    [
+     "Ubicación inicial",
+     "Torre de la Llama de Heide"
+    ],
+    [
+     "Almas",
+     "2.500"
+    ]
+   ]
+  },
+  {
+   "id": "demonio-de-la-cancion",
+   "cat": "jefe",
+   "es": "Demonio de la canción",
+   "en": "Demon of Song",
+   "alias": [
+    "Demonio de la canción",
+    "Demon of Song"
+   ],
+   "pagina": "Demon_of_Song",
+   "desc": "Enorme demonio con forma de sapo y una calavera de cadáver, con brazos saliendo de la boca. Es inmune mientras cierra la cara: hay que golpearlo cuando la abre. Suelta la Key to the Embedded.",
+   "datos": [
+    [
+     "Ubicación",
+     "Santuario de Amana"
+    ],
+    [
+     "PV",
+     "6.180"
+    ],
+    [
+     "Débil a",
+     "sangrado, magia, oscuridad"
+    ],
+    [
+     "Resiste",
+     "veneno"
+    ]
+   ]
+  },
+  {
+   "id": "velstadt",
+   "cat": "jefe",
+   "es": "Velstadt, la égida real",
+   "en": "Velstadt, the Royal Aegis",
+   "alias": [
+    "Velstadt, la égida real",
+    "Velstadt, the Royal Aegis",
+    "Velstadt"
+   ],
+   "pagina": "Velstadt,_the_Royal_Aegis",
+   "desc": "Caballero de armadura con un enorme martillo de metal que protege la tumba del rey Vendrick en la Cripta de los no muertos. Siempre estuvo al lado del rey.",
+   "datos": [
+    [
+     "Ubicación",
+     "Cripta de los no muertos"
+    ],
+    [
+     "PV",
+     "6.290"
+    ],
+    [
+     "Débil a",
+     "contundente, rayo"
+    ],
+    [
+     "Resiste",
+     "oscuridad, veneno, sangrado"
+    ]
+   ]
+  },
+  {
+   "id": "ultimo-gigante",
+   "cat": "jefe",
+   "es": "El Último Gigante",
+   "en": "The Last Giant",
+   "alias": [
+    "El Último Gigante",
+    "The Last Giant",
+    "Último Gigante"
+   ],
+   "pagina": "The_Last_Giant",
+   "desc": "Gigante antiguo del Bosque de los Gigantes caídos, tras la puerta cerrada al pie de la escalera de la Torre cardinal. Sus puntos débiles son los talones y el brazo izquierdo.",
+   "datos": [
+    [
+     "Ubicación",
+     "Bosque de los Gigantes caídos"
+    ],
+    [
+     "PV",
+     "2.530"
+    ],
+    [
+     "Débil a",
+     "oscuridad"
+    ],
+    [
+     "Suelta",
+     "Soldier Key"
+    ]
+   ]
+  },
+  {
+   "id": "perseguidor",
+   "cat": "jefe",
+   "es": "El Perseguidor",
+   "en": "The Pursuer",
+   "alias": [
+    "El Perseguidor",
+    "The Pursuer",
+    "Perseguidor"
+   ],
+   "pagina": "The_Pursuer",
+   "desc": "Caballero de armadura negra que persigue a quien lleva la marca y no descansa hasta matarlo. Usa una ultragrán espada y cubre distancias muy rápido. Tras el primer combate reaparece como enemigo en otras zonas.",
+   "datos": [
+    [
+     "Ubicación",
+     "Bosque de los Gigantes caídos"
+    ],
+    [
+     "PV",
+     "3.110"
+    ],
+    [
+     "Débil a",
+     "rayo, contundente"
+    ],
+    [
+     "Inmune",
+     "sangrado"
+    ]
+   ]
+  },
+  {
+   "id": "centinela-flexible",
+   "cat": "jefe",
+   "es": "Centinela flexible",
+   "en": "Flexile Sentry",
+   "alias": [
+    "Centinela flexible",
+    "Flexile Sentry"
+   ],
+   "pagina": "Flexile_Sentry",
+   "desc": "Criatura de dos mitades unidas, una con cimitarras y otra con mazas, que gira para atacar con un lado u otro. Gobierna el transporte de no muertos hacia la Fortaleza perdida y se combate bajo la cubierta de un barco que se va inundando.",
+   "datos": [
+    [
+     "Ubicación",
+     "Muelle de nadie"
+    ],
+    [
+     "PV",
+     "3.150"
+    ],
+    [
+     "Débil a",
+     "rayo"
+    ],
+    [
+     "Resiste",
+     "fuego"
+    ]
+   ]
+  },
+  {
+   "id": "pecador-perdido",
+   "cat": "jefe",
+   "es": "Pecador perdido",
+   "en": "Lost Sinner",
+   "alias": [
+    "Pecador perdido",
+    "Lost Sinner"
+   ],
+   "pagina": "Lost_Sinner",
+   "desc": "Prisionera de la Loma de los pecadores que se castiga por los pecados de su pasado: intentar recrear la Primera Llama. Guarda una de las cuatro grandes almas. Su celda está a oscuras salvo que la ilumines.",
+   "datos": [
+    [
+     "Ubicación",
+     "Loma de los pecadores"
+    ],
+    [
+     "Débil a",
+     "magia, cortante, perforante"
+    ],
+    [
+     "Resiste",
+     "fuego, sangrado, veneno, contundente"
+    ]
+   ]
+  },
+  {
+   "id": "el-podrido",
+   "cat": "jefe",
+   "es": "El Podrido",
+   "en": "The Rotten",
+   "alias": [
+    "El Podrido",
+    "The Rotten"
+   ],
+   "pagina": "The_Rotten",
+   "desc": "Monstruo de cadáveres cosidos que gobierna el Desfiladero negro. Lleva un enorme cuchillo de carnicero y se arrastra con brazos de muertos en lugar de piernas. Guarda una de las cuatro grandes almas.",
+   "datos": [
+    [
+     "Ubicación",
+     "Desfiladero negro"
+    ],
+    [
+     "Débil a",
+     "perforante, rayo, sangrado"
+    ],
+    [
+     "Resiste",
+     "contundente, oscuridad, veneno"
+    ]
+   ]
+  },
+  {
+   "id": "demonio-fundidor",
+   "cat": "jefe",
+   "es": "Demonio fundidor",
+   "en": "Smelter Demon",
+   "alias": [
+    "Demonio fundidor",
+    "Smelter Demon"
+   ],
+   "pagina": "Smelter_Demon",
+   "desc": "Jefe opcional del Torreón de hierro, a menudo el primero de la zona. El veneno funciona bien contra él.",
+   "datos": [
+    [
+     "Ubicación",
+     "Torreón de hierro"
+    ],
+    [
+     "PV",
+     "5.970"
+    ],
+    [
+     "Débil a",
+     "contundente"
+    ],
+    [
+     "Resiste",
+     "fuego"
+    ],
+    [
+     "Inmune",
+     "sangrado"
+    ]
+   ]
+  },
+  {
+   "id": "rey-de-marfil",
+   "cat": "jefe",
+   "es": "Rey de Marfil quemado",
+   "en": "Burnt Ivory King",
+   "alias": [
+    "Rey de Marfil quemado",
+    "Burnt Ivory King",
+    "Rey de Marfil"
+   ],
+   "pagina": "Burnt_Ivory_King",
+   "desc": "Rey bondadoso que se arrojó al Caos por Alsanna, su amada hija de la Oscuridad. Jefe del DLC Crown of the Ivory King: se llega tras caer por el agujero de la Gran Catedral.",
+   "datos": [
+    [
+     "Ubicación",
+     "Eleum Loyce congelado (Caos antiguo)"
+    ],
+    [
+     "PV",
+     "8.040"
+    ],
+    [
+     "Débil a",
+     "rayo"
+    ],
+    [
+     "Resiste",
+     "veneno, sangrado"
+    ]
+   ]
+  },
+  {
+   "id": "mago-merodeador",
+   "cat": "jefe",
+   "es": "Mago merodeador y congregación",
+   "en": "Prowling Magus and Congregation",
+   "alias": [
+    "Mago merodeador y congregación",
+    "Prowling Magus and Congregation",
+    "Mago merodeador"
+   ],
+   "pagina": "Prowling_Magus_and_Congregation",
+   "desc": "Un mago, dos clérigos no muertos y su congregación. Quizá el jefe más débil del juego: un arma de barrido amplio basta. Si haces la misión de Benhart, invócalo antes.",
+   "datos": [
+    [
+     "Ubicación",
+     "Ensenada Piedra brillante Tseldora"
+    ]
+   ]
+  },
+  {
+   "id": "caballero-del-espejo",
+   "cat": "jefe",
+   "es": "Caballero del espejo",
+   "en": "Looking Glass Knight",
+   "alias": [
+    "Caballero del espejo",
+    "Looking Glass Knight"
+   ],
+   "pagina": "Looking_Glass_Knight",
+   "desc": "Antes llamado Caballero del espejo: armadura pulida como un espejo y un escudo-espejo que refleja hechizos y por el que invoca a PNJ y a otros jugadores para que luchen contra ti.",
+   "datos": [
+    [
+     "Ubicación",
+     "Castillo de Drangleic"
+    ],
+    [
+     "PV",
+     "6.540"
+    ],
+    [
+     "Débil a",
+     "contundente, magia, fuego, oscuridad"
+    ],
+    [
+     "Resiste",
+     "rayo"
+    ],
+    [
+     "Inmune",
+     "sangrado"
+    ]
+   ]
+  },
+  {
+   "id": "senor-gigante",
+   "cat": "jefe",
+   "es": "Señor gigante",
+   "en": "Giant Lord",
+   "alias": [
+    "Señor gigante",
+    "Giant Lord"
+   ],
+   "pagina": "Giant_Lord",
+   "desc": "Líder de los gigantes que invadieron Drangleic, más alto y delgado que los demás y con una espada colosal. Se combate en la Memoria de Jeigh.",
+   "datos": [
+    [
+     "Ubicación",
+     "Memoria de Jeigh"
+    ],
+    [
+     "PV",
+     "5.970"
+    ],
+    [
+     "Débil a",
+     "oscuridad"
+    ],
+    [
+     "Resiste",
+     "físico"
+    ]
+   ]
+  },
+  {
+   "id": "elana",
+   "cat": "jefe",
+   "es": "Elana, la reina inmunda",
+   "en": "Elana, Squalid Queen",
+   "alias": [
+    "Elana, la reina inmunda",
+    "Elana, Squalid Queen",
+    "Elana"
+   ],
+   "pagina": "Elana,_Squalid_Queen",
+   "desc": "Hija de la Oscuridad con un hacha, maleficios y piromancias, que invoca esbirros (entre ellos a Velstadt). Del DLC Crown of the Sunken King; muy parecida a Nashandra.",
+   "datos": [
+    [
+     "Ubicación",
+     "Gran Santuario del Dragón"
+    ],
+    [
+     "PV",
+     "9.280"
+    ],
+    [
+     "Débil a",
+     "magia"
+    ],
+    [
+     "Resiste",
+     "oscuridad"
+    ],
+    [
+     "Inmune",
+     "veneno, sangrado"
+    ]
+   ]
+  },
+  {
+   "id": "nashandra",
+   "cat": "jefe",
+   "es": "Nashandra",
+   "en": "Nashandra",
+   "alias": [
+    "Nashandra"
+   ],
+   "pagina": "Nashandra",
+   "desc": "Hija de la Oscuridad con una guadaña y magia oscura. Sus golpes pueden matar de uno, e invoca fuegos fatuos que hacen daño directo.",
+   "datos": [
+    [
+     "Ubicación",
+     "Trono del anhelo"
+    ],
+    [
+     "PV",
+     "8.770"
+    ],
+    [
+     "Débil a",
+     "contundente, rayo"
+    ],
+    [
+     "Resiste",
+     "oscuridad, veneno"
+    ],
+    [
+     "Inmune",
+     "sangrado"
+    ]
+   ]
+  },
+  {
+   "id": "guardian-y-defensor-del-trono",
+   "cat": "jefe",
+   "es": "Guardián y Defensor del trono",
+   "en": "Throne Watcher and Throne Defender",
+   "alias": [
+    "Guardián y Defensor del trono",
+    "Throne Watcher and Throne Defender",
+    "Guardián y el Defensor del trono"
+   ],
+   "pagina": "Throne_Watcher_and_Throne_Defender",
+   "desc": "Pareja de jefes: el Defensor con escudo grande y espada, y el Guardián, más esbelto, con escudo pequeño. Cuando uno cae al suelo, el otro lo revive a los 20 segundos, así que hay que rematarlos casi a la vez.",
+   "datos": [
+    [
+     "Ubicación",
+     "Trono del anhelo"
+    ],
+    [
+     "PV",
+     "3.910 / 2.760"
+    ],
+    [
+     "Débil a",
+     "rayo"
+    ],
+    [
+     "Resiste",
+     "veneno, sangrado"
+    ]
+   ]
+  },
+  {
+   "id": "senores-esqueleto",
+   "cat": "jefe",
+   "es": "Señores esqueleto",
+   "en": "The Skeleton Lords",
+   "alias": [
+    "Señores esqueleto",
+    "The Skeleton Lords",
+    "Señores esqueletos"
+   ],
+   "pagina": "The_Skeleton_Lords",
+   "desc": "Tres grandes esqueletos (de la guadaña, de la alabarda y del bastón) que reinan en la Arboleda del cazador. Cada uno al morir invoca una oleada de esqueletos menores.",
+   "datos": [
+    [
+     "Ubicación",
+     "Arboleda del cazador"
+    ],
+    [
+     "PV",
+     "780 / 780 / 520"
+    ],
+    [
+     "Débil a",
+     "contundente, fuego"
+    ],
+    [
+     "Inmune",
+     "veneno, sangrado"
+    ]
+   ]
+  },
+  {
+   "id": "najka",
+   "cat": "jefe",
+   "es": "Escorpiona Najka",
+   "en": "Scorpioness Najka",
+   "alias": [
+    "Escorpiona Najka",
+    "Scorpioness Najka",
+    "Najka"
+   ],
+   "pagina": "Scorpioness_Najka",
+   "desc": "Jefa de las Ruinas sombrías. Sus movimientos son predecibles; Tark puede ayudarte si llevas el Ring of Whispers.",
+   "datos": [
+    [
+     "Ubicación",
+     "Bosques sombríos (Ruinas sombrías)"
+    ],
+    [
+     "PV",
+     "5.911"
+    ],
+    [
+     "Débil a",
+     "perforante, fuego"
+    ],
+    [
+     "Resiste",
+     "magia"
+    ],
+    [
+     "Inmune",
+     "veneno"
+    ]
+   ]
+  },
+  {
+   "id": "freja",
+   "cat": "jefe",
+   "es": "Duquesa Freja",
+   "en": "The Duke's Dear Freja",
+   "alias": [
+    "Duquesa Freja",
+    "The Duke's Dear Freja",
+    "Freja"
+   ],
+   "pagina": "The_Duke's_Dear_Freja",
+   "desc": "Araña gigante de dos cabezas en Ensenada Piedra brillante Tseldora. Su caparazón aguanta casi todo: solo las cabezas reciben daño. Guarda una de las cuatro grandes almas.",
+   "datos": [
+    [
+     "Ubicación",
+     "Ensenada Piedra brillante Tseldora"
+    ],
+    [
+     "PV",
+     "4.220"
+    ],
+    [
+     "Débil a",
+     "contundente, fuego, sangrado"
+    ],
+    [
+     "Inmune",
+     "veneno"
+    ]
+   ]
+  },
+  {
+   "id": "viejo-rey-de-hierro",
+   "cat": "jefe",
+   "es": "Viejo Rey de Hierro",
+   "en": "Old Iron King",
+   "alias": [
+    "Viejo Rey de Hierro",
+    "Old Iron King"
+   ],
+   "pagina": "Old_Iron_King",
+   "desc": "Demonio gigante con cuernos y alas del que mana hierro fundido. Un rey poderoso pero corto de miras. Guarda una de las cuatro grandes almas; la hoguera más cercana es el Ídolo de Eygil.",
+   "datos": [
+    [
+     "Ubicación",
+     "Torreón de hierro"
+    ],
+    [
+     "PV",
+     "6.070"
+    ],
+    [
+     "Débil a",
+     "rayo"
+    ],
+    [
+     "Resiste",
+     "fuego, veneno"
+    ]
+   ]
+  },
+  {
+   "id": "jinete-de-dragon",
+   "cat": "jefe",
+   "es": "Jinete de dragón",
+   "en": "Dragonrider",
+   "alias": [
+    "Jinete de dragón",
+    "Dragonrider"
+   ],
+   "pagina": "DragonRider",
+   "desc": "Uno de los jinetes de dragón que sirvieron al rey Vendrick. Primer jefe de la Torre de la Llama de Heide; guarda el paso al Muelle de nadie.",
+   "datos": [
+    [
+     "Ubicación",
+     "Torre de la Llama de Heide"
+    ],
+    [
+     "PV",
+     "3.050"
+    ],
+    [
+     "Débil a",
+     "contundente, fuego, rayo"
+    ]
+   ]
+  },
+  {
+   "id": "viejo-matadragones",
+   "cat": "jefe",
+   "es": "Viejo Matadragones",
+   "en": "Old Dragonslayer",
+   "alias": [
+    "Viejo Matadragones",
+    "Old Dragonslayer"
+   ],
+   "pagina": "Old_Dragonslayer",
+   "desc": "Caballero con armadura y lanza muy parecidas a las de Ornstein (Dark Souls). Ataca con rayo y oscuridad y es muy agresivo.",
+   "datos": [
+    [
+     "Ubicación",
+     "Torre de la Llama de Heide"
+    ],
+    [
+     "PV",
+     "2.880"
+    ],
+    [
+     "Resiste",
+     "oscuridad"
+    ]
+   ]
+  },
+  {
+   "id": "centinelas-en-ruinas",
+   "cat": "jefe",
+   "es": "Centinelas en ruinas",
+   "en": "Ruin Sentinel",
+   "alias": [
+    "Centinelas en ruinas",
+    "Ruin Sentinel"
+   ],
+   "pagina": "Ruin_Sentinel",
+   "desc": "Tres centinelas altísimos de bronce (Alessia, Ricce y Yahim) que se combaten en la Fortaleza perdida. Son muy rápidos para su tamaño.",
+   "datos": [
+    [
+     "Ubicación",
+     "Fortaleza perdida"
+    ],
+    [
+     "PV",
+     "2.330 cada uno"
+    ],
+    [
+     "Débil a",
+     "contundente, rayo, veneno"
+    ],
+    [
+     "Inmune",
+     "sangrado"
+    ]
+   ]
+  },
+  {
+   "id": "carro-del-verdugo",
+   "cat": "jefe",
+   "es": "Carro del verdugo",
+   "en": "Executioner's Chariot",
+   "alias": [
+    "Carro del verdugo",
+    "Executioner's Chariot"
+   ],
+   "pagina": "Executioner's_Chariot",
+   "desc": "El jefe es el carro, no el esqueleto que lo conduce. Primero da vueltas arrollándolo todo; luego luchas contra el caballo de dos cabezas.",
+   "datos": [
+    [
+     "Ubicación",
+     "Purgatorio de no muertos"
+    ],
+    [
+     "PV",
+     "4.140"
+    ],
+    [
+     "Débil a",
+     "rayo, fuego, sangrado"
+    ]
+   ]
+  },
+  {
+   "id": "demonio-codicioso",
+   "cat": "jefe",
+   "es": "Demonio codicioso",
+   "en": "Covetous Demon",
+   "alias": [
+    "Demonio codicioso",
+    "Covetous Demon"
+   ],
+   "pagina": "Covetous_Demon",
+   "desc": "Un hombre de afectos no correspondidos que se convirtió en demonio y quedó aún más solo. Nunca se separó de su reina.",
+   "datos": [
+    [
+     "Ubicación",
+     "Pico terrenal"
+    ],
+    [
+     "PV",
+     "4.440"
+    ],
+    [
+     "Débil a",
+     "perforante, magia, fuego, sangrado"
+    ]
+   ]
+  },
+  {
+   "id": "mytha",
+   "cat": "jefe",
+   "es": "Mytha, la reina funesta",
+   "en": "Mytha, the Baneful Queen",
+   "alias": [
+    "Mytha, la reina funesta",
+    "Mytha, the Baneful Queen",
+    "Mytha"
+   ],
+   "pagina": "Mytha,_the_Baneful_Queen",
+   "desc": "Reina decapitada que lleva su cabeza en una mano y una lanza en la otra. Se envenenó buscando belleza para ganarse al rey. Lucha en una charca de veneno que la cura.",
+   "datos": [
+    [
+     "Ubicación",
+     "Pico terrenal"
+    ],
+    [
+     "PV",
+     "3.570"
+    ],
+    [
+     "Débil a",
+     "perforante, fuego"
+    ],
+    [
+     "Inmune",
+     "veneno"
+    ]
+   ]
+  },
+  {
+   "id": "autoridad-rata-real",
+   "cat": "jefe",
+   "es": "Autoridad de la Rata Real",
+   "en": "Royal Rat Authority",
+   "alias": [
+    "Autoridad de la Rata Real",
+    "Royal Rat Authority"
+   ],
+   "pagina": "Royal_Rat_Authority",
+   "desc": "Jefe opcional junto a la hoguera Fin de la prueba, en las Puertas de Pharros. Salta a la arena cuando atacas a las ratas pequeñas.",
+   "datos": [
+    [
+     "Ubicación",
+     "Puertas de Pharros"
+    ],
+    [
+     "Débil a",
+     "fuego"
+    ],
+    [
+     "Resiste",
+     "veneno"
+    ]
+   ]
+  },
+  {
+   "id": "jinetes-gemelos",
+   "cat": "jefe",
+   "es": "Jinetes de dragón gemelos",
+   "en": "Twin Dragonriders",
+   "alias": [
+    "Jinetes de dragón gemelos",
+    "Twin Dragonriders"
+   ],
+   "pagina": "Twin_Dragonriders",
+   "desc": "Dos jinetes de dragón: uno arquero en lo alto y otro con alabarda en el suelo.",
+   "datos": [
+    [
+     "Ubicación",
+     "Castillo de Drangleic"
+    ],
+    [
+     "PV",
+     "1.470 / 3.670"
+    ]
+   ]
+  },
+  {
+   "id": "dragon-guardian",
+   "cat": "jefe",
+   "es": "Dragón guardián",
+   "en": "Guardian Dragon",
+   "alias": [
+    "Dragón guardián",
+    "Guardian Dragon"
+   ],
+   "pagina": "Guardian_Dragon",
+   "desc": "Guiverno rojo encerrado en una gran jaula en lo alto del Torreón de Aldia. Hay que vencerlo para llegar a la Atalaya del dragón.",
+   "datos": [
+    [
+     "Ubicación",
+     "Torreón de Aldia"
+    ],
+    [
+     "PV",
+     "5.270"
+    ],
+    [
+     "Débil a",
+     "magia, oscuridad"
+    ],
+    [
+     "Resiste",
+     "fuego"
+    ]
+   ]
+  },
+  {
+   "id": "aava",
+   "cat": "jefe",
+   "es": "Aava, la mascota del rey",
+   "en": "Aava, the King's Pet",
+   "alias": [
+    "Aava, la mascota del rey",
+    "Aava, the King's Pet",
+    "Aava"
+   ],
+   "pagina": "Aava,_the_King's_Pet",
+   "desc": "Gran tigre de hielo, mascota del Rey de Marfil, que guarda el camino a la Gran Catedral. Casi invisible hasta que consigues el Eye of the Priestess.",
+   "datos": [
+    [
+     "Ubicación",
+     "Eleum Loyce congelado"
+    ],
+    [
+     "PV",
+     "8.930"
+    ],
+    [
+     "Débil a",
+     "perforante, fuego"
+    ]
+   ]
+  },
+  {
+   "id": "key-to-the-embedded",
+   "cat": "llave",
+   "es": "Key to the Embedded",
+   "en": "Key to the Embedded",
+   "alias": [
+    "Key to the Embedded"
+   ],
+   "pagina": "Key_to_the_Embedded",
+   "desc": "Un mandoble que funciona como llave. Abre la jaula donde está encerrada la hermana Milfanito de verde en el Castillo de Drangleic. Al usarla desaparece del inventario.",
+   "datos": [
+    [
+     "Cómo conseguirla",
+     "vencer al Demonio de la canción"
+    ]
+   ]
+  },
+  {
+   "id": "undead-lockaway-key",
+   "cat": "llave",
+   "es": "Llave del confinamiento",
+   "en": "Undead Lockaway Key",
+   "alias": [
+    "Llave del confinamiento",
+    "Undead Lockaway Key"
+   ],
+   "pagina": "Undead_Lockaway_Key",
+   "desc": "Abre la prisión de la Arboleda del cazador, donde está encerrado Creighton.",
+   "datos": [
+    [
+     "Dónde",
+     "en un cadáver de una caseta por el camino izquierdo de los acantilados (en Scholar of the First Sin, junto a la invasora Roenna)"
+    ]
+   ]
+  },
+  {
+   "id": "tseldora-den-key",
+   "cat": "llave",
+   "es": "Tseldora Den Key",
+   "en": "Tseldora Den Key",
+   "alias": [
+    "Tseldora Den Key"
+   ],
+   "pagina": "Tseldora_Den_Key",
+   "desc": "Abre la guarida sellada de Ensenada Piedra brillante Tseldora.",
+   "datos": []
+  },
+  {
+   "id": "fang-key",
+   "cat": "llave",
+   "es": "Fang Key",
+   "en": "Fang Key",
+   "alias": [
+    "Fang Key"
+   ],
+   "pagina": "Fang_Key",
+   "desc": "Llave con forma de colmillo. Abre la celda de Ornifex.",
+   "datos": [
+    [
+     "Dónde",
+     "despetrifica con una Fragrant Branch of Yore al guerrero del clan del león junto a la hoguera de las Ruinas sombrías y mátalo"
+    ]
+   ]
+  },
+  {
+   "id": "forgotten-key",
+   "cat": "llave",
+   "es": "Forgotten Key",
+   "en": "Forgotten Key",
+   "alias": [
+    "Forgotten Key"
+   ],
+   "pagina": "Forgotten_Key",
+   "desc": "Llave de origen desconocido. Abre la puerta olvidada del pozo de Majula.",
+   "datos": [
+    [
+     "Dónde",
+     "tras vencer a los gigantes ocultos bajo el Desfiladero negro"
+    ]
+   ]
+  },
+  {
+   "id": "soldier-key",
+   "cat": "llave",
+   "es": "Llave de soldado",
+   "en": "Soldier Key",
+   "alias": [
+    "Llave de soldado",
+    "Soldier Key"
+   ],
+   "pagina": "Soldier_Key",
+   "desc": "Abre la puerta del soldado en el Bosque de los Gigantes caídos.",
+   "datos": [
+    [
+     "Dónde",
+     "la suelta el Último Gigante"
+    ]
+   ]
+  },
+  {
+   "id": "bastille-key",
+   "cat": "llave",
+   "es": "Llave de la Fortaleza",
+   "en": "Bastille Key",
+   "alias": [
+    "Llave de la Fortaleza",
+    "Bastille Key"
+   ],
+   "pagina": "Bastille_Key",
+   "desc": "Abre las puertas a ambos lados de la entrada del Pecador perdido.",
+   "datos": [
+    [
+     "Dónde",
+     "en un cuerpo junto a la hoguera Murallas superiores del Campanario Luna (en Scholar of the First Sin, en el puente roto de la Fortaleza perdida)"
+    ]
+   ]
+  },
+  {
+   "id": "key-to-kings-passage",
+   "cat": "llave",
+   "es": "Llave del Paso del Rey",
+   "en": "Key to King's Passage",
+   "alias": [
+    "Llave del Paso del Rey",
+    "Key to King's Passage"
+   ],
+   "pagina": "Key_to_King's_Passage",
+   "desc": "Abre el Paso del Rey en el Castillo de Drangleic.",
+   "datos": [
+    [
+     "Dónde",
+     "en un cofre en lo alto de la torre del ascensor, tras los Jinetes de dragón gemelos"
+    ]
+   ]
+  },
+  {
+   "id": "pharros-lockstone",
+   "cat": "llave",
+   "es": "Piedra angular de Pharros",
+   "en": "Pharros' Lockstone",
+   "alias": [
+    "Piedra angular de Pharros",
+    "Pharros' Lockstone"
+   ],
+   "pagina": "Pharros'_Lockstone",
+   "desc": "Activa los mecanismos de Pharros repartidos por el juego.",
+   "datos": [
+    [
+     "Dónde",
+     "entre otros sitios, la vende Melentia (solo una) y hay una en la biblioteca de la mansión de Majula"
+    ]
+   ]
+  },
+  {
+   "id": "eternal-sanctum-key",
+   "cat": "llave",
+   "es": "Llave del santuario eterno",
+   "en": "Eternal Sanctum Key",
+   "alias": [
+    "Llave del santuario eterno",
+    "Eternal Sanctum Key"
+   ],
+   "pagina": "Eternal_Sanctum_Key",
+   "desc": "Abre la cámara interior del Santuario eterno.",
+   "datos": [
+    [
+     "Dónde",
+     "en un cadáver del Gran Santuario del Dragón, en la sala de los tres caballeros del santuario"
+    ]
+   ]
+  },
+  {
+   "id": "heavy-iron-key",
+   "cat": "llave",
+   "es": "Llave de hierro pesada",
+   "en": "Heavy Iron Key",
+   "alias": [
+    "Llave de hierro pesada",
+    "Heavy Iron Key"
+   ],
+   "pagina": "Heavy_Iron_Key",
+   "desc": "Abre la puerta de la Torre de Bruma (DLC Crown of the Old Iron King).",
+   "datos": [
+    [
+     "Dónde",
+     "se añade al comprar el DLC; en Scholar of the First Sin, en el foso de las salamandras del Bosque de los Gigantes caídos"
+    ]
+   ]
+  },
+  {
+   "id": "tower-key",
+   "cat": "llave",
+   "es": "Llave de la torre",
+   "en": "Tower Key",
+   "alias": [
+    "Llave de la torre",
+    "Tower Key"
+   ],
+   "pagina": "Tower_Key",
+   "desc": "Abre la puertecita de metal de la Torre de Bruma.",
+   "datos": [
+    [
+     "Dónde",
+     "en un campo de ceniza de la parte baja de la Torre de Bruma, guardado por tres guerreros de hierro"
+    ]
+   ]
+  },
+  {
+   "id": "garrison-ward-key",
+   "cat": "llave",
+   "es": "Llave del pabellón de la guarnición",
+   "en": "Garrison Ward Key",
+   "alias": [
+    "Llave del pabellón de la guarnición",
+    "Garrison Ward Key"
+   ],
+   "pagina": "Garrison_Ward_Key",
+   "desc": "Abre el pabellón de la guarnición de Eleum Loyce.",
+   "datos": [
+    [
+     "Dónde",
+     "tras vencer a Aava y calmar la ventisca hablando con Alsanna"
+    ]
+   ]
+  },
+  {
+   "id": "scorching-iron-scepter",
+   "cat": "llave",
+   "es": "Cetro de hierro abrasador",
+   "en": "Scorching Iron Scepter",
+   "alias": [
+    "Cetro de hierro abrasador",
+    "Scorching Iron Scepter"
+   ],
+   "pagina": "Scorching_Iron_Scepter",
+   "desc": "Transmite el calor a los mecanismos de la Torre de Bruma.",
+   "datos": [
+    [
+     "Dónde",
+     "al pie de una torre junto al edificio principal de la Torre de Bruma"
+    ]
+   ]
+  },
+  {
+   "id": "dragon-talon",
+   "cat": "llave",
+   "es": "Garra de dragón",
+   "en": "Dragon Talon",
+   "alias": [
+    "Garra de dragón",
+    "Dragon Talon"
+   ],
+   "pagina": "Dragon_Talon",
+   "desc": "Abre la puerta a Shulva (DLC Crown of the Sunken King).",
+   "datos": [
+    [
+     "Dónde",
+     "se añade al comprar el DLC; en Scholar of the First Sin, tras la puerta olvidada del pozo de Majula"
+    ]
+   ]
+  },
+  {
+   "id": "dragon-stone",
+   "cat": "llave",
+   "es": "Piedra de dragón",
+   "en": "Dragon Stone",
+   "alias": [
+    "Piedra de dragón",
+    "Dragon Stone"
+   ],
+   "pagina": "Dragon_Stone",
+   "desc": "Activa el mecanismo del Santuario eterno.",
+   "datos": [
+    [
+     "Dónde",
+     "en un cofre de la sala de pinchos del Gran Santuario del Dragón"
+    ]
+   ]
+  },
+  {
+   "id": "frozen-flower",
+   "cat": "llave",
+   "es": "Flor congelada",
+   "en": "Frozen Flower",
+   "alias": [
+    "Flor congelada",
+    "Frozen Flower"
+   ],
+   "pagina": "Frozen_Flower",
+   "desc": "Da acceso a Eleum Loyce congelado (DLC Crown of the Ivory King).",
+   "datos": [
+    [
+     "Dónde",
+     "se añade al comprar el DLC; en Scholar of the First Sin, en el Castillo de Drangleic, cerca de la sala de los centinelas"
+    ]
+   ]
+  },
+  {
+   "id": "fragrant-branch-of-yore",
+   "cat": "objeto",
+   "es": "Rama de antaño",
+   "en": "Fragrant Branch of Yore",
+   "alias": [
+    "Rama de antaño",
+    "Fragrant Branch of Yore"
+   ],
+   "pagina": "Fragrant_Branch_of_Yore",
+   "desc": "Rama de olor dulce que devuelve la vida a lo que se ha vuelto piedra: despetrifica a Rosabeth, Straid, estatuas que bloquean caminos y más.",
+   "datos": []
+  },
+  {
+   "id": "human-effigy",
+   "cat": "objeto",
+   "es": "Efigie humana",
+   "en": "Human Effigy",
+   "alias": [
+    "Efigie humana",
+    "Human Effigy",
+    "Efigies humanas",
+    "Efigies"
+   ],
+   "pagina": "Human_Effigy",
+   "desc": "Revierte el estado hueco: quita la penalización de vida máxima. Grandahl la pide para abrir los Abismos oscuros.",
+   "datos": []
+  },
+  {
+   "id": "bonfire-ascetic",
+   "cat": "objeto",
+   "es": "Bonfire Ascetic",
+   "en": "Bonfire Ascetic",
+   "alias": [
+    "Bonfire Ascetic"
+   ],
+   "pagina": "Bonfire_Ascetic",
+   "desc": "Al echarla a una hoguera, los enemigos y jefes de esa zona se hacen más fuertes (y sus objetos reaparecen). No se puede deshacer.",
+   "datos": []
+  },
+  {
+   "id": "homeward-bone",
+   "cat": "objeto",
+   "es": "Homeward Bone",
+   "en": "Homeward Bone",
+   "alias": [
+    "Homeward Bone"
+   ],
+   "pagina": "Homeward_Bone",
+   "desc": "Te devuelve a la última hoguera en la que descansaste.",
+   "datos": [
+    [
+     "Dónde",
+     "la vende Shalquoir en Majula (600 almas)"
+    ]
+   ]
+  },
+  {
+   "id": "aged-feather",
+   "cat": "objeto",
+   "es": "Aged Feather",
+   "en": "Aged Feather",
+   "alias": [
+    "Aged Feather"
+   ],
+   "pagina": "Aged_Feather",
+   "desc": "Como el Homeward Bone, pero infinita: te devuelve a la última hoguera en la que descansaste.",
+   "datos": [
+    [
+     "Dónde",
+     "te la da la Guardiana esmeralda al llegar a la Atalaya del dragón"
+    ]
+   ]
+  },
+  {
+   "id": "fire-seed",
+   "cat": "objeto",
+   "es": "Fire Seed",
+   "en": "Fire Seed",
+   "alias": [
+    "Fire Seed"
+   ],
+   "pagina": "Fire_Seed",
+   "desc": "Sirve para mejorar el Lanzallamas piromántico con Rosabeth.",
+   "datos": [
+    [
+     "Dónde",
+     "Rosabeth vende 3; hay más en la Fortaleza perdida, el Desfiladero negro, el Purgatorio de no muertos y el Valle de la cosecha"
+    ]
+   ]
+  },
+  {
+   "id": "divine-blessing",
+   "cat": "objeto",
+   "es": "Divine Blessing",
+   "en": "Divine Blessing",
+   "alias": [
+    "Divine Blessing"
+   ],
+   "pagina": "Divine_Blessing",
+   "desc": "Cura los estados alterados y restaura toda la vida.",
+   "datos": []
+  },
+  {
+   "id": "white-sign-soapstone",
+   "cat": "objeto",
+   "es": "White Sign Soapstone",
+   "en": "White Sign Soapstone",
+   "alias": [
+    "White Sign Soapstone"
+   ],
+   "pagina": "White_Sign_Soapstone",
+   "desc": "Deja tu marca de invocación para ayudar a otros jugadores como fantasma. Te recompensan con un Token of Fidelity.",
+   "datos": []
+  },
+  {
+   "id": "ladder-miniature",
+   "cat": "objeto",
+   "es": "Ladder Miniature",
+   "en": "Ladder Miniature",
+   "alias": [
+    "Ladder Miniature"
+   ],
+   "pagina": "Ladder_Miniature",
+   "desc": "Miniatura de escalera que Navlaan acepta como prueba del asesinato de Gilligan.",
+   "datos": [
+    [
+     "Dónde",
+     "la vende Gilligan (6.399 almas en el Pico terrenal, 7.999 en Majula) o la suelta si lo matas"
+    ]
+   ]
+  },
+  {
+   "id": "simpletons-spice",
+   "cat": "objeto",
+   "es": "Simpleton's Spice",
+   "en": "Simpleton's Spice",
+   "alias": [
+    "Simpleton's Spice"
+   ],
+   "pagina": "Simpleton's_Spice",
+   "desc": "Especia que hace aprender un hechizo con 1 de Inteligencia menos, con ayuda de cierto PNJ.",
+   "datos": []
+  },
+  {
+   "id": "amber-herb",
+   "cat": "objeto",
+   "es": "Amber Herb",
+   "en": "Amber Herb",
+   "alias": [
+    "Amber Herb"
+   ],
+   "pagina": "Amber_Herb",
+   "desc": "Recupera el 35 % de los usos de hechizos.",
+   "datos": [
+    [
+     "Dónde",
+     "la venden Melentia, Carhillion y Ornifex (1.600 almas, unidades limitadas)"
+    ]
+   ]
+  },
+  {
+   "id": "prism-stone",
+   "cat": "objeto",
+   "es": "Prism Stone",
+   "en": "Prism Stone",
+   "alias": [
+    "Prism Stone"
+   ],
+   "pagina": "Prism_Stone",
+   "desc": "Piedra que brilla con siete colores. Al tirarla suena distinto si la caída es mortal o no.",
+   "datos": [
+    [
+     "Dónde",
+     "la vende Shalquoir (300 almas)"
+    ]
+   ]
+  },
+  {
+   "id": "kings-ring",
+   "cat": "anillo",
+   "es": "Anillo del Rey",
+   "en": "King's Ring",
+   "alias": [
+    "Anillo del Rey",
+    "King's Ring"
+   ],
+   "pagina": "King's_Ring",
+   "desc": "Anillo del rey Vendrick. Abre las puertas del rey (como la de la Memoria de Jeigh o la del Trono del anhelo) y aumenta un poco el daño de fuego.",
+   "datos": [
+    [
+     "Dónde",
+     "en la Cripta de los no muertos, en la sala de Vendrick, tras vencer a Velstadt"
+    ]
+   ]
+  },
+  {
+   "id": "ring-of-the-dead",
+   "cat": "anillo",
+   "es": "Ring of the Dead",
+   "en": "Ring of the Dead",
+   "alias": [
+    "Ring of the Dead"
+   ],
+   "pagina": "Ring_of_the_Dead",
+   "desc": "Quien lo lleva parece humano aunque esté hueco.",
+   "datos": [
+    [
+     "Dónde",
+     "lo da la hermana Milfanito encerrada en el Castillo de Drangleic al abrir su jaula con la Key to the Embedded"
+    ]
+   ]
+  },
+  {
+   "id": "ring-of-thorns",
+   "cat": "anillo",
+   "es": "Ring of Thorns",
+   "en": "Ring of Thorns",
+   "alias": [
+    "Ring of Thorns"
+   ],
+   "pagina": "Ring_of_Thorns",
+   "desc": "Cuando te golpean, el anillo devuelve daño al enemigo.",
+   "datos": [
+    [
+     "Dónde",
+     "de Pate (misión o matándolo)"
+    ]
+   ]
+  },
+  {
+   "id": "dispelling-ring",
+   "cat": "anillo",
+   "es": "Dispelling Ring",
+   "en": "Dispelling Ring",
+   "alias": [
+    "Dispelling Ring"
+   ],
+   "pagina": "Dispelling_Ring",
+   "desc": "Aumenta la resistencia a magia, rayo, fuego y oscuridad.",
+   "datos": [
+    [
+     "Dónde",
+     "primer encargo de Navlaan (hablándole hueco)"
+    ]
+   ]
+  },
+  {
+   "id": "ring-of-giants",
+   "cat": "anillo",
+   "es": "Ring of Giants",
+   "en": "Ring of Giants",
+   "alias": [
+    "Ring of Giants"
+   ],
+   "pagina": "Ring_of_Giants",
+   "desc": "Aumenta el aguante (poise).",
+   "datos": [
+    [
+     "Dónde",
+     "lo vende Gavlan por 5.000 almas"
+    ]
+   ]
+  },
+  {
+   "id": "silvercat-ring",
+   "cat": "anillo",
+   "es": "Anillo del gato plateado",
+   "en": "Silvercat Ring",
+   "alias": [
+    "Anillo del gato plateado",
+    "Silvercat Ring"
+   ],
+   "pagina": "Silvercat_Ring",
+   "desc": "Reduce el daño por caída. Permite bajar al pozo de Majula hacia la Alcantarilla.",
+   "datos": [
+    [
+     "Dónde",
+     "lo vende Shalquoir por 13.400 almas"
+    ]
+   ]
+  },
+  {
+   "id": "symbol-of-avarice",
+   "cat": "equipo",
+   "es": "Symbol of Avarice",
+   "en": "Symbol of Avarice",
+   "alias": [
+    "Symbol of Avarice"
+   ],
+   "pagina": "Symbol_of_Avarice",
+   "desc": "Casco que aumenta el hallazgo de objetos y las almas, pero drena vida poco a poco.",
+   "datos": [
+    [
+     "Dónde",
+     "lo suelta un mímico de Eleum Loyce congelado"
+    ]
+   ]
+  },
+  {
+   "id": "cales-helm",
+   "cat": "equipo",
+   "es": "Cale's Helm",
+   "en": "Cale's Helm",
+   "alias": [
+    "Cale's Helm"
+   ],
+   "pagina": "Cale's_Helm",
+   "desc": "Casco de Cale el cartógrafo. Navlaan lo pide como prueba de su asesinato. Da +2 de Destreza y +1 de Aguante.",
+   "datos": [
+    [
+     "Dónde",
+     "Cale te lo da cuando su mapa está completo, o al matarlo"
+    ]
+   ]
+  },
+  {
+   "id": "benharts-parma",
+   "cat": "equipo",
+   "es": "Benhart's Parma",
+   "en": "Benhart's Parma",
+   "alias": [
+    "Benhart's Parma"
+   ],
+   "pagina": "Benhart's_Parma",
+   "desc": "Escudo ligero de Benhart, con muy buena defensa mágica.",
+   "datos": [
+    [
+     "Dónde",
+     "al completar la misión de Benhart, o comprándolo a Melentia si muere"
+    ]
+   ]
+  },
+  {
+   "id": "bluemoon-greatsword",
+   "cat": "arma",
+   "es": "Bluemoon Greatsword",
+   "en": "Bluemoon Greatsword",
+   "alias": [
+    "Bluemoon Greatsword"
+   ],
+   "pagina": "Bluemoon_Greatsword",
+   "desc": "Mandoble de Benhart con aspecto lunar (no es la Espada lunar). Mejorado a +10 cambia de movimientos.",
+   "datos": [
+    [
+     "Dónde",
+     "completando la misión de Benhart o matándolo"
+    ]
+   ]
+  },
+  {
+   "id": "pates-spear",
+   "cat": "arma",
+   "es": "Pate's Spear",
+   "en": "Pate's Spear",
+   "alias": [
+    "Pate's Spear"
+   ],
+   "pagina": "Pate's_Spear",
+   "desc": "Lanza de Pate.",
+   "datos": [
+    [
+     "Dónde",
+     "Pate te la da en el Pico terrenal si sobrevive al Último Gigante, o matándolo"
+    ]
+   ]
+  },
+  {
+   "id": "sunset-staff",
+   "cat": "arma",
+   "es": "Sunset Staff",
+   "en": "Sunset Staff",
+   "alias": [
+    "Sunset Staff"
+   ],
+   "pagina": "Sunset_Staff",
+   "desc": "Bastón forjado en Aldia, especialmente potente para maleficios.",
+   "datos": [
+    [
+     "Dónde",
+     "Felkin te lo da con 20 de Fe y 20 de Inteligencia"
+    ]
+   ]
+  },
+  {
+   "id": "gyrm-greataxe",
+   "cat": "arma",
+   "es": "Gyrm Greataxe",
+   "en": "Gyrm Greataxe",
+   "alias": [
+    "Gyrm Greataxe"
+   ],
+   "pagina": "Gyrm_Greataxe",
+   "desc": "Gran hacha de los gyrm, nómadas, con mucho daño físico y escalado de Fuerza.",
+   "datos": [
+    [
+     "Dónde",
+     "regalo de Gavlan tras gastar 15.000 almas con él"
+    ]
+   ]
+  },
+  {
+   "id": "affinity",
+   "cat": "hechizo",
+   "es": "Affinity",
+   "en": "Affinity",
+   "alias": [
+    "Affinity"
+   ],
+   "pagina": "Affinity",
+   "desc": "Maleficio que lanza varios orbes oscuros que persiguen al enemigo más cercano. Más Inteligencia, más orbes.",
+   "datos": [
+    [
+     "Dónde",
+     "lo enseña Straid"
+    ]
+   ]
+  },
+  {
+   "id": "forbidden-sun",
+   "cat": "hechizo",
+   "es": "Forbidden Sun",
+   "en": "Forbidden Sun",
+   "alias": [
+    "Forbidden Sun"
+   ],
+   "pagina": "Forbidden_Sun",
+   "desc": "Piromancia de largo alcance: un gran sol de fuego.",
+   "datos": [
+    [
+     "Dónde",
+     "encargo de Navlaan de acabar con Felkin (vale con tener el Sunset Staff)"
+    ]
+   ]
+  },
+  {
+   "id": "unleash-magic",
+   "cat": "hechizo",
+   "es": "Unleash Magic",
+   "en": "Unleash Magic",
+   "alias": [
+    "Unleash Magic"
+   ],
+   "pagina": "Unleash_Magic",
+   "desc": "Durante 60 s, +20 % de daño de todos los hechizos a cambio de −30 % de vida.",
+   "datos": [
+    [
+     "Dónde",
+     "cuarto y último encargo de Navlaan"
+    ]
+   ]
+  },
+  {
+   "id": "warmth",
+   "cat": "hechizo",
+   "es": "Warmth",
+   "en": "Warmth",
+   "alias": [
+    "Warmth"
+   ],
+   "pagina": "Warmth",
+   "desc": "Piromancia que crea un orbe que cura cerca de él (también a los enemigos).",
+   "datos": [
+    [
+     "Dónde",
+     "la vende Agdayne por 5.200 almas"
+    ]
+   ]
+  },
+  {
+   "id": "darkdrift",
+   "cat": "arma",
+   "es": "Darkdrift",
+   "en": "Darkdrift",
+   "alias": [
+    "Darkdrift"
+   ],
+   "pagina": "Darkdrift",
+   "desc": "Katana ligera cuyo ataque fuerte atraviesa escudos.",
+   "datos": [
+    [
+     "Dónde",
+     "habla con Agdayne en la Cripta de los no muertos tras conseguir el Anillo del Rey"
+    ]
+   ]
+  },
+  {
+   "id": "joy",
+   "cat": "gesto",
+   "es": "Joy",
+   "en": "Joy",
+   "alias": [
+    "Joy"
+   ],
+   "pagina": "Gestures",
+   "desc": "Gesto de alegría.",
+   "datos": [
+    [
+     "Dónde",
+     "Benhart lo enseña tras despetrificar a Rosabeth"
+    ]
+   ]
+  },
+  {
+   "id": "mock",
+   "cat": "gesto",
+   "es": "Mock",
+   "en": "Mock",
+   "alias": [
+    "Mock"
+   ],
+   "pagina": "Gestures",
+   "desc": "Gesto de burla.",
+   "datos": [
+    [
+     "Dónde",
+     "Straid lo enseña tras liberarlo de la piedra"
+    ]
+   ]
+  },
+  {
+   "id": "peregrinos-de-la-oscuridad",
+   "cat": "alianza",
+   "es": "Peregrinos de la Oscuridad",
+   "en": "Pilgrims of Dark",
+   "alias": [
+    "Peregrinos de la Oscuridad",
+    "Pilgrims of Dark"
+   ],
+   "pagina": "Pilgrims_of_Dark",
+   "desc": "Alianza dirigida por Grandahl que da acceso a los Abismos oscuros de antaño. Para unirte tienes que encontrar a Grandahl en el Desfiladero negro, las Ruinas sombrías y el Castillo de Drangleic, en cualquier orden.",
+   "datos": [
+    [
+     "Líder",
+     "Darkdiver Grandahl"
+    ]
+   ]
+  },
+  {
+   "id": "abismo-oscuro",
+   "cat": "lugar",
+   "es": "Abismo oscuro de antaño",
+   "en": "Dark Chasm of Old",
+   "alias": [
+    "Abismo oscuro de antaño",
+    "Dark Chasm of Old",
+    "Abismos oscuros de antaño",
+    "Abismo oscuro"
+   ],
+   "pagina": "Dark_Chasm_of_Old",
+   "desc": "Zonas de oscuridad con fantasmas de guerreros de la Oscuridad, relacionadas con Oolacile y Manus de Dark Souls. Grandahl abre la primera gratis; luego pide una Human Effigy cada vez.",
+   "datos": [
+    [
+     "Accesos",
+     "Ruinas sombrías, Desfiladero negro, Castillo de Drangleic"
+    ]
+   ]
+  },
+  {
+   "id": "santuario-del-invierno",
+   "cat": "lugar",
+   "es": "Santuario del invierno",
+   "en": "Shrine of Winter",
+   "alias": [
+    "Santuario del invierno",
+    "Shrine of Winter"
+   ],
+   "pagina": "Shrine_of_Winter",
+   "desc": "Puerta hacia el Castillo de Drangleic que solo se abre con las cuatro grandes almas (Podrido, Pecador perdido, Viejo Rey de Hierro y Duquesa Freja) o con 1.000.000 de memoria de almas en esta partida.",
+   "datos": []
+  },
+  {
+   "id": "trono-del-anhelo",
+   "cat": "lugar",
+   "es": "Trono del anhelo",
+   "en": "Throne of Want",
+   "alias": [
+    "Trono del anhelo",
+    "Throne of Want"
+   ],
+   "pagina": "Throne_of_Want",
+   "desc": "Zona final del juego: allí esperan el Guardián y Defensor del trono y Nashandra. Se llega desde la hoguera Puerta del rey del Castillo de Drangleic con el Anillo del Rey.",
+   "datos": []
+  },
+  {
+   "id": "memoria-de-orro",
+   "cat": "lugar",
+   "es": "Memoria de Orro",
+   "en": "Memory of Orro",
+   "alias": [
+    "Memoria de Orro",
+    "Memory of Orro"
+   ],
+   "pagina": "Memory_of_Orro",
+   "desc": "Una de las tres memorias de gigante, la más fácil: los soldados reales hacen casi todo el trabajo. Dentro está Benhart y un Soul of a Giant. Hace falta el Ashen Mist Heart.",
+   "datos": []
+  },
+  {
+   "id": "memoria-de-jeigh",
+   "cat": "lugar",
+   "es": "Memoria de Jeigh",
+   "en": "Memory of Jeigh",
+   "alias": [
+    "Memoria de Jeigh",
+    "Memory of Jeigh"
+   ],
+   "pagina": "Memory_of_Jeigh",
+   "desc": "La única memoria obligatoria. Se entra por la puerta del rey cerca del Último Gigante (con el Anillo del Rey) y dentro se combate al Señor gigante en 5 minutos.",
+   "datos": []
+  }
+ ]
+}

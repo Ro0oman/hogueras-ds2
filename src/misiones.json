@@ -1,0 +1,667 @@
+{
+ "_nota": "Blog de misiones (solo en español por ahora). En los textos, [[id-de-hoguera]] enlaza a esa hoguera y [[a:id-de-zona]] a la zona; *texto* va en cursiva (nombres de objetos en inglés). Cada paso con 'h' aparece en la ficha de esa hoguera. Fuente: wiki de Fextralife de Dark Souls II.",
+ "posts": [
+  {
+   "slug": "hermanas-milfanito",
+   "npc": "Hermanas Milfanito",
+   "titulo": "Misión de las hermanas Milfanito: guía completa",
+   "fecha": "2026-12-18",
+   "destacada": true,
+   "resumen": "Cuatro hermanas cantan para los no muertos. Libera a las que están presas, consigue el Ring of the Dead y un altar para volver a ser humano sin gastar Efigies.",
+   "intro": "Las Milfanito son cuatro hermanas que cantan para calmar a los no muertos. Gravelord Nito les dio su poder y actúan casi como una sola. Tres de ellas están en el Santuario de Amana y la cuarta, encerrada en lo alto del Castillo de Drangleic. Liberarlas no tiene pérdida si no las atacas, pero la misión cruza medio juego y una de las hermanas se deja matar sin querer muy fácilmente.",
+   "empieza": "shrine-of-amana--tower-of-prayer",
+   "dificultad": "Media: se puede fallar sin darte cuenta",
+   "pasos": [
+    {
+     "h": "shrine-of-amana--tower-of-prayer",
+     "a": "Habla con la primera hermana, en la primera cabaña",
+     "t": "En la primera cabaña del Santuario de Amana, cerca de [[shrine-of-amana--tower-of-prayer]], canta la primera hermana. Habla con ella hasta agotar el diálogo y sigue adelante. A partir de aquí, no ataques a ninguna Milfanito."
+    },
+    {
+     "h": "shrine-of-amana--rhoy-s-resting-place",
+     "a": "Habla con la hermana herida antes del Demonio de la canción",
+     "t": "Justo antes de la niebla del Demonio de la canción está la segunda hermana, herida. Desaparece en cuanto hablas con ella. Ojo: el juego la cuenta como enemiga, así que los hechizos que persiguen objetivos y el hechizo *Affinity* pueden matarla sin que te des cuenta."
+    },
+    {
+     "h": "shrine-of-amana--rhoy-s-resting-place",
+     "a": "Vence al Demonio de la canción y guarda la Key to the Embedded",
+     "t": "Vence al Demonio de la canción. Suelta la *Key to the Embedded*, una espada que en realidad es una llave. Guárdala: la gastarás en el castillo y no pasa a la siguiente partida."
+    },
+    {
+     "h": "shrine-of-amana--rise-of-the-dead",
+     "a": "Abre la Puerta de los no muertos estando hueco",
+     "t": "Cerca de [[shrine-of-amana--rise-of-the-dead]] hay una puerta cerrada, la *Door of the Undead*. Solo se abre si estás en estado hueco y no has matado a ninguna hermana. Dentro, en el templo, está la tercera."
+    },
+    {
+     "h": "drangleic-castle--central-castle-drangleic",
+     "a": "Libera a la cuarta hermana en la torre más alta",
+     "t": "Desde [[drangleic-castle--central-castle-drangleic]], toma el pasillo de escaleras que baja hasta una pequeña sala circular y sube en la plataforma hasta lo alto de la torre. La cuarta hermana está encerrada tras una puerta que bloquea una criatura. Ábrela con la *Key to the Embedded*: la espada se pierde al usarla. Habla con ella: te da el *Ring of the Dead* y desaparece."
+    },
+    {
+     "h": "shrine-of-amana--rise-of-the-dead",
+     "a": "Recoge la Fire Seed de la hermana del templo",
+     "t": "Vuelve a Amana. La hermana del templo junto a [[shrine-of-amana--rise-of-the-dead]] te da una *Fire Seed* por haber liberado a su hermana."
+    },
+    {
+     "h": "shrine-of-amana--tower-of-prayer",
+     "a": "Recoge la Divine Blessing de la hermana de la cabaña",
+     "t": "La hermana de la cabaña junto a [[shrine-of-amana--tower-of-prayer]] te da una *Divine Blessing*."
+    },
+    {
+     "h": "shrine-of-amana--rise-of-the-dead",
+     "a": "Usa el altar para volver a ser humano sin Efigie",
+     "t": "Pasada la última hoguera, [[shrine-of-amana--rise-of-the-dead]], hay un altar que te devuelve la forma humana sin gastar una Efigie humana. Necesitas estar hueco, haber rescatado a las otras dos hermanas y no llevar Efigies humanas ni en el inventario ni en el baúl. Tirarlas al suelo no cuenta."
+    }
+   ],
+   "recompensas": [
+    "*Key to the Embedded*, la espada-llave que suelta el Demonio de la canción (se gasta en el castillo)",
+    "*Ring of the Dead*, de la hermana del castillo",
+    "*Fire Seed*, de la hermana del templo",
+    "*Divine Blessing*, de la hermana de la cabaña",
+    "Un altar para volver a ser humano sin Efigie humana"
+   ],
+   "fallos": [
+    "Matar a cualquier hermana. Si matas a la tercera, la puerta del templo ya no se abre.",
+    "Si matas a la segunda, puedes hacerla reaparecer usando un *Bonfire Ascetic* en [[shrine-of-amana--rhoy-s-resting-place]]. También vuelve en la siguiente partida.",
+    "No estar hueco cuando llegas a la Puerta de los no muertos."
+   ],
+   "versiones": [
+    "En Scholar of the First Sin, los monstruos de Amana brillan y se vuelven más tranquilos mientras las hermanas cantan. La wiki no confirma si pasa también en la versión original."
+   ],
+   "relacionadas": [
+    "darkdiver-grandahl",
+    "agdayne"
+   ],
+   "wiki": "milfanito"
+  },
+  {
+   "slug": "lucatiel-de-mirrah",
+   "npc": "Lucatiel de Mirrah",
+   "titulo": "Lucatiel de Mirrah: dónde encontrarla y cómo acabar su misión",
+   "fecha": "2026-12-18",
+   "resumen": "Una caballera que va perdiendo la memoria y busca a su hermano. Encuéntrala cinco veces, ayúdala a sobrevivir a tres jefes y te dará su equipo.",
+   "intro": "Lucatiel es una caballera de Mirrah que se está volviendo hueca y busca a su hermano perdido, Aslatiel, que más tarde te invade en el Torreón de Aldia. Es una de las misiones más recordadas del juego y una de las más fáciles de perder, porque sus apariciones están escondidas y la última depende de lo que hayas hecho antes.",
+   "empieza": "no-man-s-wharf--unseen-path-to-heide",
+   "dificultad": "Media: un encuentro está muy escondido",
+   "pasos": [
+    {
+     "h": "no-man-s-wharf--unseen-path-to-heide",
+     "a": "Primer encuentro con Lucatiel",
+     "t": "En la versión original está junto a [[no-man-s-wharf--unseen-path-to-heide]], la única hoguera del muelle. En Scholar of the First Sin está en el edificio de la izquierda, pasado el primer tramo de escaleras. Agota su diálogo: se ofrece a ayudarte."
+    },
+    {
+     "h": "the-lost-bastille--mcduff-s-workshop",
+     "a": "Segundo encuentro, en la torre de enfrente",
+     "t": "En [[a:the-lost-bastille]], sube las escaleras hacia la torre de enfrente desde [[the-lost-bastille--mcduff-s-workshop]], o cruza el camino roto desde [[the-lost-bastille--the-tower-apart]]. Está apoyada en la pared de la torre."
+    },
+    {
+     "h": "earthen-peak--lower-earthen-peak",
+     "a": "Tercer encuentro con Lucatiel",
+     "t": "En la versión original está en [[earthen-peak--lower-earthen-peak]]. En Scholar, al entrar al Pico terrenal baja hacia el agua envenenada y sigue el pasillo de la derecha: está en la sala de al lado."
+    },
+    {
+     "h": "black-gulch--black-gulch-mouth",
+     "a": "Cuarto encuentro, en un saliente escondido",
+     "t": "El más escondido. Desde [[black-gulch--black-gulch-mouth]], ve pegado al borde y, antes de los primeros charcos de brea, busca un saliente más abajo. Lleva antorcha. Déjate caer y sigue el camino: está apoyada en la pared."
+    },
+    {
+     "h": "sinner-s-rise--the-saltfort",
+     "a": "Invócala contra jefes: tiene que sobrevivir a tres",
+     "t": "Para el final necesitas invocarla en tres combates contra jefes y que siga viva al vencerlos. Su firma está en el muelle antes del Centinela flexible, al pie del ascensor de [[a:sinner-s-rise]], antes de El Podrido y, con el DLC, contra el Rey de Marfil. El Demonio fundidor es muy mala idea: se muere enseguida."
+    },
+    {
+     "h": "black-gulch--hidden-chamber",
+     "a": "Truco: invócala contra El Podrido tres veces",
+     "t": "Lo más rápido es invocarla tres veces contra El Podrido, cerca de [[black-gulch--hidden-chamber]], reavivando al jefe con un *Bonfire Ascetic*. Si ves que va a morir, sal del combate con un *Homeward Bone* o una *Aged Feather* y vuelve a intentarlo."
+    },
+    {
+     "h": "aldia-s-keep--foregarden",
+     "a": "Último encuentro: recoge su equipo",
+     "t": "La última vez la verás junto a [[aldia-s-keep--foregarden]]. No hables con ella antes de haber cumplido los tres jefes, o desaparecerá sin darte nada. Si lo has hecho, te pide que recuerdes su nombre y te da su equipo."
+    }
+   ],
+   "recompensas": [
+    "Regalos en los encuentros intermedios",
+    "Su equipo completo al final, en el Torreón de Aldia",
+    "Un logro o trofeo"
+   ],
+   "fallos": [
+    "Hablar con ella en el Torreón de Aldia antes de los tres jefes: desaparece.",
+    "Que muera en un combate: no cuenta. Sal antes de que caiga."
+   ],
+   "versiones": [
+    "Los encuentros del muelle y del Pico terrenal cambian de sitio en Scholar of the First Sin, igual que su firma contra el Centinela flexible."
+   ],
+   "relacionadas": [
+    "benhart-de-jugo",
+    "pate-y-creighton"
+   ],
+   "wiki": "lucatiel"
+  },
+  {
+   "slug": "benhart-de-jugo",
+   "npc": "Benhart de Jugo",
+   "titulo": "Benhart de Jugo: cómo conseguir su espada y su equipo",
+   "fecha": "2026-12-18",
+   "resumen": "Un espadachín fanfarrón que quiere probar su valor. Ayúdale a cruzar a los Bosques sombríos y a sobrevivir a tres jefes para quedarte con su espadón.",
+   "intro": "Benhart es un espadachín del lejano este, muy hablador, que lleva un espadón que él cree legendario. Maughlin el armero te confirmará que es una copia si se lo enseñas. Su misión es sencilla de entender pero larga, porque te pide invocarle en tres combates que sobreviva.",
+   "empieza": "majula--the-far-fire",
+   "dificultad": "Fácil, pero larga",
+   "pasos": [
+    {
+     "h": "majula--the-far-fire",
+     "a": "Habla con Benhart en el camino a los Bosques sombríos",
+     "t": "En Majula, cerca de [[majula--the-far-fire]], está sentado junto a la entrada a [[a:shaded-woods]]. Una estatua petrificada le corta el paso: es Rosabeth, y se libera con una *Fragrant Branch of Yore* (mira la [misión de Rosabeth](rosabeth-de-melfia)). Cuando el camino está libre, vuelve a hablar con él: jura pagarte la deuda."
+    },
+    {
+     "a": "Habla con él cada vez que lo veas",
+     "t": "Vuelve a aparecer en el [[a:forest-of-fallen-giants]], sentado ante un gigante caído pasada la arena del Perseguidor, y en la Memoria de Orro, frente a donde apareces. Agota su diálogo en cada sitio."
+    },
+    {
+     "h": "drangleic-castle--central-castle-drangleic",
+     "a": "Benhart descansa junto a esta hoguera",
+     "t": "También se sienta junto a [[drangleic-castle--central-castle-drangleic]]. Según la wiki, agotar su diálogo aquí permite conseguir su equipo antes."
+    },
+    {
+     "h": "brightstone-cove-tseldora--royal-army-campsite",
+     "a": "Invoca a Benhart contra el Mago merodeador",
+     "t": "Necesitas invocarle en tres combates contra jefes, que sobreviva y que el jefe muera. Su firma está en una tienda junto a [[brightstone-cove-tseldora--royal-army-campsite]], cerca del edificio derrumbado con el mímico, para el Mago merodeador. Repetir el mismo jefe con un *Bonfire Ascetic* cuenta."
+    },
+    {
+     "a": "Otras firmas que sirven",
+     "t": "También está a la izquierda de la niebla del Caballero del espejo, en la Memoria de Jeigh contra el Señor gigante (después de agotar su diálogo en la de Orro), ante Elana en el [[a:dragon-s-sanctum]] y en el Trono del anhelo. Allí el Guardián y el Defensor del trono no cuentan, pero Nashandra sí."
+    },
+    {
+     "a": "Recoge su espada",
+     "t": "Tras los tres combates, habla con él. La wiki se contradice sobre si es en la Memoria de Orro o tras el Perseguidor, así que mira en los dos. Te da la *Bluemoon Greatsword*, la *Benhart's Parma* y su equipo. También te enseña el gesto *Joy*."
+    }
+   ],
+   "recompensas": [
+    "*Bluemoon Greatsword*",
+    "*Benhart's Parma*",
+    "El equipo de Benhart",
+    "El gesto *Joy*",
+    "Un logro o trofeo"
+   ],
+   "fallos": [
+    "Que muera en un combate: ese no cuenta. Sal con un *Homeward Bone* o una *Aged Feather* antes de que caiga.",
+    "Si lo matas, la mercader Melentia vende su armadura, pero no consigues la recompensa."
+   ],
+   "versiones": [
+    "La wiki no indica diferencias entre versiones."
+   ],
+   "relacionadas": [
+    "rosabeth-de-melfia",
+    "lucatiel-de-mirrah"
+   ],
+   "wiki": "benhart"
+  },
+  {
+   "slug": "pate-y-creighton",
+   "npc": "Pate y Creighton",
+   "titulo": "Pate y Creighton: la rivalidad y la llave de Tseldora",
+   "fecha": "2026-12-18",
+   "resumen": "Un tramposo y su víctima acaban peleando en Tseldora. Elige bando y quédate con la llave del escondite de Pate.",
+   "intro": "Pate se presenta como un cazador de tesoros amable, pero le encanta dejar a la gente encerrada en trampas. Creighton, espadachín de Mirrah, fue una de sus víctimas y quiere venganza. Las dos misiones se cruzan y terminan en una casa de Tseldora donde tendrás que elegir a quién ayudar.",
+   "empieza": "huntsman-s-copse--undead-lockaway",
+   "dificultad": "Media: hay que elegir bando",
+   "pasos": [
+    {
+     "a": "Pate y la verja trampa",
+     "t": "En el [[a:forest-of-fallen-giants]], Pate está sentado junto a una verja. Habla con él: te avisa de la trampa. Cruza la verja (se cierra tras de ti) y vuelve a hablarle hasta agotar el diálogo. Te da el *White Sign Soapstone* y desde entonces puedes invocarle contra El Último Gigante."
+    },
+    {
+     "h": "huntsman-s-copse--undead-lockaway",
+     "a": "Libera a Creighton de su celda",
+     "t": "Creighton está encerrado en la celda de [[huntsman-s-copse--undead-lockaway]]. Ábrela con la *Undead Lockaway Key* y agota su diálogo: te cuenta lo que le hizo Pate. En Scholar puedes invocarle después contra los Señores esqueleto, junto a la verja de la cueva."
+    },
+    {
+     "h": "earthen-peak--central-earthen-peak",
+     "a": "Encuentra a Pate y su tesoro",
+     "t": "Desde [[earthen-peak--central-earthen-peak]], sube las escaleras y la escalera de mano, ve a la derecha hacia la sala del aspa y las hechiceras, déjate caer y busca la sala llena de jarrones. Pate está apoyado bajo la escalera. Busca el tesoro del que habla y vuelve a hablarle: te da la *Pate's Spear*, su equipo y el *Ring of Thorns*."
+    },
+    {
+     "h": "shaded-woods--ruined-fork-road",
+     "a": "Creighton va tras Pate (versión original)",
+     "t": "En la versión original, Creighton está cerca de [[shaded-woods--ruined-fork-road]], de camino al bosque con niebla. Agota su diálogo: sabe que Pate vive en la Ensenada Piedra brillante."
+    },
+    {
+     "h": "shaded-woods--shaded-ruins",
+     "a": "Creighton va tras Pate (Scholar)",
+     "t": "En Scholar of the First Sin está en [[shaded-woods--shaded-ruins]], en el piso de arriba de la torre derecha, junto al pasaje hacia la Escorpiona Najka."
+    },
+    {
+     "h": "brightstone-cove-tseldora--chapel-threshold",
+     "a": "Elige bando en la pelea de Pate y Creighton",
+     "t": "Justo antes de [[brightstone-cove-tseldora--chapel-threshold]], ve a la izquierda y baja por el acantilado hasta una casa. Si has agotado el diálogo de los dos en todos sus sitios, estarán peleando dentro. Ayuda a uno a matar al otro: el que sobrevive te da la *Tseldora Den Key*, la llave de su escondite. Si dejas que se maten solos, no te dan nada."
+    },
+    {
+     "a": "Si Pate ya estaba muerto",
+     "t": "Puedes conseguir la llave igualmente. Creighton te pregunta si eras amigo de Pate: dile que sí y que le darás su anillo (tiene que ser el *Ring of Thorns* original, no el +1). No se lo queda: solo quiere comprobarlo, y te da la llave. Si dices que no, te llama sapo y no te da nada."
+    }
+   ],
+   "recompensas": [
+    "*White Sign Soapstone* (Pate, en el bosque)",
+    "*Pate's Spear*, su equipo y el *Ring of Thorns* (Pate, en el Pico terrenal)",
+    "*Tseldora Den Key* (del que sobreviva en Tseldora)",
+    "Un gesto de Creighton al liberarlo"
+   ],
+   "fallos": [
+    "Matar a uno de los dos antes de tiempo cierra su parte de la misión. Melentia vende después su equipo.",
+    "Pate se puede revivir por 2 000 almas tras una hora de juego."
+   ],
+   "versiones": [
+    "Creighton cambia de sitio en los Bosques sombríos en Scholar, y solo ahí puedes invocarle contra los Señores esqueleto."
+   ],
+   "relacionadas": [
+    "lucatiel-de-mirrah",
+    "ornifex"
+   ],
+   "wiki": "pate"
+  },
+  {
+   "slug": "navlaan-encargos",
+   "npc": "Navlaan",
+   "titulo": "Los encargos de Navlaan: a quién matar (y cómo no hacerlo)",
+   "fecha": "2026-12-18",
+   "resumen": "Un hechicero encerrado te pide cuatro asesinatos. Te enseñamos a cumplirlos sin matar a nadie y a no perder sus recompensas.",
+   "intro": "El hechicero real Navlaan está encerrado en el Torreón de Aldia y tiene dos caras: si le hablas como humano no quiere saber nada de ti, pero si vas hueco te encarga matar a cuatro personajes. La gracia es que no hace falta matar a nadie: basta con llevarle el objeto que pide.",
+   "empieza": "aldia-s-keep--foregarden",
+   "dificultad": "Media: un error lo libera antes de tiempo",
+   "pasos": [
+    {
+     "h": "aldia-s-keep--foregarden",
+     "a": "Habla con Navlaan estando hueco (y no tires de la palanca)",
+     "t": "En el [[a:aldia-s-keep]], está encerrado tras una niebla en la planta baja, bajo la gran escalera a la derecha. Habla con él estando hueco. Al otro lado del torreón hay una palanca que lo libera: no la toques si quieres hacer los encargos."
+    },
+    {
+     "a": "Encargo 1: Gilligan",
+     "t": "Te pide matar a Gilligan, el constructor de escaleras, y llevarle una *Ladder Miniature*. Se la puedes comprar al propio Gilligan. Recompensa: *Dispelling Ring*."
+    },
+    {
+     "h": "majula--the-far-fire",
+     "a": "Encargo 2: el yelmo de Cale",
+     "t": "Te pide a Cale el cartógrafo, el de la casa de [[majula--the-far-fire]]. Cale te da su yelmo si enciendes los 8 fuegos del mapa de su casa. Llévale el *Cale's Helm*. Recompensa: *Simpleton's Spice*."
+    },
+    {
+     "h": "huntsman-s-copse--undead-refuge",
+     "a": "Encargo 3: el bastón de Felkin",
+     "t": "Te pide a Felkin, junto a [[huntsman-s-copse--undead-refuge]]. Felkin te regala su *Sunset Staff* si tienes 20 de Inteligencia y 20 de Fe. Tienes que llevarlo equipado al hablar con Navlaan. Recompensa: la piromancia *Forbidden Sun*. Mira la [guía de Felkin](felkin)."
+    },
+    {
+     "h": "dragon-aerie--dragon-aerie",
+     "a": "Encargo 4: la pluma de la Guardiana esmeralda",
+     "t": "La wiki se contradice: el diálogo habla de matar a la Musa de Majula, pero la *Aged Feather* que necesitas te la da la Guardiana esmeralda si hablas con ella en [[dragon-aerie--dragon-aerie]]. Recompensa: el hechizo *Unleash Magic*. Este encargo lo puedes rechazar."
+    },
+    {
+     "h": "aldia-s-keep--foregarden",
+     "a": "Recoge el equipo del Caos",
+     "t": "Con los cuatro encargos hechos, habla con él estando hueco: te da el equipo del Caos y te abre su tienda."
+    }
+   ],
+   "recompensas": [
+    "*Dispelling Ring*",
+    "*Simpleton's Spice*",
+    "*Forbidden Sun* (piromancia)",
+    "*Unleash Magic* (hechicería)",
+    "El equipo del Caos y su tienda"
+   ],
+   "fallos": [
+    "Tirar de la palanca antes de tiempo: lo liberas y pierdes parte de las recompensas. Un *Bonfire Ascetic* no lo deshace.",
+    "Una vez libre, te invade en el Torreón de Aldia, el Bosque de los gigantes caídos, Las Alcantarillas, Tseldora, el Castillo de Drangleic y la Atalaya del dragón."
+   ],
+   "versiones": [
+    "En la versión original, el *Sunset Staff* también se puede sacar del mímico junto a la hoguera del Jardín delantero. La wiki no dice si pasa en Scholar."
+   ],
+   "relacionadas": [
+    "felkin",
+    "straid-de-olaphis"
+   ],
+   "wiki": "navlaan"
+  },
+  {
+   "slug": "felkin",
+   "npc": "Felkin el Proscrito",
+   "titulo": "Felkin el Proscrito: requisitos y regalo",
+   "fecha": "2026-12-18",
+   "resumen": "El maestro de los maleficios solo te atiende con Inteligencia y Fe. Con 20 en las dos te regala su equipo y el bastón que pide Navlaan.",
+   "intro": "Felkin es el entrenador de maleficios del juego: magia oscura que usa a la vez Inteligencia y Fe. No se mueve de su silla, pero esconde un regalo y es la pieza clave de uno de los encargos de Navlaan.",
+   "empieza": "huntsman-s-copse--undead-refuge",
+   "dificultad": "Fácil si tienes los atributos",
+   "pasos": [
+    {
+     "h": "huntsman-s-copse--undead-refuge",
+     "a": "Felkin, el maestro de maleficios, está sentado aquí",
+     "t": "Está sentado en una silla justo antes de [[huntsman-s-copse--undead-refuge]], mirando una pared. Necesitas 8 de Inteligencia y 8 de Fe para que te venda o te entrene. Los objetos que suben atributos no cuentan."
+    },
+    {
+     "h": "huntsman-s-copse--undead-refuge",
+     "a": "Con 20 de Inteligencia y Fe te regala su equipo",
+     "t": "Con 20 de Inteligencia y 20 de Fe te regala el equipo del hechicero y el *Sunset Staff*. Ese bastón es el que te pide Navlaan en su tercer encargo."
+    }
+   ],
+   "recompensas": [
+    "Tienda y entrenamiento de maleficios",
+    "Equipo del hechicero",
+    "*Sunset Staff*"
+   ],
+   "fallos": [
+    "Por debajo de 8 de Inteligencia y Fe no te atiende."
+   ],
+   "versiones": [
+    "La wiki no indica diferencias entre versiones."
+   ],
+   "relacionadas": [
+    "navlaan-encargos"
+   ],
+   "wiki": "felkin"
+  },
+  {
+   "slug": "straid-de-olaphis",
+   "npc": "Straid de Olaphis",
+   "titulo": "Straid de Olaphis: cómo liberarlo y qué te da",
+   "fecha": "2026-12-18",
+   "resumen": "Un hechicero petrificado en la Fortaleza perdida. Despetrifícalo y cámbiale almas de jefe por armas y hechizos.",
+   "intro": "Straid es un hechicero de la antigua Olaphis, convertido en piedra en lo alto de una torre de la Fortaleza perdida. Liberarlo te abre uno de los mejores comercios del juego: armas y hechizos a cambio de almas de jefe.",
+   "empieza": "the-lost-bastille--straid-s-cell",
+   "dificultad": "Fácil",
+   "pasos": [
+    {
+     "h": "the-lost-bastille--straid-s-cell",
+     "a": "Despetrifica a Straid con una Fragrant Branch of Yore",
+     "t": "Está en lo alto de la torre más cercana a la entrada de [[a:sinner-s-rise]], petrificado en una celda y vigilado por cinco no muertos. Usa una *Fragrant Branch of Yore* para liberarlo. Después pasa a una sala junto a [[the-lost-bastille--straid-s-cell]]."
+    },
+    {
+     "h": "the-lost-bastille--straid-s-cell",
+     "a": "Cámbiale almas de jefe (necesitas 3 de Inteligencia y Fe)",
+     "t": "Para que te atienda necesitas 3 de Inteligencia y 3 de Fe sin contar el equipo; todas las clases tienen la Fe, pero el Bandido no llega a la Inteligencia. Te cambia almas de jefe por armas y hechizos. Algunos solo aparecen en la siguiente partida o tras ciertos jefes."
+    },
+    {
+     "h": "the-lost-bastille--straid-s-cell",
+     "a": "Tras cuatro almas de jefe, te regala su túnica",
+     "t": "Cuando le hayas dado cuatro almas de jefe, elige «Hablar»: te regala el equipo de túnica negra. También te enseña el gesto *Mock*."
+    }
+   ],
+   "recompensas": [
+    "Comercio de armas y hechizos por almas de jefe",
+    "Equipo de túnica negra",
+    "El gesto *Mock*"
+   ],
+   "fallos": [
+    "Si muere, lo puedes revivir por 14 000 almas, pero su tumba tarda horas de juego en aparecer."
+   ],
+   "versiones": [
+    "La wiki no indica diferencias entre versiones."
+   ],
+   "relacionadas": [
+    "ornifex",
+    "rosabeth-de-melfia"
+   ],
+   "wiki": "straid"
+  },
+  {
+   "slug": "ornifex",
+   "npc": "Ornifex",
+   "titulo": "Ornifex, la herrera: cómo liberarla",
+   "fecha": "2026-12-18",
+   "resumen": "La herrera de las armas de jefe está presa bajo los Bosques sombríos. Sácala y el primer arma que le encargues te sale gratis.",
+   "intro": "Ornifex es una herrera con aspecto de pájaro que forja armas con las almas de los jefes. La encuentras encerrada en una cueva y, cuando la liberas, se instala en Tseldora.",
+   "empieza": "shaded-woods--shaded-ruins",
+   "dificultad": "Fácil",
+   "pasos": [
+    {
+     "h": "shaded-woods--shaded-ruins",
+     "a": "Libera a Ornifex con la Fang Key",
+     "t": "Cerca de [[shaded-woods--shaded-ruins]] hay una cueva bajo un suelo falso donde está encerrada. Para abrirla necesitas la *Fang Key*, que tiene la estatua del león petrificado junto a esa hoguera. Agota todo su diálogo o no se moverá."
+    },
+    {
+     "h": "brightstone-cove-tseldora--lower-brightstone-cove",
+     "a": "Ornifex se instala aquí: primer encargo gratis",
+     "t": "Se muda a la sala de las estatuas junto a [[brightstone-cove-tseldora--lower-brightstone-cove]]. Forja armas a partir de almas de jefe, y el primer intercambio te sale gratis."
+    }
+   ],
+   "recompensas": [
+    "Comercio de armas de jefe",
+    "El primer intercambio, gratis"
+   ],
+   "fallos": [
+    "Si no la liberas y agotas su diálogo, se queda en la cueva."
+   ],
+   "versiones": [
+    "La wiki solo señala que en Scholar sus *Amber Herb* son limitadas incluso en la siguiente partida."
+   ],
+   "relacionadas": [
+    "straid-de-olaphis",
+    "pate-y-creighton"
+   ],
+   "wiki": "ornifex"
+  },
+  {
+   "slug": "rosabeth-de-melfia",
+   "npc": "Rosabeth de Melfia",
+   "titulo": "Rosabeth de Melfia: despetrificarla y vestirla",
+   "fecha": "2026-12-18",
+   "resumen": "La piromante petrificada que corta el paso a los Bosques sombríos. Libérala, dale ropa y tendrás tienda de piromancias en Majula.",
+   "intro": "Rosabeth es una piromante, alumna de Carhillion, que encuentras convertida en piedra justo en el camino de Majula a los Bosques sombríos. Liberarla te abre ese camino y, si la vistes, una tienda de piromancias.",
+   "empieza": "majula--the-far-fire",
+   "dificultad": "Fácil",
+   "pasos": [
+    {
+     "h": "harvest-valley--the-mines",
+     "a": "Consigue una Fragrant Branch of Yore",
+     "t": "Necesitas una *Fragrant Branch of Yore*. Hay una en el [[a:harvest-valley]] cerca de [[harvest-valley--the-mines]], y otra tras una puerta que se abre con la llave de la Fortaleza perdida."
+    },
+    {
+     "h": "majula--the-far-fire",
+     "a": "Despetrifica a Rosabeth, en el camino a los Bosques sombríos",
+     "t": "En Majula, sube los escalones del borde del agua junto al camino de vuelta al Altar encantado. Ahí está petrificada, cortando el paso a los Bosques sombríos. Usa la rama."
+    },
+    {
+     "a": "Dale ropa",
+     "t": "Dale cualquier pieza de ropa o armadura tirándola al suelo junto a ella. Pierdes la pieza, y si le das otra del mismo hueco sustituye a la anterior, así que dale todo de una vez. Te da una *Prism Stone* y desbloqueas un logro. No le des el equipo de la mariposa lunar, que te envenena, ni el *Symbol of Avarice*, que la va matando."
+    },
+    {
+     "h": "majula--the-far-fire",
+     "a": "Rosabeth vende piromancias en Majula",
+     "t": "Descansa en una hoguera y vuelve: estará al pie de la escalera de la aguja de Majula. Vende piromancias y mejora tu llama."
+    }
+   ],
+   "recompensas": [
+    "El camino a los Bosques sombríos",
+    "*Prism Stone*",
+    "Tienda de piromancias y mejora de la llama",
+    "Un logro o trofeo"
+   ],
+   "fallos": [
+    "Si no le das ropa, en vez de ir a Majula se va a otro sitio.",
+    "La ropa que le das no se recupera."
+   ],
+   "versiones": [
+    "La wiki no indica diferencias entre versiones."
+   ],
+   "relacionadas": [
+    "benhart-de-jugo",
+    "straid-de-olaphis"
+   ],
+   "wiki": "rosabeth"
+  },
+  {
+   "slug": "cabeza-de-vengarl",
+   "npc": "Vengarl",
+   "titulo": "La cabeza de Vengarl y su cuerpo",
+   "fecha": "2026-12-18",
+   "resumen": "Una cabeza parlante en el bosque y un cuerpo sin cabeza que te ataca. Junta las dos partes y consigue su equipo completo.",
+   "intro": "En medio de la niebla de los Bosques sombríos hay una cabeza que todavía habla: es Vengarl. Su cuerpo anda por otra parte del mundo, sin cabeza y hostil. Hablar con la una y vencer al otro te da su armadura entera y abre su tienda.",
+   "empieza": "shaded-woods--ruined-fork-road",
+   "dificultad": "Media",
+   "pasos": [
+    {
+     "h": "shaded-woods--ruined-fork-road",
+     "a": "Habla con la cabeza de Vengarl en el bosque con niebla",
+     "t": "Desde [[shaded-woods--ruined-fork-road]], toma la salida de la derecha hacia el bosque con niebla. Ve pegado a la pared de la izquierda hasta un claro de piedra: la cabeza está en el centro. Agota su diálogo y te da su yelmo."
+    },
+    {
+     "h": "shaded-woods--shaded-ruins",
+     "a": "Scholar: el cuerpo de Vengarl aparece cerca",
+     "t": "En Scholar of the First Sin el cuerpo aparece antes, cerca de [[shaded-woods--shaded-ruins]], en la salita unida a la zona de Tark por un pasillo con un guerrero león petrificado."
+    },
+    {
+     "a": "Vence al cuerpo",
+     "t": "En la versión original, el cuerpo está en la cámara privada del señor, después de vencer a Freja en la [[a:brightstone-cove-tseldora]]. Al vencerlo consigues el resto de su armadura, y la cabeza empieza a vender armas de óxido rojo."
+    }
+   ],
+   "recompensas": [
+    "El yelmo de Vengarl",
+    "El resto de su armadura, del cuerpo",
+    "Su tienda (armas de óxido rojo)"
+   ],
+   "fallos": [
+    "Si le haces mucho daño, la cabeza deja de venderte.",
+    "Si muere, comprarle en su tumba cuesta 3 000 almas cada vez que descansas."
+   ],
+   "versiones": [
+    "El cuerpo aparece antes en Scholar. La wiki no aclara si para invocarle hace falta hablar con la cabeza o basta con vencer al cuerpo."
+   ],
+   "relacionadas": [
+    "ornifex",
+    "darkdiver-grandahl"
+   ],
+   "wiki": "vengarl"
+  },
+  {
+   "slug": "darkdiver-grandahl",
+   "npc": "Grandahl",
+   "titulo": "Darkdiver Grandahl y el Abismo oscuro",
+   "fecha": "2026-12-18",
+   "resumen": "Un anciano en silla de ruedas escondido en tres agujeros del mapa. Encuéntralo para unirte a los Peregrinos de la Oscuridad y abrir el Abismo oscuro.",
+   "intro": "Grandahl recluta para la alianza de los Peregrinos de la Oscuridad. Siempre aparece en sitios escondidos, y encontrarlo tres veces es lo que te deja unirte a él y abrir los Abismos oscuros de antaño.",
+   "empieza": "shaded-woods--shaded-ruins",
+   "dificultad": "Media: está muy escondido",
+   "pasos": [
+    {
+     "h": "shaded-woods--shaded-ruins",
+     "a": "Grandahl está en un agujero tapado por la hierba",
+     "t": "En las Ruinas sombrías, antes de la rampa hacia el jefe y justo tras la gran trampa, hay un agujero cubierto de hierba alta y tablones. Ahí está."
+    },
+    {
+     "a": "Segundo encuentro, en una sala oculta",
+     "t": "En el [[a:black-gulch]], en una sala oculta que se abre con la *Forgotten Key*. Déjate caer a un saliente fuera del camino y cruza una puerta en arco."
+    },
+    {
+     "h": "drangleic-castle--under-castle-drangleic",
+     "a": "Tercer encuentro: únete a los Peregrinos de la Oscuridad",
+     "t": "Desde [[drangleic-castle--king-s-gate]], entra en la gran sala de puertas cerradas que se abren al matar enemigos. Cruza la puerta más a la izquierda y el suelo roto que se desmorona hasta [[drangleic-castle--under-castle-drangleic]]. En este tercer encuentro te ofrece unirte: di que sí."
+    },
+    {
+     "h": "drangleic-castle--under-castle-drangleic",
+     "a": "Ofrécele una Efigie humana para abrir el Abismo oscuro",
+     "t": "Cuando te pida una Efigie humana, dásela y di que sí: se abre la entrada al Abismo oscuro de antaño."
+    }
+   ],
+   "recompensas": [
+    "La alianza de los Peregrinos de la Oscuridad",
+    "Acceso al Abismo oscuro de antaño",
+    "Tienda de hechizos oscuros"
+   ],
+   "fallos": [
+    "La wiki no describe formas de fallar."
+   ],
+   "versiones": [
+    "La wiki no indica diferencias entre versiones."
+   ],
+   "relacionadas": [
+    "hermanas-milfanito",
+    "agdayne"
+   ],
+   "wiki": "grandahl"
+  },
+  {
+   "slug": "agdayne",
+   "npc": "Agdayne",
+   "titulo": "Agdayne, el guardián de la cripta: no lleves luz",
+   "fecha": "2026-12-18",
+   "resumen": "El guardián de la Cripta de los no muertos se enfada si llevas luz. Trátalo bien y te ayudará contra Velstadt y te regalará su equipo.",
+   "intro": "Agdayne vigila la Cripta de los no muertos y detesta la luz. Es fácil volverlo hostil para siempre sin darte cuenta, porque cuenta hasta la antorcha que lleva un hueco que te sigue por la cripta.",
+   "empieza": "undead-crypt--undead-crypt-entrance",
+   "dificultad": "Media: es muy fácil enfadarle",
+   "pasos": [
+    {
+     "h": "undead-crypt--undead-crypt-entrance",
+     "a": "Agdayne, más adelante: no te acerques con luz",
+     "t": "Desde [[undead-crypt--undead-crypt-entrance]], avanza hasta pasada la sala de las tres brujas. Ahí está Agdayne. Acércate sin antorcha ni hechizos de luz, y cuidado con el hueco con antorcha que te sigue al empezar: también cuenta. Agota su diálogo."
+    },
+    {
+     "a": "Invócalo contra Velstadt",
+     "t": "Si has hablado con él, su firma aparece justo antes de Velstadt, a la izquierda entre los dos últimos pilares. Invocarlo lo quita de su sitio."
+    },
+    {
+     "a": "Con el Anillo del Rey, te regala su equipo",
+     "t": "Cuando tengas el Anillo del Rey, vuelve a hablar con él: te da su equipo y *Darkdrift*. Es el único que vende la piromancia *Warmth*."
+    }
+   ],
+   "recompensas": [
+    "Invocación contra Velstadt",
+    "Su equipo y *Darkdrift*",
+    "Tienda con *Warmth*"
+   ],
+   "fallos": [
+    "Acercarte con luz lo vuelve hostil para siempre. Cromwell el Perdonador puede arreglarlo."
+   ],
+   "versiones": [
+    "En Scholar no vende el escudo ni la armadura insolentes: los sueltan los espíritus insolentes."
+   ],
+   "relacionadas": [
+    "darkdiver-grandahl",
+    "hermanas-milfanito"
+   ],
+   "wiki": "agdayne"
+  },
+  {
+   "slug": "gavlan",
+   "npc": "Gavlan",
+   "titulo": "Gavlan el Solitario: dónde está y su regalo",
+   "fecha": "2026-12-18",
+   "resumen": "«Gavlan wheel, Gavlan deal». Un mercader que se mueve tres veces y te regala un hacha si haces negocio con él.",
+   "intro": "Gavlan es un mercader de venenos con un acento inconfundible. Es el único que te compra objetos a cambio de almas, y se muda dos veces antes de quedarse fijo.",
+   "empieza": "no-man-s-wharf--unseen-path-to-heide",
+   "dificultad": "Fácil",
+   "pasos": [
+    {
+     "h": "no-man-s-wharf--unseen-path-to-heide",
+     "a": "Gavlan vende en un edificio del muelle",
+     "t": "En el [[a:no-man-s-wharf]], en el piso de arriba de un edificio lejano lleno de acechadores. En Scholar está en la sala junto al rastrillo móvil. Después de visitarlo se va."
+    },
+    {
+     "h": "harvest-valley--poison-pool",
+     "a": "Gavlan se muda aquí",
+     "t": "En el [[a:harvest-valley]], en una salita a la izquierda de la madriguera, junto al primer capataz montado, cerca de [[harvest-valley--poison-pool]]. Tras visitarlo vuelve a irse."
+    },
+    {
+     "h": "doors-of-pharros--gyrm-s-respite",
+     "a": "Gavlan se queda aquí para siempre",
+     "t": "En la sala de arriba de las escaleras, fuera de [[doors-of-pharros--gyrm-s-respite]]. Ya no se mueve y su tienda es ilimitada."
+    },
+    {
+     "a": "Su regalo",
+     "t": "Cuando hayas comprado o vendido por 15 000 almas, elige «Hablar»: te regala la *Gyrm Greataxe*."
+    }
+   ],
+   "recompensas": [
+    "*Gyrm Greataxe*",
+    "Venta de objetos a cambio de almas",
+    "*Ring of Giants* en su tienda"
+   ],
+   "fallos": [
+    "Si lo matas en el muelle, comprar en su tumba cuesta 3 500 almas."
+   ],
+   "versiones": [
+    "En Scholar, en el muelle está en otra sala."
+   ],
+   "relacionadas": [
+    "lucatiel-de-mirrah",
+    "rosabeth-de-melfia"
+   ],
+   "wiki": "gavlan"
+  }
+ ]
+}
