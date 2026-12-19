@@ -662,6 +662,217 @@
     "rosabeth-de-melfia"
    ],
    "wiki": "gavlan"
+  },
+  {
+   "slug": "dlc-crown-of-the-sunken-king",
+   "tipo": "dlc",
+   "npc": "Crown of the Sunken King",
+   "titulo": "DLC Crown of the Sunken King: cómo entrar en Shulva y ruta",
+   "fecha": "2026-12-19",
+   "destacada": false,
+   "resumen": "Cómo entrar en Shulva con la Dragon Talon, en qué orden ir por sus hogueras, dónde están la Dragon Stone y la Eternal Sanctum Key, y cómo llegar a Elana y a Sinh.",
+   "intro": "Crown of the Sunken King es el primero de los tres DLC de Dark Souls II, las «coronas perdidas». Te lleva a Shulva, una ciudad enterrada bajo el Desfiladero negro y construida alrededor de Sinh, un dragón dormido. Es una zona de trampas, palancas y caminos que suben y bajan; tiene dos jefes obligatorios, Elana y Sinh, y un combate opcional contra tres cazatesoros. Conviene ir con un nivel ya alto: es una zona pensada para el final del juego.",
+   "empieza": "black-gulch--hidden-chamber",
+   "dificultad": "Alta: zona del final del juego",
+   "pasos": [
+    {
+     "h": "black-gulch--hidden-chamber",
+     "a": "Consigue la Dragon Talon y usa el obelisco del Desfiladero negro",
+     "t": "Necesitas la *Dragon Talon*. En la versión original aparece sola en tu inventario. En Scholar of the First Sin está en un cadáver de una sala del pozo de Majula, tras una puerta que abre la Forgotten Key. Con ella, vence a El Podrido y examina el obelisco que hay junto a la hoguera primigenia, al lado de [[black-gulch--hidden-chamber]]. Te lleva a una sala con una puerta cerrada que abre la *Dragon Talon*."
+    },
+    {
+     "h": "shulva-sanctum-city--sanctum-walk",
+     "a": "Entra en Shulva y enciende la primera hoguera",
+     "t": "Sigue el pasaje recto de la cueva. Pasados los primeros soldados del santuario está [[shulva-sanctum-city--sanctum-walk]]. Desde aquí la ciudad se abre hacia abajo: avanza despacio, porque hay muchas trampas en el suelo."
+    },
+    {
+     "h": "shulva-sanctum-city--tower-of-prayer",
+     "a": "Dispara a los cuatro obeliscos para levantar las torres",
+     "t": "Sube por el acantilado entre arqueros. Cada obelisco que golpees con un proyectil (una flecha o un hechizo) levanta una torre que te tapa de las flechas. Con las cuatro arriba, camina por sus tejados hasta [[shulva-sanctum-city--tower-of-prayer]]."
+    },
+    {
+     "h": "dragon-s-sanctum--hidden-sanctum-chamber",
+     "a": "Recoge la Dragon Stone y la Eternal Sanctum Key",
+     "t": "Cruza el puente al santuario. En la sala de los pinchos del suelo hay un cofre con la *Dragon Stone*: no te la dejes, la necesitas para llegar al final. Desde esa sala, sube la escalera de piedra, cruza dos puentes y baja: en la sala de los tres Caballeros del santuario hay un cadáver con la *Eternal Sanctum Key*. Dispara al interruptor alto de la pared para abrir la puerta de [[dragon-s-sanctum--hidden-sanctum-chamber]]."
+    },
+    {
+     "h": "dragon-s-sanctum--lair-of-the-imperfect",
+     "a": "Baja hasta el agua de los Imperfectos",
+     "t": "Vuelve por la sala de pinchos y baja las escaleras. Aquí suele invadirte un espíritu oscuro. Cruza la niebla hacia el agua y pégate a la pared de la derecha hasta [[dragon-s-sanctum--lair-of-the-imperfect]]."
+    },
+    {
+     "h": "dragon-s-sanctum--sanctum-interior",
+     "a": "Usa la Dragon Stone y vence a Elana",
+     "t": "Usa la *Dragon Stone* en la losa circular para abrir camino hasta el edificio del ascensor. Tras las salas del puente roto, la hoguera [[dragon-s-sanctum--sanctum-interior]] está detrás de un muro falso en un pasillo de la izquierda. Más adelante te espera Elana, la reina inmunda, que invoca esqueletos y hasta a Velstadt."
+    },
+    {
+     "h": "dragon-s-rest--sanctum-nadir",
+     "a": "Despierta a Sinh y derrótalo",
+     "t": "Tras vencer a Elana se abre el muro tallado con el dragón. En [[dragon-s-rest--sanctum-nadir]] está la niebla de Sinh, el dragón dormido. Junto a la hoguera puedes invocar a Abbess Feeva y a Transcendent Edde. Sinh no tiene puntos débiles fáciles: aléjate de su fuego, que deja nubes tóxicas."
+    },
+    {
+     "h": "shulva-sanctum-city--priestess-chamber",
+     "a": "Opcional: la Cueva de los muertos",
+     "t": "Con la *Eternal Sanctum Key* abre la puerta del inicio del santuario y cruza el largo puente hasta [[shulva-sanctum-city--priestess-chamber]]. Desde ahí sale la Cueva de los muertos, con el combate opcional contra el Ladrón de tumbas, Varg y Cerah. Al entrar en la cueva hay dos señales de invocación: úsalas."
+    }
+   ],
+   "recompensas": [
+    "*Soul of Elana, Squalid Queen* y *Soul of Sinh, the Slumbering Dragon*: almas de jefe",
+    "*Flynn's Ring*, en un cofre del Gran Santuario del Dragón"
+   ],
+   "fallos": [
+    "Pasar de largo la *Dragon Stone* en la sala de los pinchos: sin ella no puedes bajar al final del santuario.",
+    "Ir con poco nivel. Shulva está pensada para después de haber entrado en el Castillo de Drangleic.",
+    "Pisar las placas del suelo: casi todas disparan trampas de veneno o de pinchos."
+   ],
+   "versiones": [
+    "En la versión original, la *Dragon Talon* aparece en tu inventario al tener el DLC.",
+    "En Scholar of the First Sin está en un cadáver tras una puerta del pozo de Majula, que se abre con la Forgotten Key del Desfiladero negro."
+   ],
+   "relacionadas": [
+    "dlc-crown-of-the-old-iron-king",
+    "dlc-crown-of-the-ivory-king"
+   ],
+   "wiki": "sinh"
+  },
+  {
+   "slug": "dlc-crown-of-the-old-iron-king",
+   "tipo": "dlc",
+   "npc": "Crown of the Old Iron King",
+   "titulo": "DLC Crown of the Old Iron King: guía de la Torre de Bruma",
+   "fecha": "2026-12-19",
+   "destacada": false,
+   "resumen": "Cómo entrar en la Torre de Bruma con la Heavy Iron Key, para qué sirven las Cuñas de fundidor, dónde está el cetro que activa los ascensores y cómo llegar al Caballero de humo y a Sir Alonne.",
+   "intro": "Crown of the Old Iron King es el segundo DLC de Dark Souls II. Te lleva a la Torre de Bruma, una fortaleza cubierta de ceniza que el Viejo Rey de Hierro construyó y que Nadalia, una hija de la Oscuridad, llenó de estatuas malditas. La zona va de bajar por una torre enorme encendiendo ascensores. Tiene tres jefes: el Caballero de humo, Sir Alonne y una versión azul del Demonio fundidor. Los tres son de los más duros del juego.",
+   "empieza": "iron-keep--eygil-s-idol",
+   "dificultad": "Muy alta: tres de los jefes más difíciles",
+   "pasos": [
+    {
+     "h": "iron-keep--eygil-s-idol",
+     "a": "Consigue la Heavy Iron Key y vence al Viejo Rey de Hierro",
+     "t": "Necesitas la *Heavy Iron Key*. En la versión original aparece en tu inventario. En Scholar of the First Sin está en un esqueleto del foso de las salamandras de fuego, en el Bosque de los Gigantes caídos. Después vence al Viejo Rey de Hierro, el jefe del Torreón de hierro, cerca de [[iron-keep--eygil-s-idol]]."
+    },
+    {
+     "h": "brume-tower--throne-floor",
+     "a": "Usa el obelisco y recoge las primeras Cuñas de fundidor",
+     "t": "Junto a la hoguera primigenia del Torreón de hierro hay un obelisco: examínalo para llegar a la entrada de la Torre de Bruma y abre la gran puerta con la *Heavy Iron Key*. Sube en el ascensor y cruza la niebla. Antes de trepar por la primera cadena, un ídolo roto tiene 6 *Smelter Wedges*: recógelas. La hoguera es [[brume-tower--throne-floor]]."
+    },
+    {
+     "h": "brume-tower--upper-floor",
+     "a": "Rompe los Ídolos cenicientos que encuentres",
+     "t": "Los Ídolos cenicientos curan a los enemigos de alrededor o maldicen la zona. Cuando uno salga de la ceniza, espera a que deje de lanzar fuego, acércate y usa una Cuña de fundidor: se rompe y suelta un fragmento del alma de Nadalia. En la sala del ídolo, la palanca abre la puerta de metal que lleva a [[brume-tower--upper-floor]]."
+    },
+    {
+     "h": "brume-tower--foyer",
+     "a": "Pon el cetro y enciende los ascensores",
+     "t": "Sigue hasta [[brume-tower--foyer]]. En una torre pegada al edificio principal, abajo del todo, está el *Scorching Iron Scepter*. Colócalo en la estructura que hay delante de la hoguera del vestíbulo: se ponen en marcha todos los ascensores de la torre. Baja un piso en ascensor: en un campo de ceniza con tres Guerreros de hierro está la *Tower Key*."
+    },
+    {
+     "h": "brume-tower--lowermost-floor",
+     "a": "Baja al fondo y vence al Caballero de humo",
+     "t": "Desde el vestíbulo, baja en dos ascensores y salta por los agujeros hasta [[brume-tower--lowermost-floor]]. Antes de la niebla, rompe los Ídolos cenicientos de alrededor de la sala: si quedan en pie, curan al Caballero de humo cuando está a punto de caer. Es un combate largo; aprende sus combos antes de atacar."
+    },
+    {
+     "h": "brume-tower--the-smelter-throne",
+     "a": "Opcional: la Memoria del Viejo Rey de Hierro y Sir Alonne",
+     "t": "Con la *Tower Key* abre la verja hacia [[brume-tower--the-smelter-throne]]. Sube las escaleras hasta la estatua del toro y la cima de la torre: tocar la estatua te lleva a la Memoria del Viejo Rey de Hierro. Al final del pasillo, entre Caballeros de Alonne, te espera Sir Alonne."
+    },
+    {
+     "h": "iron-passage--iron-hallway-entrance",
+     "a": "Opcional: el Paso de hierro y el Demonio fundidor azul",
+     "t": "La *Tower Key* también abre la puerta pequeña de metal cerca del vestíbulo. Baja dos tramos de escaleras y otro ascensor hasta [[iron-passage--iron-hallway-entrance]]. Detrás está el Demonio fundidor azul, más fuerte que el del Torreón de hierro."
+    }
+   ],
+   "recompensas": [
+    "*Soul of the Fume Knight* y *Soul of Sir Alonne*: almas de jefe",
+    "Fragmentos de *Soul of Nadalia, Bride of Ash* por cada Ídolo ceniciento roto"
+   ],
+   "fallos": [
+    "Gastar todas las Cuñas de fundidor pronto: hay 11 en total y te conviene guardar varias para los ídolos de la sala del Caballero de humo.",
+    "Bajar sin activar los ascensores: sin el *Scorching Iron Scepter* no llegas a la *Tower Key*.",
+    "Usar estus o un objeto delante del Caballero de humo: castiga casi siempre que bajas la guardia."
+   ],
+   "versiones": [
+    "En la versión original, la *Heavy Iron Key* aparece en tu inventario al tener el DLC.",
+    "En Scholar of the First Sin está en un esqueleto del foso de las salamandras, en el Bosque de los Gigantes caídos."
+   ],
+   "relacionadas": [
+    "dlc-crown-of-the-sunken-king",
+    "dlc-crown-of-the-ivory-king"
+   ],
+   "wiki": "caballero-de-humo"
+  },
+  {
+   "slug": "dlc-crown-of-the-ivory-king",
+   "tipo": "dlc",
+   "npc": "Crown of the Ivory King",
+   "titulo": "DLC Crown of the Ivory King: cómo entrar y liberar a los caballeros",
+   "fecha": "2026-12-19",
+   "destacada": false,
+   "resumen": "Cómo abrir el Santuario del invierno y entrar con la Frozen Flower, cómo ver a Aava, y dónde liberar a los Caballeros de Loyce para vencer al Rey de Marfil quemado.",
+   "intro": "Crown of the Ivory King es el tercer DLC de Dark Souls II y para muchos el mejor. Te lleva a Eleum Loyce, un reino helado cuyo rey se arrojó al Caos para contenerlo. La clave del DLC es liberar a los Caballeros de Loyce antes del jefe final: cuantos más encuentres, más fácil será. También hay un objeto que no te puedes saltar, el Ojo de la sacerdotisa, porque sin él no verás a Aava.",
+   "empieza": "shaded-woods--ruined-fork-road",
+   "dificultad": "Alta: hay que explorar bien antes del jefe final",
+   "pasos": [
+    {
+     "h": "shaded-woods--ruined-fork-road",
+     "a": "Abre el Santuario del invierno y consigue la Frozen Flower",
+     "t": "El DLC empieza en el Santuario del invierno, junto a [[shaded-woods--ruined-fork-road]]. Su puerta se abre con las cuatro grandes almas (El Podrido, la Pecadora perdida, el Viejo Rey de Hierro y Freja) o con 1.000.000 de almas ganadas en la partida. Necesitas además la *Frozen Flower*: en la versión original aparece en el inventario; en Scholar of the First Sin está en un cadáver del Castillo de Drangleic, pasada la primera hoguera."
+    },
+    {
+     "h": "frozen-eleum-loyce--outer-wall",
+     "a": "Entra en Eleum Loyce",
+     "t": "En el Santuario del invierno, examina la estructura con la *Frozen Flower*. Cruza la puerta y sube las escaleras hasta [[frozen-eleum-loyce--outer-wall]], antes del puente de la ventisca."
+    },
+    {
+     "h": "frozen-eleum-loyce--abandoned-dwelling",
+     "a": "Baja a la fuente y recoge el Ojo de la sacerdotisa",
+     "t": "Baja entre los soldados de la muralla hacia la fuente congelada; un edificio de la derecha tiene una caída que lleva a [[frozen-eleum-loyce--abandoned-dwelling]]. Sigue el camino principal hasta un gran altar en llamas: ahí está el *Eye of the Priestess*. Llévalo encima: deja ver a los enemigos invisibles."
+    },
+    {
+     "h": "frozen-eleum-loyce--inner-wall",
+     "a": "Vence a Aava, la mascota del rey",
+     "t": "Pasado el altar del esqueleto, la niebla de la izquierda lleva a [[frozen-eleum-loyce--inner-wall]]. Delante está Aava, un tigre de hielo que se vuelve invisible: con el *Eye of the Priestess* lo verás. Después de vencerlo ya puedes conseguir la *Garrison Ward Key*."
+    },
+    {
+     "h": "grand-cathedral--grand-cathedral",
+     "a": "Llega a la Gran Catedral y habla con Alsanna",
+     "t": "Cruza la puerta tras la sala de Aava y sube hasta [[grand-cathedral--grand-cathedral]]. Ahí está Alsanna, el oráculo silencioso, junto a la entrada al Caos antiguo. Habla con ella: te da el primer Caballero de Loyce. Al visitar la catedral se derrite el hielo de muchos caminos de Eleum Loyce."
+    },
+    {
+     "h": "frozen-eleum-loyce--lower-garrison",
+     "a": "Vuelve atrás y libera a los Caballeros de Loyce",
+     "t": "Hay tres caballeros más, detrás de caminos que antes estaban helados. Uno junto a [[frozen-eleum-loyce--inner-wall]], por un camino a la derecha del cofre de los tres gólems. Otro desde [[frozen-eleum-loyce--lower-garrison]], tras el Demonio codicioso blanco y un ascensor hasta un templo. Y el último desde [[frozen-eleum-loyce--abandoned-dwelling]], bajando una escalera antes helada en la muralla. Habla con cada uno para que te siga."
+    },
+    {
+     "h": "frozen-eleum-loyce--expulsion-chamber",
+     "a": "Opcional: Lud y Zallen en los Arrabales gélidos",
+     "t": "Con la *Garrison Ward Key* abre la puerta que lleva a [[frozen-eleum-loyce--expulsion-chamber]]. Un ataúd de esa sala te lleva a los Arrabales gélidos, una ventisca enorme donde esperan Lud y Zallen, los tigres gemelos. Es opcional y muy duro: se puede invocar a Vengarl, Abbess Feeva o Manhunter O'Harrah."
+    },
+    {
+     "h": "grand-cathedral--grand-cathedral",
+     "a": "Baja al Caos antiguo y vence al Rey de Marfil quemado",
+     "t": "Vuelve a [[grand-cathedral--grand-cathedral]] y déjate caer por el agujero. Los Caballeros de Loyce que hayas liberado se lanzan a cerrar los portales de los que salen caballeros calcinados. Cuando están cerrados, aparece el Rey de Marfil quemado. Puedes invocar también a Lucatiel de Mirrah."
+    }
+   ],
+   "recompensas": [
+    "*Soul of the Ivory King*, *Soul of Aava, the King's Pet* y las almas de Lud y Zallen",
+    "*Soul of Alsanna*, si vuelves a hablar con ella con suficientes Loyce Souls tras vencer al rey"
+   ],
+   "fallos": [
+    "No recoger el *Eye of the Priestess*: Aava se vuelve casi invisible.",
+    "Ir al jefe final sin liberar caballeros: los portales no paran de sacar enemigos.",
+    "No poder entrar en el Santuario del invierno: necesitas las cuatro grandes almas o 1.000.000 de almas ganadas en esta partida."
+   ],
+   "versiones": [
+    "En la versión original, la *Frozen Flower* aparece en tu inventario al tener el DLC.",
+    "En Scholar of the First Sin está en un cadáver del Castillo de Drangleic, pasada la primera hoguera, en la sala anterior a las escaleras."
+   ],
+   "relacionadas": [
+    "dlc-crown-of-the-sunken-king",
+    "dlc-crown-of-the-old-iron-king"
+   ],
+   "wiki": "rey-de-marfil"
   }
  ]
 }

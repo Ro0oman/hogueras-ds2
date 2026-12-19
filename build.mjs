@@ -4,7 +4,7 @@ import {join} from 'node:path';
 
 import {createHash} from 'node:crypto';
 const ver=f=>createHash('sha1').update(readFileSync(f)).digest('hex').slice(0,8); // evita cachés viejas
-const V={css:ver('src/style.css'),js:ver('src/app.js'),rt:ver('src/rutas.json'),blog:ver('src/blog.css'),q:ver('src/wiki.json')+ver('src/misiones.json').slice(0,4),qs:ver('src/buscar.js')};
+const V={css:ver('src/style.css'),js:ver('src/app.js'),rt:ver('src/rutas.json'),blog:ver('src/blog.css'),q:ver('src/wiki.json')+ver('src/misiones.json').slice(0,4)+ver('src/blog.json').slice(0,4),qs:ver('src/buscar.js')};
 const SITE=(process.env.SITE_URL||'https://ds2bonfires.romandev.app').replace(/\/$/,'');
 const LANGS=['es','en'], DEFAULT='es';
 const data=JSON.parse(readFileSync('src/hogueras.json','utf8'));
@@ -13,7 +13,8 @@ const det=JSON.parse(readFileSync('src/detalles.json','utf8'));
 // Estadísticas sin cookies (Umami propio, https://stats.romandev.app). Solo cuenta en el dominio real y respeta «no rastrear».
 const UMAMI_ID=process.env.UMAMI_ID??'caa2a1c6-e18e-4914-baaf-a9ed3cbb3c91',UMAMI_SRC=process.env.UMAMI_SRC||'https://stats.romandev.app/script.js';
 const STATS=UMAMI_ID?`<script defer src="${UMAMI_SRC}" data-website-id="${UMAMI_ID}" data-domains="${new URL(SITE).hostname}" data-do-not-track="true"></script>`:'';
-const BLOG=JSON.parse(readFileSync('src/misiones.json','utf8')).posts; // guías de misiones (solo en español por ahora)
+const BLOG=JSON.parse(readFileSync('src/misiones.json','utf8')).posts;
+const POSTS=JSON.parse(readFileSync('src/blog.json','utf8')).posts; // blog: guías, rutas por estilo y retos (solo en español) // guías de misiones (solo en español por ahora)
 const VID=JSON.parse(readFileSync('src/videos.json','utf8')); // un vídeo completo por idioma con el segundo de cada hoguera
 const hms=n=>{const h=Math.floor(n/3600),m=Math.floor(n%3600/60),x=n%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 const RT=JSON.parse(readFileSync('src/rutas.json','utf8')); // árbol de desbloqueo: from, req, jefe, ruta, opt, conf // { "<id hoguera>": {como_llegar:{es,en}, youtube, wiki, imagen, datos:{es:{},en:{}}} }
@@ -99,6 +100,7 @@ function meta(l,a,h){
 // ---------- misiones y wiki (solo en español por ahora) ----------
 const bUrl=p=>`/es/misiones/${p?p.slug+'/':''}`;
 const wUrl=e=>`/es/wiki/${e?e.id+'/':''}`;
+const blUrl=p=>`/es/blog/${p?p.slug+'/':''}`;
 const areaById=Object.fromEntries(areas.map(a=>[a.id,a]));
 const WIKI=JSON.parse(readFileSync('src/wiki.json','utf8')).entradas;
 /* ancho y alto de un .webp leyendo su cabecera (VP8, VP8L o VP8X) */
@@ -118,6 +120,7 @@ const mentions=t=>new Set([...esc(t).matchAll(AL_RE)].map(m=>aMap[m[1]]?.id).fil
 /* texto de una misión: [[id]] enlaza a la hoguera, [[a:id]] a la zona, [texto](slug) a otra misión, *x* en cursiva */
 const rt=(t,seen)=>wl(esc(t).replace(/\[\[a:([\w-]+)\]\]/g,(_,id)=>{const a=areaById[id];if(!a)throw new Error('zona desconocida '+id);return `<a href="${url('es',a)}">${esc(a.area_es)}</a>`})
  .replace(/\[\[([\w-]+)\]\]/g,(_,id)=>{const x=byId[id];if(!x)throw new Error('hoguera desconocida '+id);return `<a class="bfl" href="${url('es',x.a,x.h)}">${esc(x.h.nombre_es)}</a>`})
+ .replace(/\[([^\]]+)\]\((\/[\w\/-]*)\)/g,(_,t,u)=>`<a href="${u}">${t}</a>`)
  .replace(/\[([^\]]+)\]\(([\w-]+)\)/g,(_,t,sl)=>{if(!BLOG.some(p=>p.slug===sl))throw new Error('misión desconocida '+sl);return `<a href="${bUrl({slug:sl})}">${t}</a>`})
  .replace(/\*([^*]+)\*/g,'<em>$1</em>'),seen);
 /* misiones por hoguera: qué se hace en cada una */
@@ -127,15 +130,17 @@ const postImg=p=>wImg(wById[p.wiki])||img('hogueras',p.empieza)||'/og.png';
 const zonesOf=p=>[...new Set(p.pasos.filter(s=>s.h).map(s=>byId[s.h].a.area_es))];
 const questText=p=>[p.npc,p.titulo,p.resumen,p.intro,...p.pasos.flatMap(s=>[s.a,s.t]),...p.recompensas,...p.fallos,...p.versiones].join('\n');
 /* «aparece en»: misiones y hogueras que nombran cada entrada */
-const SEEN={};const addSeen=(id,k,v)=>{const s=(SEEN[id]||={q:new Set(),h:new Set()});s[k].add(v)};
+const SEEN={};const addSeen=(id,k,v)=>{const s=(SEEN[id]||={q:new Set(),h:new Set(),b:new Set()});s[k].add(v)};
 for(const p of BLOG){for(const id of mentions(questText(p)))addSeen(id,'q',p);addSeen(p.wiki,'q',p)}
+const postText=p=>[p.titulo,p.resumen,p.intro,...p.secciones.flatMap(x=>[x.h,...(x.p||[]),...(x.pasos||[]).map(y=>y.t)])].join('\n');
+for(const p of POSTS){for(const id of (p.secciones.flatMap(x=>x.equipo||[])))if(!wById[id])throw new Error('ficha desconocida '+id+' en '+p.slug);for(const id of new Set([...mentions(postText(p)),...p.secciones.flatMap(x=>x.equipo||[])]))addSeen(id,'b',p)}
 for(const {h} of all)for(const id of mentions(howOf(h,'es')+'\n'+gate(h.id,'es')))addSeen(id,'h',h.id);
 function shell({title,desc,path,ld,body,image,sec}){
  const T=ui.es;
  return `<!DOCTYPE html><html lang="es"><head>${head({l:'es',title,desc,path:{es:path},extra:`<script type="application/ld+json">${JSON.stringify(ld)}</script>`,image,type:'article',blog:true})}</head><body class="blog">
-<header class="bh"><a class="brand" href="/es/"><span aria-hidden="true">✦</span> ${esc(T.site)}</a><nav aria-label="Secciones"><a href="/es/">${T.blogBack}</a><a href="${bUrl()}"${sec==='q'?' aria-current="page"':''}>${T.blogLink}</a><a href="${wUrl()}"${sec==='w'?' aria-current="page"':''}>${T.wikiLink}</a></nav><form class="qs" role="search" action="${wUrl()}" onsubmit="return false"><input id="q" type="search" placeholder="${T.searchPh}" aria-label="${T.searchPh}" autocomplete="off" data-src="/es/buscar.json?v=${V.q}" data-none="${T.searchNone}"><div id="qr" role="listbox" hidden></div></form></header>
+<header class="bh"><a class="brand" href="/es/"><span aria-hidden="true">✦</span> ${esc(T.site)}</a><nav aria-label="Secciones"><a href="/es/">${T.blogBack}</a><a href="${bUrl()}"${sec==='q'?' aria-current="page"':''}>${T.blogLink}</a><a href="${wUrl()}"${sec==='w'?' aria-current="page"':''}>${T.wikiLink}</a><a href="${blUrl()}"${sec==='b'?' aria-current="page"':''}>${T.bgLink}</a></nav><form class="qs" role="search" action="${wUrl()}" onsubmit="return false"><input id="q" type="search" placeholder="${T.searchPh}" aria-label="${T.searchPh}" autocomplete="off" data-src="/es/buscar.json?v=${V.q}" data-none="${T.searchNone}"><div id="qr" role="listbox" hidden></div></form></header>
 ${body}
-<footer class="bf"><p>${T.blogFoot}</p><p><a href="/es/">${esc(T.site)}</a> · <a href="${bUrl()}">${T.blogLink}</a> · <a href="${wUrl()}">${T.wikiLink}</a> · <a href="https://ds1bonfires.romandev.app/es/">${T.siteDs1}</a> · <a href="https://romandev.app/">${T.myWeb}</a></p></footer>
+<footer class="bf"><p>${T.blogFoot}</p><p><a href="/es/">${esc(T.site)}</a> · <a href="${bUrl()}">${T.blogLink}</a> · <a href="${wUrl()}">${T.wikiLink}</a> · <a href="${blUrl()}">${T.bgLink}</a> · <a href="https://ds1bonfires.romandev.app/es/">${T.siteDs1}</a> · <a href="https://romandev.app/">${T.myWeb}</a></p></footer>
 <script src="/buscar.js?v=${V.qs}" defer></script>
 </body></html>`;
 }
@@ -145,11 +150,12 @@ const pImg=(p,eager)=>{const e=wById[p.wiki];return e.img?portrait(wImg(e),'',e.
 function questIndex(){
  const T=ui.es,path=bUrl(),title=T.blogTitle,desc=T.blogDesc;
  const card=(p,big)=>`<article class="post${big?' big':''}"><a href="${bUrl(p)}"><div class="pi">${pImg(p,big)}</div><div class="pc"><p class="kick">${esc(p.npc)}</p><h2>${esc(p.titulo)}</h2><p>${esc(p.resumen)}</p><p class="meta">${p.pasos.length} pasos · ${esc(zonesOf(p).slice(0,3).join(', '))}${zonesOf(p).length>3?'…':''}</p></div></a></article>`;
- const [f,...rest]=[...BLOG.filter(p=>p.destacada),...BLOG.filter(p=>!p.destacada)];
+ const Q=BLOG.filter(p=>p.tipo!=='dlc'),DLC=BLOG.filter(p=>p.tipo==='dlc');const [f,...rest]=[...Q.filter(p=>p.destacada),...Q.filter(p=>!p.destacada)];
  const ld={'@context':'https://schema.org','@graph':[{'@type':'CollectionPage',name:title,description:desc,url:abs(path),inLanguage:'es',about:{'@type':'VideoGame',name:'Dark Souls II'},hasPart:BLOG.map(p=>({'@type':'Article',headline:p.titulo,url:abs(bUrl(p)),datePublished:p.fecha}))},crumbsLd([[T.site,url('es')],[T.blogLink,path]])]};
  return shell({title,desc,path,ld,image:postImg(f),sec:'q',body:`<main class="bm">
 <section class="bhero"><p class="kick">${T.blogKick}</p><h1>${T.blogH1}</h1><p class="lead">${T.blogLead}</p></section>
 ${card(f,true)}
+${DLC.length?`<section class="dlcs" id="dlc"><h2>${T.dlcH2}</h2><p>${T.dlcLead}</p><div class="posts">${DLC.map(p=>card(p)).join('')}</div></section><h2 class="qh">${T.questsH2}</h2>`:''}
 <div class="posts">${rest.map(p=>card(p)).join('')}</div>
 </main>`});
 }
@@ -166,11 +172,11 @@ function questPost(p){
  const body=`<p>${rt(p.intro,seen)}</p>
 <h2>${T.blogSteps}</h2><ol class="steps">${p.pasos.map((s,n)=>step(s,n+1)).join('')}</ol>
 <h2>${T.blogRewards}</h2>${list(p.recompensas)}
-<h2>${T.blogFail}</h2>${list(p.fallos)}
+<h2>${p.tipo==='dlc'?T.dlcFail:T.blogFail}</h2>${list(p.fallos)}
 <h2>${T.blogVersions}</h2>${list(p.versiones)}`;
  return shell({title,desc,path,ld,image:postImg(p),sec:'q',body:`<main class="bm art">
 <nav class="crumb" aria-label="Ruta"><a href="/es/">${esc(T.site)}</a> › <a href="${bUrl()}">${T.blogLink}</a> › <span>${esc(p.npc)}</span></nav>
-<header class="ah"><div><p class="kick">${T.blogQuest}</p><h1>${esc(p.titulo)}</h1><p class="lead">${esc(p.resumen)}</p><p class="meta"><time datetime="${p.fecha}">${new Date(p.fecha).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}</time> · ${p.pasos.length} pasos · <a href="${wUrl(npc)}">¿Quién es ${esc(p.npc)}?</a></p></div><figure class="hero${npc.img?' por':''}">${npc.img?portrait(wImg(npc),npc.es,npc.img[0],npc.img[1],true):`<img src="${postImg(p)}" alt="${esc(start.h.nombre_es)}" width="250" height="150">`}<figcaption>${npc.img?T.blogShot:''}</figcaption></figure></header>
+<header class="ah"><div><p class="kick">${p.tipo==='dlc'?T.dlcKick:T.blogQuest}</p><h1>${esc(p.titulo)}</h1><p class="lead">${esc(p.resumen)}</p><p class="meta"><time datetime="${p.fecha}">${new Date(p.fecha).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}</time> · ${p.pasos.length} pasos · <a href="${wUrl(npc)}">${p.tipo==='dlc'?'Sobre '+esc(npc.es):'¿Quién es '+esc(p.npc)+'?'}</a></p></div><figure class="hero${npc.img?' por':''}">${npc.img?portrait(wImg(npc),npc.es,npc.img[0],npc.img[1],true):`<img src="${postImg(p)}" alt="${esc(start.h.nombre_es)}" width="250" height="150">`}<figcaption>${npc.img?T.blogShot:''}</figcaption></figure></header>
 <div class="cols"><div class="body">
 ${body}
 <p class="src">${T.blogSource} <a href="https://darksouls2.wiki.fextralife.com/" rel="noopener" target="_blank">Fextralife ↗</a>.</p>
@@ -193,7 +199,7 @@ ${groups.map(([c,l])=>`<section class="wg" id="${c}"><h2>${T.wikiCats[c]}</h2><u
 </main>`});
 }
 function wikiPage(e){
- const T=ui.es,path=wUrl(e),seen=new Set(),s=SEEN[e.id]||{q:new Set(),h:new Set()};
+ const T=ui.es,path=wUrl(e),seen=new Set(),s=SEEN[e.id]||{q:new Set(),h:new Set(),b:new Set()};
  const title=cap(`${e.es} · ${T.wikiCat1[e.cat]} de Dark Souls II`,66),d0=`${e.es}${e.en!==e.es?` (${e.en})`:''}: ${e.desc}`,desc=cap(d0.length<100?d0+' '+e.datos.map(([k,v])=>`${k}: ${v}.`).join(' '):d0,158);
  const src='https://darksouls2.wiki.fextralife.com/'+encodeURIComponent(e.pagina).replace(/%2C/g,',');
  const rows=[[T.wikiCat,T.wikiCat1[e.cat]],...(e.en!==e.es?[[T.wikiNameEn,esc(e.en)]]:[]),...e.datos.map(([k,v])=>[esc(k),wl(esc(v),seen,e.id)])];
@@ -205,20 +211,51 @@ function wikiPage(e){
 <header class="ah"><div><p class="kick">${T.wikiCat1[e.cat]}</p><h1>${esc(e.es)}</h1>${e.en!==e.es?`<p class="alt" lang="en">${esc(e.en)}</p>`:''}<p class="lead">${wl(esc(e.desc),seen,e.id)}</p></div>${e.img?`<figure class="hero ${e.img[1]>e.img[0]?'por':e.img[0]<200?'ico':''}">${portrait(wImg(e),e.es,e.img[0],e.img[1],true)}</figure>`:''}</header>
 <div class="cols"><div class="body">
 <dl class="facts">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-${qs.length||hs.length?`<h2>${T.wikiSeen}</h2>`:''}
+${qs.length||hs.length||s.b.size?`<h2>${T.wikiSeen}</h2>`:''}
+${s.b.size?`<h3>${T.bgLink}</h3><ul>${[...s.b].map(p=>`<li><a href="${blUrl(p)}">${esc(p.titulo)}</a></li>`).join('')}</ul>`:''}
 ${qs.length?`<h3>${T.wikiQuests}</h3><ul>${qs.map(p=>`<li><a href="${bUrl(p)}">${esc(p.titulo)}</a></li>`).join('')}</ul>`:''}
 ${hs.length?`<h3>${T.wikiBonfires}</h3><ul>${hs.map(x=>`<li><a href="${url('es',x.a,x.h)}">${esc(x.h.nombre_es)}</a> <small>${esc(x.a.area_es)}</small></li>`).join('')}</ul>`:''}
 <p class="src">${T.wikiSource} <a href="${src}" rel="noopener" target="_blank">Fextralife ↗</a>.</p>
 </div><aside class="side"><div class="box"><h2>${T.wikiCats[e.cat]}</h2><ul class="who">${same.slice(0,12).map(chipW).join('')}</ul>${same.length>12?`<p><a href="${wUrl()}#${e.cat}">Ver ${same.length} más →</a></p>`:''}</div></aside></div>
 </main>`});
 }
+/* ---------- blog ---------- */
+const bgImg=p=>{const [k,id]=p.img.split(':');if(k==='wiki'){const e=wById[id];if(!e)throw new Error('img '+p.img);return {src:wImg(e),w:e.img[0],h:e.img[1],por:e.img[1]>e.img[0]}}const im=img('hogueras',id);if(!im)throw new Error('img '+p.img);return {src:im,w:352,h:191}};
+const kOf=p=>ui.es.bgTipo1[p.tipo];
+const equipCard=e=>{const d=Object.fromEntries(e.datos);const req=d['Requisitos'],where=d['Dónde']||d['Ubicación']||d['Ubicación inicial'];return `<li><a href="${wUrl(e)}">${e.img?`<img src="${wImg(e)}" alt="" width="${e.img[0]}" height="${e.img[1]}" loading="lazy" decoding="async">`:'<i></i>'}<span><b>${esc(e.es)}</b><small>${esc(ui.es.wikiCat1[e.cat])}${req?' · '+(req==='ninguno'?'sin requisitos':esc(req)):''}</small>${where?`<em>${esc(cap(where,120))}</em>`:''}</span></a></li>`};
+function blogIndex(){
+ const T=ui.es,path=blUrl(),title=T.bgTitle,desc=T.bgDesc;
+ const card=p=>{const m=bgImg(p);return `<article class="post"><a href="${blUrl(p)}"><div class="pi${m.por?'':' wide'}">${portrait(m.src,'',m.w,m.h)}</div><div class="pc"><p class="kick">${esc(kOf(p))}${p.sinSpoilers?' · '+T.bgNoSpoil:''}</p><h2>${esc(p.titulo)}</h2><p>${esc(p.resumen)}</p></div></a></article>`};
+ const groups=Object.keys(T.bgTipos).map(t=>[t,POSTS.filter(p=>p.tipo===t)]).filter(g=>g[1].length);
+ const ld={'@context':'https://schema.org','@graph':[{'@type':'Blog',name:title,description:desc,url:abs(path),inLanguage:'es',about:{'@type':'VideoGame',name:'Dark Souls II'},blogPost:POSTS.map(p=>({'@type':'BlogPosting',headline:p.titulo,url:abs(blUrl(p)),datePublished:p.fecha}))},crumbsLd([[T.site,url('es')],[T.bgLink,path]])]};
+ return shell({title,desc,path,ld,sec:'b',image:bgImg(POSTS[0]).src,body:`<main class="bm">
+<section class="bhero"><p class="kick">${T.bgKick}</p><h1>${T.bgH1}</h1><p class="lead">${T.bgLead}</p><p class="jump">${groups.map(([t,l])=>`<a href="#${t}">${T.bgTipos[t]} <small>${l.length}</small></a>`).join('')}</p></section>
+${groups.map(([t,l])=>`<section class="wg" id="${t}"><h2>${T.bgTipos[t]}</h2><div class="posts">${l.map(card).join('')}</div></section>`).join('\n')}
+</main>`});
+}
+function blogPost(p){
+ const T=ui.es,path=blUrl(p),i=POSTS.indexOf(p),seen=new Set(),m=bgImg(p);
+ const title=p.titulo.length>58?p.titulo:`${p.titulo} · DS2`,desc=cap(p.resumen,158);
+ const sec=x=>{const eq=(x.equipo||[]).map(id=>wById[id]);return `<section class="bsec">${x.h?`<h2>${esc(x.h)}</h2>`:''}${(x.p||[]).map(t=>`<p>${rt(t,seen)}</p>`).join('')}${x.pasos?`<ol class="steps">${x.pasos.map((s,n)=>{const y=byId[s.h];if(!y)throw new Error('hoguera desconocida '+s.h);const im=img('hogueras',s.h);return `<li><a class="where" href="${url('es',y.a,y.h)}">${im?`<img src="${im}" alt="" width="132" height="72" loading="lazy" decoding="async">`:''}<span><small>${esc(y.a.area_es)}</small>${esc(y.h.nombre_es)}</span></a><div class="st"><p>${rt(s.t,seen)}</p></div></li>`}).join('')}</ol>`:''}${eq.length?`<ul class="eq">${eq.map(equipCard).join('')}</ul>`:''}</section>`};
+ const cred=p.credito?`<aside class="cred"><h2>${T.bgCredit}</h2>${p.credito.map(c=>`<p><a href="${esc(c.url)}" rel="noopener" target="_blank"><b>${esc(c.nombre)}</b> ↗</a> ${esc(c.que)} <small>Fuente: <a href="${esc(c.fuente)}" rel="noopener" target="_blank">${esc(c.fuenteNombre)} ↗</a></small></p>`).join('')}</aside>`:'';
+ const ld={'@context':'https://schema.org','@graph':[{'@type':'BlogPosting',headline:p.titulo,description:desc,url:abs(path),inLanguage:'es',datePublished:p.fecha,dateModified:p.fecha,image:SITE+m.src,author:{'@type':'Person',name:'Roman Myziuk',url:'https://romandev.app/'},about:{'@type':'VideoGame',name:'Dark Souls II'},mainEntityOfPage:abs(path)},crumbsLd([[T.site,url('es')],[T.bgLink,blUrl()],[p.titulo,path]])]};
+ return shell({title,desc,path,ld,image:m.src,sec:'b',body:`<main class="bm art bg">
+<nav class="crumb" aria-label="Ruta"><a href="/es/">${esc(T.site)}</a> › <a href="${blUrl()}">${T.bgLink}</a> › <a href="${blUrl()}#${p.tipo}">${T.bgTipos[p.tipo]}</a></nav>
+<header class="ah"><div><p class="kick">${esc(kOf(p))}${p.sinSpoilers?` · <span class="nosp">${T.bgNoSpoil}</span>`:''}</p><h1>${esc(p.titulo)}</h1><p class="lead">${esc(p.resumen)}</p><p class="meta"><time datetime="${p.fecha}">${new Date(p.fecha).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}</time></p></div><figure class="hero${m.por?' por':m.w<200?' ico':''}">${portrait(m.src,'',m.w,m.h,true)}</figure></header>
+<div class="body wide"><p class="intro">${rt(p.intro,seen)}</p>${cred}
+${p.secciones.map(sec).join('\n')}
+<p class="src">${T.bgSource} <a href="https://darksouls2.wiki.fextralife.com/" rel="noopener" target="_blank">Fextralife ↗</a>.</p></div>
+<nav class="pn">${i>0?`<a href="${blUrl(POSTS[i-1])}">← ${esc(cap(POSTS[i-1].titulo,48))}</a>`:'<span></span>'}${i<POSTS.length-1?`<a href="${blUrl(POSTS[i+1])}">${esc(cap(POSTS[i+1].titulo,48))} →</a>`:''}</nav>
+</main>`});
+}
 function writeExtra(){
  /* índice del buscador: t título, o otro nombre, a alias, c tipo, u url, i imagen, r prioridad */
  const C=ui.es.wikiCat1;
- write('/es/buscar.json',JSON.stringify([...WIKI.map(e=>({t:e.es,o:e.en,a:e.alias.join(' '),c:C[e.cat],u:wUrl(e),i:wImg(e),r:0})),...BLOG.map(p=>({t:p.titulo,o:p.npc,c:ui.es.blogQuest,u:bUrl(p),i:postImg(p),r:1})),...all.map(({a,h})=>({t:h.nombre_es,o:h.nombre_en,c:'Hoguera · '+a.area_es,u:url('es',a,h),i:img('hogueras',h.id),r:2})),...areas.map(a=>({t:a.area_es,o:a.area_en,c:'Zona',u:url('es',a),i:img('areas',a.id),r:2}))].map(x=>Object.fromEntries(Object.entries(x).filter(([,v])=>v!=='')))));
+ write('/es/buscar.json',JSON.stringify([...WIKI.map(e=>({t:e.es,o:e.en,a:e.alias.join(' '),c:C[e.cat],u:wUrl(e),i:wImg(e),r:0})),...BLOG.map(p=>({t:p.titulo,o:p.npc,c:p.tipo==='dlc'?ui.es.dlcKick:ui.es.blogQuest,u:bUrl(p),i:postImg(p),r:1})),...all.map(({a,h})=>({t:h.nombre_es,o:h.nombre_en,c:'Hoguera · '+a.area_es,u:url('es',a,h),i:img('hogueras',h.id),r:2})),...POSTS.map(p=>({t:p.titulo,c:'Blog · '+kOf(p),u:blUrl(p),i:bgImg(p).src,r:1})),...areas.map(a=>({t:a.area_es,o:a.area_en,c:'Zona',u:url('es',a),i:img('areas',a.id),r:2}))].map(x=>Object.fromEntries(Object.entries(x).filter(([,v])=>v!=='')))));
  const out=[bUrl(),wUrl()];write(bUrl()+'index.html',questIndex());write(wUrl()+'index.html',wikiIndex());
  for(const p of BLOG){write(bUrl(p)+'index.html',questPost(p));out.push(bUrl(p))}
  for(const e of WIKI){write(wUrl(e)+'index.html',wikiPage(e));out.push(wUrl(e))}
+ write(blUrl()+'index.html',blogIndex());out.push(blUrl());for(const p of POSTS){write(blUrl(p)+'index.html',blogPost(p));out.push(blUrl(p))}
  return out;
 }
 
@@ -265,7 +302,7 @@ ${intro}
 <div class="souls" id="souls" title="${T.litTitle}"><i>S</i><span id="litn">${total}</span></div>
 </main>
 <div class="top" id="top"><button class="ctl" id="menub" type="button" aria-expanded="false" aria-controls="tmenu">☰ ${T.menuLbl}</button><button class="ctl" id="mapb" type="button">${T.map}</button><div class="tmenu" id="tmenu"><nav class="langs" aria-label="${T.langLabel}">${langs}</nav><button class="ctl" id="play" aria-pressed="false">${T.play}</button><button class="ctl" id="mute" aria-pressed="false">${T.mute}</button><label class="vol"><span aria-hidden="true">♪</span><input type="range" id="vol" min="0" max="100" step="1" value="25" aria-label="${T.volume}"></label><label class="ctl">${T.loadMusic}<input type="file" id="file" accept="audio/*"></label><button class="ctl" id="resetp" type="button" hidden>${T.resetProgress}</button></div></div>
-<nav class="sites" aria-label="${T.moreSites}">${l==='es'?`<a class="blogl" href="${bUrl()}">${T.blogLink}</a><a class="blogl" href="${wUrl()}">${T.wikiLink}</a>`:''}<span>${T.moreSites}:</span><a href="https://ds1bonfires.romandev.app/${l}/" rel="noopener">${T.siteDs1}</a><a href="https://romandev.app/${l==='en'?'en/':''}" rel="noopener">${T.myWeb}</a></nav>
+<nav class="sites" aria-label="${T.moreSites}">${l==='es'?`<a class="blogl" href="${bUrl()}">${T.blogLink}</a><a class="blogl" href="${wUrl()}">${T.wikiLink}</a><a class="blogl" href="${blUrl()}">${T.bgLink}</a>`:''}<span>${T.moreSites}:</span><a href="https://ds1bonfires.romandev.app/${l}/" rel="noopener">${T.siteDs1}</a><a href="https://romandev.app/${l==='en'?'en/':''}" rel="noopener">${T.myWeb}</a></nav>
 <div class="note" id="note">${fmt(T.tagline,{n:total,m:areas.length})} ${T.credits}</div>
 <div id="dim"></div><aside id="detail" role="dialog" aria-label="${esc(h?nm(h,l,'nombre'):'')}"${h?' data-initial':' hidden'}>${h?detail(l,a,h):''}</aside>
 <aside id="routes" aria-label="${T.map}" hidden></aside>

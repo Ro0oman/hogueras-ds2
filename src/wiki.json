@@ -910,7 +910,9 @@
    "en": "Smelter Demon",
    "alias": [
     "Demonio fundidor",
-    "Smelter Demon"
+    "Smelter Demon",
+    "Demonio fundidor azul",
+    "Blue Smelter Demon"
    ],
    "pagina": "Smelter_Demon",
    "desc": "Jefe opcional del Torreón de hierro, a menudo el primero de la zona. El veneno funciona bien contra él.",
@@ -934,6 +936,10 @@
     [
      "Inmune",
      "sangrado"
+    ],
+    [
+     "Versión azul",
+     "jefe opcional del Paso de hierro (DLC Crown of the Old Iron King), más fuerte y con daño mágico"
     ]
    ]
   },
@@ -2213,7 +2219,7 @@
   },
   {
    "id": "sunset-staff",
-   "cat": "arma",
+   "cat": "catalizador",
    "es": "Sunset Staff",
    "en": "Sunset Staff",
    "alias": [
@@ -2247,7 +2253,7 @@
   },
   {
    "id": "affinity",
-   "cat": "hechizo",
+   "cat": "maleficio",
    "es": "Affinity",
    "en": "Affinity",
    "alias": [
@@ -2264,7 +2270,7 @@
   },
   {
    "id": "forbidden-sun",
-   "cat": "hechizo",
+   "cat": "piromancia",
    "es": "Forbidden Sun",
    "en": "Forbidden Sun",
    "alias": [
@@ -2281,7 +2287,7 @@
   },
   {
    "id": "unleash-magic",
-   "cat": "hechizo",
+   "cat": "hechiceria",
    "es": "Unleash Magic",
    "en": "Unleash Magic",
    "alias": [
@@ -2298,7 +2304,7 @@
   },
   {
    "id": "warmth",
-   "cat": "hechizo",
+   "cat": "piromancia",
    "es": "Warmth",
    "en": "Warmth",
    "alias": [
@@ -2453,6 +2459,1730 @@
    "pagina": "Memory_of_Jeigh",
    "desc": "La única memoria obligatoria. Se entra por la puerta del rey cerca del Último Gigante (con el Anillo del Rey) y dentro se combate al Señor gigante en 5 minutos.",
    "datos": []
+  },
+  {
+   "id": "sinh",
+   "cat": "jefe",
+   "es": "Sinh, el dragón dormido",
+   "en": "Sinh, the Slumbering Dragon",
+   "alias": [
+    "Sinh, el dragón dormido",
+    "Sinh, the Slumbering Dragon",
+    "Sinh"
+   ],
+   "pagina": "Sinh,_the_Slumbering_Dragon",
+   "desc": "Dragón enorme que dormía bajo Shulva y al que despiertan los ladrones que buscaban la corona. Su fuego deja nubes tóxicas en el suelo. Es el jefe final del DLC Crown of the Sunken King.",
+   "datos": [
+    [
+     "Ubicación",
+     "Descanso del Dragón, tras la hoguera Nadir del santuario"
+    ],
+    [
+     "PV",
+     "10.030"
+    ],
+    [
+     "Débil a",
+     "magia, oscuridad"
+    ],
+    [
+     "Resiste",
+     "fuego"
+    ],
+    [
+     "Inmune",
+     "veneno"
+    ],
+    [
+     "Invocaciones",
+     "Abbess Feeva y Transcendent Edde, junto a la hoguera"
+    ]
+   ]
+  },
+  {
+   "id": "ladron-varg-cerah",
+   "cat": "jefe",
+   "es": "Ladrón de tumbas, Varg y Cerah",
+   "en": "Graverobber, Varg, and Cerah",
+   "alias": [
+    "Ladrón de tumbas, Varg y Cerah",
+    "Graverobber, Varg, and Cerah",
+    "Varg y Cerah"
+   ],
+   "pagina": "Graverobber,_Varg,_and_Cerah",
+   "desc": "Tres cazatesoros que luchan juntos contra ti al final de la Cueva de los muertos. Es un combate opcional y muy duro: mejor ir con invocaciones.",
+   "datos": [
+    [
+     "Ubicación",
+     "Cueva de los muertos (Shulva), desde la hoguera Cámara de la sacerdotisa"
+    ],
+    [
+     "Requisito",
+     "Eternal Sanctum Key"
+    ],
+    [
+     "Invocaciones",
+     "Rapacious Andrei y Ruined Alfis, al entrar en la cueva"
+    ]
+   ]
+  },
+  {
+   "id": "caballero-de-humo",
+   "cat": "jefe",
+   "es": "Caballero de humo",
+   "en": "Fume Knight",
+   "alias": [
+    "Caballero de humo",
+    "Fume Knight",
+    "Raime"
+   ],
+   "pagina": "Fume_Knight",
+   "desc": "Caballero de la Torre de Bruma, antiguo aliado del Viejo Rey de Hierro, que lucha con una espada larga y otra en llamas. Es de los jefes más difíciles del juego.",
+   "datos": [
+    [
+     "Ubicación",
+     "fondo de la Torre de Bruma, tras la hoguera Planta inferior"
+    ],
+    [
+     "PV",
+     "10.100"
+    ],
+    [
+     "Resiste",
+     "fuego"
+    ],
+    [
+     "Inmune",
+     "veneno, sangrado"
+    ],
+    [
+     "Consejo",
+     "rompe antes los Ídolos cenicientos de fuera de la sala, porque le curan"
+    ]
+   ]
+  },
+  {
+   "id": "sir-alonne",
+   "cat": "jefe",
+   "es": "Sir Alonne",
+   "en": "Sir Alonne",
+   "alias": [
+    "Sir Alonne",
+    "Alonne"
+   ],
+   "pagina": "Sir_Alonne",
+   "desc": "Samurái del Viejo Rey de Hierro. Se le combate en un recuerdo del pasado, la Memoria del Viejo Rey de Hierro. Rápido y elegante; si lo vences sin que te toque, se hace el harakiri.",
+   "datos": [
+    [
+     "Ubicación",
+     "Memoria del Viejo Rey de Hierro (Torre de Bruma)"
+    ],
+    [
+     "Requisito",
+     "Llave de la torre (Tower Key)"
+    ],
+    [
+     "PV",
+     "10.140"
+    ],
+    [
+     "Débil a",
+     "golpes contundentes"
+    ],
+    [
+     "Invocaciones",
+     "Drifter Swordsman Aidel y Steel-willed Lorrie"
+    ]
+   ]
+  },
+  {
+   "id": "lud-y-zallen",
+   "cat": "jefe",
+   "es": "Lud y Zallen, las mascotas del rey",
+   "en": "Lud and Zallen, the King's Pets",
+   "alias": [
+    "Lud y Zallen, las mascotas del rey",
+    "Lud and Zallen, the King's Pets",
+    "Lud y Zallen"
+   ],
+   "pagina": "Lud_and_Zallen,_the_King's_Pets",
+   "desc": "Dos tigres de hielo gemelos, hermanos de Aava, que atacan a la vez. Combate opcional en los Arrabales gélidos, en plena ventisca.",
+   "datos": [
+    [
+     "Ubicación",
+     "Arrabales gélidos (Eleum Loyce congelado)"
+    ],
+    [
+     "Requisito",
+     "Garrison Ward Key"
+    ],
+    [
+     "Débil a",
+     "estocadas, fuego"
+    ],
+    [
+     "Invocaciones",
+     "Vengarl, Abbess Feeva y Manhunter O'Harrah"
+    ]
+   ]
+  },
+  {
+   "id": "alsanna",
+   "cat": "npc",
+   "es": "Alsanna, el oráculo silencioso",
+   "en": "Alsanna, Silent Oracle",
+   "alias": [
+    "Alsanna, el oráculo silencioso",
+    "Alsanna, Silent Oracle",
+    "Alsanna"
+   ],
+   "pagina": "Alsanna,_Silent_Oracle",
+   "desc": "Hija de la Oscuridad y prometida del Rey de Marfil. Espera en la Gran Catedral, junto a la entrada al Caos antiguo, y te da el primer Caballero de Loyce.",
+   "datos": [
+    [
+     "Ubicación",
+     "Gran Catedral"
+    ],
+    [
+     "Suelta",
+     "Soul of Alsanna"
+    ]
+   ]
+  },
+  {
+   "id": "caballeros-de-loyce",
+   "cat": "npc",
+   "es": "Caballeros de Loyce",
+   "en": "Loyce Knight",
+   "alias": [
+    "Caballeros de Loyce",
+    "Loyce Knight",
+    "Caballero de Loyce",
+    "Loyce Knights"
+   ],
+   "pagina": "Loyce_Knight",
+   "desc": "Caballeros del Rey de Marfil que se quedaron helados en Eleum Loyce. Si los liberas, te ayudan contra el Rey de Marfil quemado cerrando los portales de los que salen sus caballeros calcinados.",
+   "datos": [
+    [
+     "Cuántos",
+     "4 (uno te lo da Alsanna)"
+    ],
+    [
+     "Dónde",
+     "Muro interior, Guarnición inferior y Morada abandonada, en caminos que antes estaban tapados por hielo"
+    ]
+   ]
+  },
+  {
+   "id": "lenigrast",
+   "cat": "npc",
+   "es": "Herrero Lenigrast",
+   "en": "Blacksmith Lenigrast",
+   "alias": [
+    "Herrero Lenigrast",
+    "Blacksmith Lenigrast",
+    "Lenigrast"
+   ],
+   "pagina": "Blacksmith_Lenigrast",
+   "desc": "El herrero de Majula. Mejora armas y vende armas básicas como la Mace, el Rapier o el Estoc. Para abrir su tienda necesitas la Lenigrast's Key, que vende la vendedora Melentia.",
+   "datos": [
+    [
+     "Ubicación",
+     "Majula"
+    ],
+    [
+     "Necesita",
+     "Lenigrast's Key"
+    ]
+   ]
+  },
+  {
+   "id": "ojo-de-la-sacerdotisa",
+   "cat": "llave",
+   "es": "Ojo de la sacerdotisa",
+   "en": "Eye of the Priestess",
+   "alias": [
+    "Ojo de la sacerdotisa",
+    "Eye of the Priestess",
+    "Eye Of the Priestess"
+   ],
+   "pagina": "Eye_of_the_Priestess",
+   "desc": "Ojo de la primera sacerdotisa de Eleum Loyce. Deja ver a los enemigos invisibles: sin él, Aava es casi imposible de ver.",
+   "datos": [
+    [
+     "Dónde",
+     "en el gran altar en llamas del camino principal de Eleum Loyce congelado"
+    ],
+    [
+     "Sirve para",
+     "ver a Aava, a los soldados invisibles y una escalera escondida"
+    ]
+   ]
+  },
+  {
+   "id": "cuna-de-fundidor",
+   "cat": "objeto",
+   "es": "Cuña de fundidor",
+   "en": "Smelter Wedge",
+   "alias": [
+    "Cuña de fundidor",
+    "Smelter Wedge",
+    "Smelter Wedges"
+   ],
+   "pagina": "Smelter_Wedge",
+   "desc": "Objeto para destruir los Ídolos cenicientos de la Torre de Bruma. Cada ídolo roto suelta un fragmento del alma de Nadalia.",
+   "datos": [
+    [
+     "Cuántas hay",
+     "11 (6 al principio, antes de la primera cadena)"
+    ]
+   ]
+  },
+  {
+   "id": "idolo-ceniciento",
+   "cat": "objeto",
+   "es": "Ídolo ceniciento",
+   "en": "Ashen Idol",
+   "alias": [
+    "Ídolo ceniciento",
+    "Ashen Idol",
+    "Ashen Idols"
+   ],
+   "pagina": "Ashen_Idol",
+   "desc": "Estatuas de Nadalia, la novia de la ceniza, repartidas por la Torre de Bruma. Curan a los enemigos cercanos o maldicen la zona. Se rompen con una Cuña de fundidor.",
+   "datos": [
+    [
+     "Ubicación",
+     "Torre de Bruma"
+    ]
+   ]
+  },
+  {
+   "id": "mace",
+   "cat": "arma",
+   "es": "Mace",
+   "en": "Maza",
+   "alias": [
+    "Mace"
+   ],
+   "pagina": "Mace",
+   "desc": "Maza sencilla de golpe contundente, muy buena contra esqueletos y enemigos con armadura. Escala muy bien con Fuerza para pedir tan poco.",
+   "datos": [
+    [
+     "Tipo",
+     "martillo"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 12, Destreza 5"
+    ],
+    [
+     "Escalado",
+     "Fuerza A"
+    ],
+    [
+     "Dónde",
+     "arma inicial del Clérigo; la vende el Herrero Lenigrast por 1.200 almas"
+    ]
+   ]
+  },
+  {
+   "id": "longsword",
+   "cat": "arma",
+   "es": "Longsword",
+   "en": "Espada larga",
+   "alias": [
+    "Longsword",
+    "Fire Longsword"
+   ],
+   "pagina": "Longsword",
+   "desc": "La espada recta de siempre: rápida, fiable y con requisitos bajos. Hay una versión de fuego, la Fire Longsword, al principio del juego.",
+   "datos": [
+    [
+     "Tipo",
+     "espada recta"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 10, Destreza 9"
+    ],
+    [
+     "Escalado",
+     "Fuerza C, Destreza C"
+    ],
+    [
+     "Dónde",
+     "la vende el Herrero Lenigrast por 1.300 almas; la Fire Longsword está en una cueva junto a la hoguera Torre del cardenal (Bosque de los Gigantes caídos), tras una reja rota con una salamandra"
+    ]
+   ]
+  },
+  {
+   "id": "broadsword",
+   "cat": "arma",
+   "es": "Broadsword",
+   "en": "Espada ancha",
+   "alias": [
+    "Broadsword"
+   ],
+   "pagina": "Broadsword",
+   "desc": "Espada recta pesada que pega más fuerte que la Longsword. Arma inicial del Caballero.",
+   "datos": [
+    [
+     "Tipo",
+     "espada recta"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 11, Destreza 6"
+    ],
+    [
+     "Escalado",
+     "Fuerza B"
+    ],
+    [
+     "Dónde",
+     "la vende el Herrero Lenigrast por 1.700 almas"
+    ]
+   ]
+  },
+  {
+   "id": "heide-knight-sword",
+   "cat": "arma",
+   "es": "Heide Knight Sword",
+   "en": "Espada de caballero de Heide",
+   "alias": [
+    "Heide Knight Sword",
+    "Espada de caballero de Heide"
+   ],
+   "pagina": "Heide_Knight_Sword",
+   "desc": "Espada recta con daño de rayo de serie. Es de las mejores armas para empezar: mucho daño, requisitos bajos y se mejora con titanita normal.",
+   "datos": [
+    [
+     "Tipo",
+     "espada recta"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 11, Destreza 10"
+    ],
+    [
+     "Escalado",
+     "Fuerza C, Destreza C, más daño de rayo"
+    ],
+    [
+     "Dónde",
+     "en la versión original, el Caballero de Heide sentado junto al árbol tras la primera hoguera del Bosque de los Gigantes caídos; en todas las versiones, los Caballeros de Heide de la Torre de la Llama de Heide (sale poco)"
+    ]
+   ]
+  },
+  {
+   "id": "bastard-sword",
+   "cat": "arma",
+   "es": "Bastard Sword",
+   "en": "Espada bastarda",
+   "alias": [
+    "Bastard Sword",
+    "Espada bastarda"
+   ],
+   "pagina": "Bastard_Sword",
+   "desc": "Mandoble ligero y equilibrado, buena opción para pasar a armas grandes.",
+   "datos": [
+    [
+     "Tipo",
+     "mandoble"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 20, Destreza 11"
+    ],
+    [
+     "Escalado",
+     "Fuerza C, Destreza C"
+    ],
+    [
+     "Dónde",
+     "Bosque de los Gigantes caídos, bajando la escalera de mano desde la segunda hoguera (tras vencer al jefe de la zona)"
+    ]
+   ]
+  },
+  {
+   "id": "claymore",
+   "cat": "arma",
+   "es": "Claymore",
+   "en": "Claymore",
+   "alias": [
+    "Claymore"
+   ],
+   "pagina": "Claymore",
+   "desc": "Mandoble que corta y apuñala. De las armas más fiables de todo el juego, tanto contra la máquina como contra otros jugadores.",
+   "datos": [
+    [
+     "Tipo",
+     "mandoble"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 20, Destreza 13"
+    ],
+    [
+     "Escalado",
+     "Fuerza C, Destreza C"
+    ],
+    [
+     "Dónde",
+     "la vende la Cabeza de Vengarl por 4.300 almas en la niebla de los Bosques sombríos"
+    ]
+   ]
+  },
+  {
+   "id": "drangleic-sword",
+   "cat": "arma",
+   "es": "Drangleic Sword",
+   "en": "Espada de Drangleic",
+   "alias": [
+    "Drangleic Sword",
+    "Espada de Drangleic"
+   ],
+   "pagina": "Drangleic_Sword",
+   "desc": "Mandoble de los caballeros de Drangleic. Se consigue junto a su armadura y su escudo de una sola vez.",
+   "datos": [
+    [
+     "Tipo",
+     "mandoble"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 25, Destreza 20"
+    ],
+    [
+     "Escalado",
+     "Fuerza C, Destreza A"
+    ],
+    [
+     "Dónde",
+     "en un cadáver del agujero que hay tras la arena del Perseguidor, en el Bosque de los Gigantes caídos"
+    ]
+   ]
+  },
+  {
+   "id": "zweihander",
+   "cat": "arma",
+   "es": "Zweihander",
+   "en": "Zweihander",
+   "alias": [
+    "Zweihander"
+   ],
+   "pagina": "Zweihander",
+   "desc": "Espadón enorme y lento que derriba a casi todo lo que golpea.",
+   "datos": [
+    [
+     "Tipo",
+     "espadón"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 24, Destreza 12"
+    ],
+    [
+     "Escalado",
+     "Fuerza B, Destreza C"
+    ],
+    [
+     "Dónde",
+     "en un cofre del Torreón de hierro, cerca de la niebla del Demonio fundidor (versión original); también lo sueltan algunos enemigos"
+    ]
+   ]
+  },
+  {
+   "id": "large-club",
+   "cat": "arma",
+   "es": "Large Club",
+   "en": "Garrote grande",
+   "alias": [
+    "Large Club"
+   ],
+   "pagina": "Large_Club",
+   "desc": "Garrote gigante para personajes de Fuerza pura. Golpes lentos pero brutales.",
+   "datos": [
+    [
+     "Tipo",
+     "gran martillo"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 26, Destreza 4"
+    ],
+    [
+     "Escalado",
+     "Fuerza S"
+    ],
+    [
+     "Dónde",
+     "en un cadáver junto a un cofre bajo la hoguera Habitaciones de los siervos, en la Fortaleza perdida"
+    ]
+   ]
+  },
+  {
+   "id": "mastodon-greatsword",
+   "cat": "arma",
+   "es": "Mastodon Greatsword",
+   "en": "Mandoble mastodonte",
+   "alias": [
+    "Mastodon Greatsword",
+    "Mandoble mastodonte"
+   ],
+   "pagina": "Mastodon_Greatsword",
+   "desc": "Mandoble ancho y pesado, de los que más pegan con Fuerza alta.",
+   "datos": [
+    [
+     "Tipo",
+     "mandoble"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 30, Destreza 12"
+    ],
+    [
+     "Escalado",
+     "Fuerza A"
+    ],
+    [
+     "Dónde",
+     "Castillo de Drangleic, en la sala de las seis puertas junto a la hoguera Puerta del Rey (puerta central de la derecha)"
+    ]
+   ]
+  },
+  {
+   "id": "lost-sinners-sword",
+   "cat": "arma",
+   "es": "Lost Sinner's Sword",
+   "en": "Espada de la Pecadora perdida",
+   "alias": [
+    "Lost Sinner's Sword",
+    "Espada de la Pecadora perdida"
+   ],
+   "pagina": "Lost_Sinner's_Sword",
+   "desc": "Espadón hecho con el alma de la Pecadora perdida. Pega mucho, aunque su daño baja si tienes muchos pecados.",
+   "datos": [
+    [
+     "Tipo",
+     "espadón"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 24, Destreza 18"
+    ],
+    [
+     "Dónde",
+     "Ornifex la forja con la Soul of the Lost Sinner y 5.000 almas"
+    ]
+   ]
+  },
+  {
+   "id": "red-iron-twinblade",
+   "cat": "arma",
+   "es": "Red Iron Twinblade",
+   "en": "Doble hoja de hierro rojo",
+   "alias": [
+    "Red Iron Twinblade",
+    "Doble hoja de hierro rojo"
+   ],
+   "pagina": "Red_Iron_Twinblade",
+   "desc": "Arma de dos hojas que ataca muy rápido y sin parar. Se maneja con Fuerza.",
+   "datos": [
+    [
+     "Tipo",
+     "doble hoja"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 26, Destreza 20"
+    ],
+    [
+     "Escalado",
+     "Fuerza A"
+    ],
+    [
+     "Dónde",
+     "Santuario de Amana, en un cadáver bajo una rama en la isla de las sacerdotisas, entre la hoguera Lugar de descanso de Rhoy y el Demonio de la canción"
+    ]
+   ]
+  },
+  {
+   "id": "uchigatana",
+   "cat": "arma",
+   "es": "Uchigatana",
+   "en": "Uchigatana",
+   "alias": [
+    "Uchigatana"
+   ],
+   "pagina": "Uchigatana",
+   "desc": "Katana rápida con ataques que hacen sangrar. Muy buena para personajes de Destreza.",
+   "datos": [
+    [
+     "Tipo",
+     "katana"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 10, Destreza 16"
+    ],
+    [
+     "Escalado",
+     "Destreza A"
+    ],
+    [
+     "Dónde",
+     "la vende McDuff por 5.000 almas cuando le das la Dull Ember (solo una por partida)"
+    ]
+   ]
+  },
+  {
+   "id": "blacksteel-katana",
+   "cat": "arma",
+   "es": "Blacksteel Katana",
+   "en": "Katana de acero negro",
+   "alias": [
+    "Blacksteel Katana",
+    "Katana de acero negro"
+   ],
+   "pagina": "Blacksteel_Katana",
+   "desc": "Katana de los caballeros de Alonne, con escalado S en Destreza.",
+   "datos": [
+    [
+     "Tipo",
+     "katana"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 14, Destreza 25"
+    ],
+    [
+     "Escalado",
+     "Destreza S"
+    ],
+    [
+     "Dónde",
+     "la sueltan los Caballeros de Alonne del Torreón de hierro"
+    ]
+   ]
+  },
+  {
+   "id": "rapier",
+   "cat": "arma",
+   "es": "Rapier",
+   "en": "Estoque",
+   "alias": [
+    "Rapier"
+   ],
+   "pagina": "Rapier",
+   "desc": "Arma de estocadas muy rápida y ligera, con muy buen escalado de Destreza.",
+   "datos": [
+    [
+     "Tipo",
+     "espada perforante"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 5, Destreza 12"
+    ],
+    [
+     "Escalado",
+     "Destreza B"
+    ],
+    [
+     "Dónde",
+     "la vende el Herrero Lenigrast por 1.000 almas"
+    ]
+   ]
+  },
+  {
+   "id": "estoc",
+   "cat": "arma",
+   "es": "Estoc",
+   "en": "Estoc",
+   "alias": [
+    "Estoc"
+   ],
+   "pagina": "Estoc",
+   "desc": "Espada perforante de largo alcance para apuñalar desde detrás del escudo.",
+   "datos": [
+    [
+     "Tipo",
+     "espada perforante"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 12, Destreza 12"
+    ],
+    [
+     "Dónde",
+     "la vende el Herrero Lenigrast por 1.500 almas"
+    ]
+   ]
+  },
+  {
+   "id": "winged-spear",
+   "cat": "arma",
+   "es": "Winged Spear",
+   "en": "Lanza alada",
+   "alias": [
+    "Winged Spear"
+   ],
+   "pagina": "Winged_Spear",
+   "desc": "Lanza de Destreza para atacar con el escudo levantado. Segura y de buen alcance.",
+   "datos": [
+    [
+     "Tipo",
+     "lanza"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 11, Destreza 18"
+    ],
+    [
+     "Escalado",
+     "Destreza A"
+    ],
+    [
+     "Dónde",
+     "la vende McDuff; la sueltan soldados huecos del Torreón de hierro"
+    ]
+   ]
+  },
+  {
+   "id": "black-knight-halberd",
+   "cat": "arma",
+   "es": "Black Knight Halberd",
+   "en": "Alabarda de caballero negro",
+   "alias": [
+    "Black Knight Halberd",
+    "Alabarda de caballero negro"
+   ],
+   "pagina": "Black_Knight_Halberd",
+   "desc": "Alabarda con daño de fuego añadido y mucho alcance.",
+   "datos": [
+    [
+     "Tipo",
+     "alabarda"
+    ],
+    [
+     "Requisitos",
+     "Fuerza 17, Destreza 26"
+    ],
+    [
+     "Dónde",
+     "Bosques sombríos, en una sala bajo la hoguera Ruinas sombrías (se llega saltando a un puente o con una Rama fragante)"
+    ]
+   ]
+  },
+  {
+   "id": "drangleic-shield",
+   "cat": "escudo",
+   "es": "Drangleic Shield",
+   "en": "Escudo de Drangleic",
+   "alias": [
+    "Drangleic Shield",
+    "Escudo de Drangleic"
+   ],
+   "pagina": "Drangleic_Shield",
+   "desc": "Escudo mediano que para el 100 % del daño físico. Sale junto a la armadura y la espada de Drangleic.",
+   "datos": [
+    [
+     "Requisitos",
+     "Fuerza 16"
+    ],
+    [
+     "Dónde",
+     "en el agujero tras la arena del Perseguidor, Bosque de los Gigantes caídos"
+    ]
+   ]
+  },
+  {
+   "id": "large-leather-shield",
+   "cat": "escudo",
+   "es": "Large Leather Shield",
+   "en": "Escudo de cuero grande",
+   "alias": [
+    "Large Leather Shield",
+    "Escudo de cuero grande"
+   ],
+   "pagina": "Large_Leather_Shield",
+   "desc": "Escudo ligero con muy buena defensa mágica, de fuego y de rayo para pesar tan poco. Ideal para empezar.",
+   "datos": [
+    [
+     "Requisitos",
+     "Fuerza 7"
+    ],
+    [
+     "Dónde",
+     "Bosque de los Gigantes caídos, en un cadáver de la escalera de la sala del lagarto de cristal, antes del ascensor al Último Gigante"
+    ]
+   ]
+  },
+  {
+   "id": "tower-shield",
+   "cat": "escudo",
+   "es": "Tower Shield",
+   "en": "Escudo torre",
+   "alias": [
+    "Tower Shield"
+   ],
+   "pagina": "Tower_Shield",
+   "desc": "Gran escudo que lo para casi todo. Para jugar a tanque con mucha Fuerza.",
+   "datos": [
+    [
+     "Requisitos",
+     "Fuerza 30"
+    ],
+    [
+     "Dónde",
+     "en un cofre tras vencer al Viejo matadragones en la Catedral Azul"
+    ]
+   ]
+  },
+  {
+   "id": "sorcerers-staff",
+   "cat": "catalizador",
+   "es": "Sorcerer's Staff",
+   "en": "Bastón de hechicero",
+   "alias": [
+    "Sorcerer's Staff",
+    "Bastón de hechicero"
+   ],
+   "pagina": "Sorcerer's_Staff",
+   "desc": "Bastón básico para lanzar hechicerías. Rápido al lanzar y suficiente para casi toda la primera partida.",
+   "datos": [
+    [
+     "Requisitos",
+     "Inteligencia 10"
+    ],
+    [
+     "Dónde",
+     "lo vende Carhillion; arma inicial del Hechicero"
+    ]
+   ]
+  },
+  {
+   "id": "staff-of-wisdom",
+   "cat": "catalizador",
+   "es": "Staff of Wisdom",
+   "en": "Bastón de la sabiduría",
+   "alias": [
+    "Staff of Wisdom",
+    "Bastón de la sabiduría"
+   ],
+   "pagina": "Staff_of_Wisdom",
+   "desc": "El bastón que más potencia da a las hechicerías cuando tienes mucha Inteligencia.",
+   "datos": [
+    [
+     "Requisitos",
+     "Inteligencia 50"
+    ],
+    [
+     "Dónde",
+     "Santuario del dragón, tras un mecanismo de Pharros cerca de la primera hoguera (usa una Pharros' Lockstone)"
+    ]
+   ]
+  },
+  {
+   "id": "clerics-sacred-chime",
+   "cat": "catalizador",
+   "es": "Cleric's Sacred Chime",
+   "en": "Campana sagrada de clérigo",
+   "alias": [
+    "Cleric's Sacred Chime",
+    "Campana sagrada de clérigo"
+   ],
+   "pagina": "Cleric's_Sacred_Chime",
+   "desc": "Campana básica para milagros. Rápida, aunque floja.",
+   "datos": [
+    [
+     "Requisitos",
+     "Fe 10"
+    ],
+    [
+     "Dónde",
+     "Majula, en un hueco de las rocas del acantilado que baja a la zona del tutorial; también la vende Licia de Lindelt"
+    ]
+   ]
+  },
+  {
+   "id": "archdrake-chime",
+   "cat": "catalizador",
+   "es": "Archdrake Chime",
+   "en": "Campana del archidragón",
+   "alias": [
+    "Archdrake Chime",
+    "Campana del archidragón"
+   ],
+   "pagina": "Archdrake_Chime",
+   "desc": "Campana que vale para milagros y maleficios a la vez.",
+   "datos": [
+    [
+     "Requisitos",
+     "Fe 22"
+    ],
+    [
+     "Dónde",
+     "la vende Felkin el Proscrito por 4.000 almas"
+    ]
+   ]
+  },
+  {
+   "id": "pyromancy-flame",
+   "cat": "catalizador",
+   "es": "Pyromancy Flame",
+   "en": "Llama de piromancia",
+   "alias": [
+    "Pyromancy Flame",
+    "Llama de piromancia"
+   ],
+   "pagina": "Pyromancy_Flame",
+   "desc": "La llama para lanzar piromancias. No pide atributos y su daño sube al mejorarla, así que sirve a cualquier personaje.",
+   "datos": [
+    [
+     "Requisitos",
+     "ninguno"
+    ],
+    [
+     "Dónde",
+     "en un cofre metálico tras vencer al Centinela flexible en el Muelle de nadie (sube la escalera sin activar el barco); también la vende Rosabeth de Melfia"
+    ]
+   ]
+  },
+  {
+   "id": "soul-arrow",
+   "cat": "hechiceria",
+   "es": "Soul Arrow",
+   "en": "Flecha de alma",
+   "alias": [
+    "Soul Arrow"
+   ],
+   "pagina": "Soul_Arrow",
+   "desc": "La primera hechicería: un proyectil de magia con muchos usos.",
+   "datos": [
+    [
+     "Requisitos",
+     "Inteligencia 10"
+    ],
+    [
+     "Dónde",
+     "la venden Melentia, Carhillion y Magerold de Lanafir por 1.500 almas"
+    ]
+   ]
+  },
+  {
+   "id": "great-heavy-soul-arrow",
+   "cat": "hechiceria",
+   "es": "Great Heavy Soul Arrow",
+   "en": "Gran flecha de alma pesada",
+   "alias": [
+    "Great Heavy Soul Arrow",
+    "Gran flecha de alma pesada"
+   ],
+   "pagina": "Great_Heavy_Soul_Arrow",
+   "desc": "Flecha de alma más lenta pero mucho más fuerte. La hechicería de daño para casi todo el juego.",
+   "datos": [
+    [
+     "Requisitos",
+     "Inteligencia 16"
+    ],
+    [
+     "Dónde",
+     "la venden Carhillion y Magerold; hay una en un cofre del Pico terrenal, tras la puerta cerrada junto a Pate"
+    ]
+   ]
+  },
+  {
+   "id": "soul-spear",
+   "cat": "hechiceria",
+   "es": "Soul Spear",
+   "en": "Lanza de alma",
+   "alias": [
+    "Soul Spear"
+   ],
+   "pagina": "Soul_Spear",
+   "desc": "Lanza de magia que atraviesa a varios enemigos.",
+   "datos": [
+    [
+     "Requisitos",
+     "Inteligencia 40"
+    ],
+    [
+     "Dónde",
+     "en un cadáver de la cabaña de la Arboleda del cazador; la vende Agdayne por 12.000 almas"
+    ]
+   ]
+  },
+  {
+   "id": "crystal-soul-spear",
+   "cat": "hechiceria",
+   "es": "Crystal Soul Spear",
+   "en": "Lanza de alma cristalina",
+   "alias": [
+    "Crystal Soul Spear",
+    "Lanza de alma cristalina"
+   ],
+   "pagina": "Crystal_Soul_Spear",
+   "desc": "La hechicería de un solo proyectil que más daño hace del juego.",
+   "datos": [
+    [
+     "Requisitos",
+     "Inteligencia 53"
+    ],
+    [
+     "Dónde",
+     "Straid de Olaphis, a cambio de la Old Paledrake Soul"
+    ]
+   ]
+  },
+  {
+   "id": "magic-weapon",
+   "cat": "hechiceria",
+   "es": "Magic Weapon",
+   "en": "Arma mágica",
+   "alias": [
+    "Magic Weapon"
+   ],
+   "pagina": "Magic_Weapon",
+   "desc": "Añade daño mágico a tu arma durante un rato. Útil para personajes que mezclan armas y magia.",
+   "datos": [
+    [
+     "Requisitos",
+     "Inteligencia 10"
+    ],
+    [
+     "Dónde",
+     "la vende Carhillion por 2.000 almas"
+    ]
+   ]
+  },
+  {
+   "id": "heal",
+   "cat": "milagro",
+   "es": "Heal",
+   "en": "Curación",
+   "alias": [
+    "Heal"
+   ],
+   "pagina": "Heal",
+   "desc": "Milagro básico de curación. Cura también a quien esté a tu lado.",
+   "datos": [
+    [
+     "Requisitos",
+     "Fe 12"
+    ],
+    [
+     "Dónde",
+     "la venden Licia de Lindelt y Melentia por 1.500 almas"
+    ]
+   ]
+  },
+  {
+   "id": "great-heal",
+   "cat": "milagro",
+   "es": "Great Heal",
+   "en": "Gran curación",
+   "alias": [
+    "Great Heal"
+   ],
+   "pagina": "Great_Heal",
+   "desc": "Curación muy grande, para personajes de Fe alta.",
+   "datos": [
+    [
+     "Requisitos",
+     "Fe 28"
+    ],
+    [
+     "Dónde",
+     "Sepultura de santos, bajo el gran puente de madera; lo vende Cromwell el Perdonador por 8.000 almas"
+    ]
+   ]
+  },
+  {
+   "id": "lightning-spear",
+   "cat": "milagro",
+   "es": "Lightning Spear",
+   "en": "Lanza de rayo",
+   "alias": [
+    "Lightning Spear"
+   ],
+   "pagina": "Lightning_Spear",
+   "desc": "La lanza de rayo: el milagro de ataque básico, muy fuerte contra dragones y bichos con armadura.",
+   "datos": [
+    [
+     "Requisitos",
+     "Fe 22"
+    ],
+    [
+     "Dónde",
+     "la vende Licia de Lindelt por 6.000 almas (al principio solo una copia)"
+    ]
+   ]
+  },
+  {
+   "id": "sunlight-blade",
+   "cat": "milagro",
+   "es": "Sunlight Blade",
+   "en": "Hoja de luz solar",
+   "alias": [
+    "Sunlight Blade"
+   ],
+   "pagina": "Sunlight_Blade",
+   "desc": "Recubre tu arma de rayo durante un buen rato. Muy fuerte con armas que no tienen otro encantamiento.",
+   "datos": [
+    [
+     "Requisitos",
+     "Fe 36"
+    ],
+    [
+     "Dónde",
+     "la vende Straid tras limpiar la Cripta de los no muertos; también hay uno en un cofre del Santuario de Amana, entre la segunda y la tercera hoguera"
+    ]
+   ]
+  },
+  {
+   "id": "fireball",
+   "cat": "piromancia",
+   "es": "Fireball",
+   "en": "Bola de fuego",
+   "alias": [
+    "Fireball"
+   ],
+   "pagina": "Fireball",
+   "desc": "La piromancia básica: lanza una bola de fuego que explota.",
+   "datos": [
+    [
+     "Requisitos",
+     "ninguno"
+    ],
+    [
+     "Dónde",
+     "en el mismo cofre que la Pyromancy Flame (Muelle de nadie); la vende Rosabeth de Melfia por 1.200 almas"
+    ]
+   ]
+  },
+  {
+   "id": "fire-orb",
+   "cat": "piromancia",
+   "es": "Fire Orb",
+   "en": "Orbe de fuego",
+   "alias": [
+    "Fire Orb"
+   ],
+   "pagina": "Fire_Orb",
+   "desc": "Bola de fuego más grande y más fuerte que la Fireball, con menos usos.",
+   "datos": [
+    [
+     "Requisitos",
+     "ninguno"
+    ],
+    [
+     "Dónde",
+     "la vende Rosabeth de Melfia por 3.400 almas"
+    ]
+   ]
+  },
+  {
+   "id": "combustion",
+   "cat": "piromancia",
+   "es": "Combustion",
+   "en": "Combustión",
+   "alias": [
+    "Combustion"
+   ],
+   "pagina": "Combustion",
+   "desc": "Llamarada a corta distancia que pega muchísimo. Mucho daño por pocos recursos.",
+   "datos": [
+    [
+     "Requisitos",
+     "ninguno"
+    ],
+    [
+     "Dónde",
+     "en un cadáver de la Arboleda del cazador; la vende Rosabeth de Melfia"
+    ]
+   ]
+  },
+  {
+   "id": "great-combustion",
+   "cat": "piromancia",
+   "es": "Great Combustion",
+   "en": "Gran combustión",
+   "alias": [
+    "Great Combustion"
+   ],
+   "pagina": "Great_Combustion",
+   "desc": "Versión mejorada de la Combustion, con más alcance.",
+   "datos": [
+    [
+     "Requisitos",
+     "ninguno"
+    ],
+    [
+     "Dónde",
+     "en un cofre a la derecha de la entrada del Castillo de Drangleic; la vende Titchy Gren"
+    ]
+   ]
+  },
+  {
+   "id": "flame-swathe",
+   "cat": "piromancia",
+   "es": "Flame Swathe",
+   "en": "Barrido de llamas",
+   "alias": [
+    "Flame Swathe",
+    "Barrido de llamas"
+   ],
+   "pagina": "Flame_Swathe",
+   "desc": "Hace estallar fuego sobre el enemigo a media distancia. Mucho daño en área.",
+   "datos": [
+    [
+     "Requisitos",
+     "ninguno"
+    ],
+    [
+     "Dónde",
+     "la vende Straid por 9.500 almas"
+    ]
+   ]
+  },
+  {
+   "id": "dark-orb",
+   "cat": "maleficio",
+   "es": "Dark Orb",
+   "en": "Orbe oscuro",
+   "alias": [
+    "Dark Orb"
+   ],
+   "pagina": "Dark_Orb",
+   "desc": "El maleficio básico: orbes de oscuridad con muchos usos.",
+   "datos": [
+    [
+     "Requisitos",
+     "Inteligencia 12, Fe 10"
+    ],
+    [
+     "Dónde",
+     "lo venden Felkin y Straid por 600 almas"
+    ]
+   ]
+  },
+  {
+   "id": "great-resonant-soul",
+   "cat": "maleficio",
+   "es": "Great Resonant Soul",
+   "en": "Gran alma resonante",
+   "alias": [
+    "Great Resonant Soul",
+    "Gran alma resonante"
+   ],
+   "pagina": "Great_Resonant_Soul",
+   "desc": "Maleficio muy fuerte que gasta almas en cada lanzamiento.",
+   "datos": [
+    [
+     "Requisitos",
+     "Inteligencia 13, Fe 26"
+    ],
+    [
+     "Dónde",
+     "lo vende Felkin por 3.400 almas; recompensa de la alianza Peregrinos de la oscuridad"
+    ]
+   ]
+  },
+  {
+   "id": "drangleic-set",
+   "cat": "equipo",
+   "es": "Conjunto de Drangleic",
+   "en": "Drangleic Set",
+   "alias": [
+    "Conjunto de Drangleic",
+    "Drangleic Set",
+    "Armadura de Drangleic"
+   ],
+   "pagina": "Drangleic_Set",
+   "desc": "Armadura pesada de los caballeros de Drangleic, con buena defensa física. Se consigue pronto y sin casco.",
+   "datos": [
+    [
+     "Peso total",
+     "34,2"
+    ],
+    [
+     "Dónde",
+     "en el agujero tras la arena del Perseguidor, Bosque de los Gigantes caídos"
+    ]
+   ]
+  },
+  {
+   "id": "elite-knight-set",
+   "cat": "equipo",
+   "es": "Conjunto de caballero de élite",
+   "en": "Elite Knight Set",
+   "alias": [
+    "Conjunto de caballero de élite",
+    "Elite Knight Set",
+    "Armadura de caballero de élite"
+   ],
+   "pagina": "Elite_Knight_Set",
+   "desc": "Armadura media muy equilibrada que se puede comprar pronto.",
+   "datos": [
+    [
+     "Peso total",
+     "26,8"
+    ],
+    [
+     "Dónde",
+     "la vende Maughlin el armero en Majula (gasta 1.000 almas con él, descansa y vuelve)"
+    ]
+   ]
+  },
+  {
+   "id": "alva-set",
+   "cat": "equipo",
+   "es": "Conjunto de Alva",
+   "en": "Alva Set",
+   "alias": [
+    "Conjunto de Alva",
+    "Alva Set",
+    "Armadura de Alva"
+   ],
+   "pagina": "Alva_Set",
+   "desc": "Armadura ligera de un caballero errante, con buena defensa para su peso.",
+   "datos": [
+    [
+     "Peso total",
+     "20,6"
+    ],
+    [
+     "Dónde",
+     "la vende Maughlin cuando has gastado 15.000 almas en su tienda"
+    ]
+   ]
+  },
+  {
+   "id": "faraam-set",
+   "cat": "equipo",
+   "es": "Conjunto de Faraam",
+   "en": "Faraam Set",
+   "alias": [
+    "Conjunto de Faraam",
+    "Faraam Set",
+    "Armadura de Faraam"
+   ],
+   "pagina": "Faraam_Set",
+   "desc": "Armadura media del caballero Faraam, con aire de caballero clásico.",
+   "datos": [
+    [
+     "Peso total",
+     "30"
+    ],
+    [
+     "Dónde",
+     "Castillo de Drangleic, en un agujero de la sala de las seis puertas junto a la hoguera Puerta del Rey"
+    ]
+   ]
+  },
+  {
+   "id": "havels-set",
+   "cat": "equipo",
+   "es": "Conjunto de Havel",
+   "en": "Havel's Set",
+   "alias": [
+    "Conjunto de Havel",
+    "Havel's Set",
+    "Armadura de Havel"
+   ],
+   "pagina": "Havel's_Set",
+   "desc": "La armadura más pesada y resistente. Necesitas mucha Vitalidad para moverte con ella.",
+   "datos": [
+    [
+     "Peso total",
+     "50"
+    ],
+    [
+     "Dónde",
+     "Alcantarilla, tras una puerta que abre la Forgotten Key"
+    ]
+   ]
+  },
+  {
+   "id": "royal-swordsman-set",
+   "cat": "equipo",
+   "es": "Conjunto de espadachín real",
+   "en": "Royal Swordsman Set",
+   "alias": [
+    "Conjunto de espadachín real",
+    "Royal Swordsman Set",
+    "Armadura de espadachín real"
+   ],
+   "pagina": "Royal_Swordsman_Set",
+   "desc": "Armadura ligera de los espadachines del rey, para personajes rápidos.",
+   "datos": [
+    [
+     "Peso total",
+     "28,1"
+    ],
+    [
+     "Dónde",
+     "la sueltan los espadachines reales de la Fortaleza perdida y del Castillo de Drangleic"
+    ]
+   ]
+  },
+  {
+   "id": "life-ring",
+   "cat": "anillo",
+   "es": "Life Ring",
+   "en": "Anillo de vida",
+   "alias": [
+    "Life Ring"
+   ],
+   "pagina": "Life_Ring",
+   "desc": "Sube la vida máxima. Sencillo pero útil toda la partida.",
+   "datos": [
+    [
+     "Dónde",
+     "regalo inicial; también en un cofre del Bosque de los Gigantes caídos"
+    ]
+   ]
+  },
+  {
+   "id": "chloranthy-ring",
+   "cat": "anillo",
+   "es": "Chloranthy Ring",
+   "en": "Anillo de cloranto",
+   "alias": [
+    "Chloranthy Ring",
+    "Anillo de cloranto"
+   ],
+   "pagina": "Chloranthy_Ring",
+   "desc": "Recupera antes el aguante. De los mejores anillos para cualquier personaje.",
+   "datos": [
+    [
+     "Dónde",
+     "Bosque de los Gigantes caídos, tras una pared que se abre con un mecanismo de Pharros en el sótano de la sala de la balista"
+    ]
+   ]
+  },
+  {
+   "id": "royal-soldiers-ring",
+   "cat": "anillo",
+   "es": "Royal Soldier's Ring",
+   "en": "Anillo de soldado real",
+   "alias": [
+    "Royal Soldier's Ring",
+    "Anillo de soldado real"
+   ],
+   "pagina": "Royal_Soldier's_Ring",
+   "desc": "Aumenta el peso que puedes llevar, para ir rápido con más armadura.",
+   "datos": [
+    [
+     "Dónde",
+     "Muelle de nadie, tras una pared rompible en la sala de las vasijas con dos varangianos sentados"
+    ]
+   ]
+  },
+  {
+   "id": "ring-of-binding",
+   "cat": "anillo",
+   "es": "Ring of Binding",
+   "en": "Anillo de atadura",
+   "alias": [
+    "Ring of Binding",
+    "Anillo de atadura"
+   ],
+   "pagina": "Ring_of_Binding",
+   "desc": "Hace que pierdas mucha menos vida máxima al estar hueco. Imprescindible en la primera partida.",
+   "datos": [
+    [
+     "Dónde",
+     "Torre de la Llama de Heide; en Scholar of the First Sin, en el cofre antes del Jinete de dragón, vigilado por un Caballero de Heide"
+    ]
+   ]
+  },
+  {
+   "id": "ring-of-life-protection",
+   "cat": "anillo",
+   "es": "Ring of Life Protection",
+   "en": "Anillo de protección vital",
+   "alias": [
+    "Ring of Life Protection",
+    "Anillo de protección vital"
+   ],
+   "pagina": "Ring_of_Life_Protection",
+   "desc": "Si mueres con él puesto, no pierdes almas ni humanidad, pero se rompe. Se repara en el herrero.",
+   "datos": [
+    [
+     "Dónde",
+     "lo vende Felkin el Proscrito por 6.000 almas (pide 8 de Inteligencia y 8 de Fe)"
+    ]
+   ]
+  },
+  {
+   "id": "ring-of-blades",
+   "cat": "anillo",
+   "es": "Ring of Blades",
+   "en": "Anillo de las hojas",
+   "alias": [
+    "Ring of Blades",
+    "Anillo de las hojas"
+   ],
+   "pagina": "Ring_of_Blades",
+   "desc": "Aumenta el daño físico.",
+   "datos": [
+    [
+     "Dónde",
+     "recompensa por vencer al Perseguidor"
+    ]
+   ]
+  },
+  {
+   "id": "stone-ring",
+   "cat": "anillo",
+   "es": "Stone Ring",
+   "en": "Anillo de piedra",
+   "alias": [
+    "Stone Ring"
+   ],
+   "pagina": "Stone_Ring",
+   "desc": "Tus golpes rompen antes la guardia del enemigo, así que los aturdes más a menudo.",
+   "datos": [
+    [
+     "Dónde",
+     "lo suelta el primer ogro del Altar encantado"
+    ]
+   ]
+  },
+  {
+   "id": "third-dragon-ring",
+   "cat": "anillo",
+   "es": "Third Dragon Ring",
+   "en": "Tercer anillo de dragón",
+   "alias": [
+    "Third Dragon Ring",
+    "Tercer anillo de dragón"
+   ],
+   "pagina": "Third_Dragon_Ring",
+   "desc": "Sube vida, aguante y peso máximo a la vez, aunque se rompe con facilidad.",
+   "datos": [
+    [
+     "Dónde",
+     "rango 2 de la alianza Compañía de campeones; también de Tark"
+    ]
+   ]
+  },
+  {
+   "id": "clear-bluestone-ring",
+   "cat": "anillo",
+   "es": "Clear Bluestone Ring",
+   "en": "Anillo de piedra azul clara",
+   "alias": [
+    "Clear Bluestone Ring",
+    "Anillo de piedra azul clara"
+   ],
+   "pagina": "Clear_Bluestone_Ring",
+   "desc": "Lanzas los hechizos más rápido.",
+   "datos": [
+    [
+     "Dónde",
+     "lo vende Carhillion"
+    ]
+   ]
+  },
+  {
+   "id": "southern-ritual-band",
+   "cat": "anillo",
+   "es": "Southern Ritual Band",
+   "en": "Banda ritual sureña",
+   "alias": [
+    "Southern Ritual Band",
+    "Banda ritual sureña"
+   ],
+   "pagina": "Southern_Ritual_Band",
+   "desc": "Da más ranuras para memorizar hechizos.",
+   "datos": [
+    [
+     "Dónde",
+     "Campanario Luna, en un cofre tras vencer a las Gárgolas del campanario"
+    ]
+   ]
+  },
+  {
+   "id": "flynns-ring",
+   "cat": "anillo",
+   "es": "Flynn's Ring",
+   "en": "Anillo de Flynn",
+   "alias": [
+    "Flynn's Ring",
+    "Anillo de Flynn"
+   ],
+   "pagina": "Flynn's_Ring",
+   "desc": "Cuanto menos peso llevas, más daño físico haces. Para personajes que van casi desnudos.",
+   "datos": [
+    [
+     "Dónde",
+     "Gran Santuario del Dragón (DLC Crown of the Sunken King), en un cofre metálico tras caer por un hueco de las escaleras"
+    ]
+   ]
+  },
+  {
+   "id": "estus-flask-shard",
+   "cat": "objeto",
+   "es": "Fragmento de frasco de Estus",
+   "en": "Estus Flask Shard",
+   "alias": [
+    "Fragmento de frasco de Estus",
+    "Estus Flask Shard",
+    "Estus Flask Shards"
+   ],
+   "pagina": "Estus_Flask_Shard",
+   "desc": "Llévaselo a la Guardiana esmeralda para tener un trago más de Estus. Es lo más importante que puedes recoger.",
+   "datos": [
+    [
+     "Primero",
+     "Altar encantado, tras una estatua petrificada (necesitas una Rama fragante)"
+    ],
+    [
+     "Más",
+     "repartidos por todo el juego; hay 12"
+    ]
+   ]
+  },
+  {
+   "id": "sublime-bone-dust",
+   "cat": "objeto",
+   "es": "Polvo de hueso sublime",
+   "en": "Sublime Bone Dust",
+   "alias": [
+    "Polvo de hueso sublime",
+    "Sublime Bone Dust"
+   ],
+   "pagina": "Sublime_Bone_Dust",
+   "desc": "Échalo al fuego de Majula para que cada trago de Estus cure más.",
+   "datos": [
+    [
+     "Dónde",
+     "Desfiladero negro (cofre tras El Podrido), Torreón de hierro (cofre tras el Viejo Rey de Hierro) y otros"
+    ]
+   ]
+  },
+  {
+   "id": "soul-vessel",
+   "cat": "objeto",
+   "es": "Vasija de almas",
+   "en": "Soul Vessel",
+   "alias": [
+    "Vasija de almas",
+    "Soul Vessel"
+   ],
+   "pagina": "Soul_Vessel",
+   "desc": "Te deja repartir de nuevo los puntos de nivel en el Altar encantado. Sirve para arreglar una build que no te gusta.",
+   "datos": [
+    [
+     "Dónde",
+     "te la da Saulden cuando has llevado a cuatro personajes a Majula"
+    ]
+   ]
   }
  ]
 }

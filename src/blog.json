@@ -1,0 +1,191 @@
+{
+ "_nota": "Entradas del blog (solo en español). tipo: guia | ruta | reto. img: wiki:<id> o hoguera:<id>. Texto con [[hoguera]], [[a:zona]], *cursiva*; las fichas de la wiki se enlazan solas. equipo: ids de wiki.json que salen como tarjetas.",
+ "posts": [
+  {
+   "slug": "guia-novato-dark-souls-2-sin-spoilers",
+   "tipo": "guia",
+   "sinSpoilers": true,
+   "titulo": "Guía de novato de Dark Souls II sin spoilers",
+   "fecha": "2026-12-19",
+   "img": "hoguera:majula--the-far-fire",
+   "resumen": "Lo que nadie te explica al empezar Dark Souls II: qué clase elegir, cómo funcionan el Estus y el estado hueco, para qué sirve la Adaptabilidad y por dónde empezar. Sin nombrar jefes ni destripar la historia.",
+   "intro": "Dark Souls II explica muy poco y castiga mucho. Esta guía cuenta solo lo que necesitas para no frustrarte en las primeras horas: cómo funcionan sus sistemas y qué decisiones importan. No nombra jefes ni cuenta nada de la historia.",
+   "secciones": [
+    {"h": "Elige una clase sin agobiarte", "p": ["La clase solo decide tus atributos y tu equipo del principio; con el tiempo puedes subir lo que quieras. Si es tu primera vez, el Caballero o el Guerrero son los más sencillos: buena vida, buena armadura y un arma fiable. El Clérigo empieza con una maza muy buena y un milagro de curación. El Hechicero es divertido, pero más frágil al principio.", "Como regalo inicial, el *Life Ring* es una apuesta segura: más vida durante toda la partida."], "equipo": ["life-ring", "mace"]},
+    {"h": "Majula es tu casa", "p": ["Pronto llegarás a [[majula--the-far-fire]], un pueblo junto al mar. Ahí está la Guardiana esmeralda, que te sube de nivel a cambio de almas. Desde Majula salen casi todos los caminos del juego, y aquí irán llegando vendedores y herreros a medida que los encuentres.", "En Dark Souls II puedes viajar entre hogueras desde el principio. Si te pierdes, este mismo sitio te enseña [el menú de viaje](/es/) con todas las hogueras y cómo llegar a cada una."]},
+    {"h": "El Estus: busca fragmentos y polvo de hueso", "p": ["El frasco de Estus es tu curación principal y empieza con muy pocos tragos. Cada *Estus Flask Shard* que encuentres y le lleves a la Guardiana esmeralda añade un trago. Cada *Sublime Bone Dust* que eches al fuego de Majula hace que cada trago cure más. Son los objetos más importantes del juego: cuando veas uno, ve a por él.", "Al principio también llevarás muchas *Lifegem*, piedras que curan poco a poco. Úsalas para no gastar Estus entre combates."], "equipo": ["estus-flask-shard", "sublime-bone-dust"]},
+    {"h": "Morir te vuelve hueco (y no pasa nada)", "p": ["Cada vez que mueres pierdes un poco de vida máxima, hasta quedarte en la mitad. Es el estado hueco. Una *Human Effigy* te devuelve a la forma humana y recupera esa vida. El *Ring of Binding* hace que pierdas mucha menos: es de los primeros anillos que conviene buscar.", "Cuando mueres, también dejas tus almas donde caíste. Si vuelves a ese punto sin morir otra vez, las recuperas."], "equipo": ["human-effigy", "ring-of-binding"]},
+    {"h": "Sube la Adaptabilidad al principio", "p": ["Este es el consejo que más gente agradece. La Adaptabilidad sube la Agilidad, que hace que al rodar seas invulnerable durante más tiempo y que bebas el Estus más rápido. Con la Agilidad baja, rodar se siente torpe y te golpean aunque esquives a tiempo. Unos cuantos puntos al empezar cambian por completo cómo se juega."]},
+    {"h": "Cosas que el juego no te dice", "p": ["Los enemigos normales dejan de reaparecer tras matarlos muchas veces (unas doce). Si una zona se te atraganta, cada intento la deja un poco más vacía.", "Descansar en una hoguera repara tu equipo. Si tu arma pega poco de repente, mira su durabilidad.", "Llevar el arma a dos manos (mantén el botón de cambiar de mano) multiplica tu Fuerza por 1,5 a efectos de requisitos: puedes usar armas que a una mano no podrías.", "No ataques a los personajes que hablan contigo: muchos venden cosas o te ayudan más adelante.", "La *Bonfire Ascetic* hace más difícil la zona de esa hoguera. No la uses sin saber lo que haces."], "equipo": ["bonfire-ascetic"]},
+    {"h": "¿Por dónde empiezo?", "p": ["Desde Majula hay varios caminos y el juego no te dice cuál es el «bueno». El más pensado para empezar es el [[a:forest-of-fallen-giants]]. Si una zona te destroza nada más entrar, no es que seas malo: probablemente es de más adelante. Date la vuelta y prueba otro camino.", "Mejora tu arma en el herrero en vez de cambiar de arma cada dos por tres: un arma normal bien mejorada pega más que una «buena» sin mejorar. El herrero de Majula está cerrado al principio; la llave la vende una mercader en el Bosque."], "equipo": ["lenigrast"]}
+   ]
+  },
+  {
+   "slug": "mejores-armas-primera-partida-dark-souls-2",
+   "tipo": "guia",
+   "titulo": "Las mejores armas para tu primera partida en Dark Souls II",
+   "fecha": "2026-12-19",
+   "img": "wiki:heide-knight-sword",
+   "resumen": "Las armas que más facilitan la primera partida de Dark Souls II, dónde se consiguen y por qué son mejores que el resto: fáciles de manejar, con requisitos bajos y disponibles pronto.",
+   "intro": "En la primera partida, la mejor arma no es la que más pega en una tabla: es la que consigues pronto, puedes mejorar con titanita normal y manejas bien. Estas son las que más ayudan, ordenadas más o menos por cuándo te las encuentras.",
+   "secciones": [
+    {"h": "Para empezar (primeras horas)", "p": ["La *Mace* es probablemente la mejor arma del principio: pide muy poco, pega fuerte y el golpe contundente va bien contra casi todo. Si no empiezas de Clérigo, la vende el Herrero Lenigrast en Majula.", "La *Heide Knight Sword* tiene daño de rayo de serie y es rapidísima. En la versión original se puede conseguir en la primera zona; en todas las versiones la sueltan los caballeros de la Torre de la Llama de Heide.", "La *Fire Longsword* está en una cueva junto a [[forest-of-fallen-giants--cardinal-tower]]. Es una Longsword con fuego añadido: muy útil al principio."], "equipo": ["mace", "heide-knight-sword", "longsword"]},
+    {"h": "El salto a los mandobles", "p": ["La *Drangleic Sword* sale junto a toda la armadura de Drangleic y su escudo en el mismo cadáver, tras el primer jefe grande del Bosque. Es el gran premio de esa zona.", "La *Claymore* es de las armas más fiables de todo el juego: corta, apuñala y tiene buen alcance. La vende la Cabeza de Vengarl en la niebla de los Bosques sombríos."], "equipo": ["drangleic-sword", "claymore", "bastard-sword"]},
+    {"h": "Si prefieres Destreza", "p": ["El *Rapier* lo vende Lenigrast desde el principio y es muy rápido. La *Uchigatana* la vende McDuff en [[the-lost-bastille--mcduff-s-workshop]] cuando le das la Dull Ember; hace sangrar. La *Winged Spear* te deja atacar con el escudo levantado, ideal para jugar con calma."], "equipo": ["rapier", "uchigatana", "winged-spear"]},
+    {"h": "Para pegar muy fuerte", "p": ["Si vas a subir mucho la Fuerza, el *Large Club* de la Fortaleza perdida y la *Mastodon Greatsword* del Castillo de Drangleic son de lo que más daño hace. La *Red Iron Twinblade* del Santuario de Amana ataca sin parar."], "equipo": ["large-club", "mastodon-greatsword", "red-iron-twinblade"]},
+    {"h": "Y un escudo", "p": ["El *Large Leather Shield* pesa poco y para muy bien la magia y el fuego. El *Drangleic Shield* para el 100 % del daño físico y sale junto a la Drangleic Sword."], "equipo": ["large-leather-shield", "drangleic-shield"]},
+    {"h": "El consejo que vale más que cualquier arma", "p": ["Elige una y mejórala. Con titanita normal, la mayoría de estas armas llega a +10. Un arma +7 normal pega más que un arma «legendaria» a +0. Y si un arma te pide más Fuerza de la que tienes, llévala a dos manos: el juego cuenta tu Fuerza por 1,5."]}
+   ]
+  },
+  {
+   "slug": "ruta-build-fuerza-dark-souls-2",
+   "tipo": "ruta",
+   "titulo": "Build de Fuerza en Dark Souls II: qué subir y qué recoger",
+   "fecha": "2026-12-19",
+   "img": "wiki:drangleic-set",
+   "resumen": "Ruta para un personaje de Fuerza y armadura pesada en Dark Souls II: qué atributos subir, qué armas y armaduras recoger y en qué orden ir a buscarlas.",
+   "intro": "Es el estilo más sencillo para una primera partida: mucha vida, armadura pesada y golpes que tumban a los enemigos. No depende de hechizos ni de esquivar con precisión.",
+   "secciones": [
+    {"h": "Qué atributos subir", "p": ["Vigor (vida) hasta 20 o 30 pronto. Aguante hasta 20, para poder atacar y cubrirte sin cansarte. Unos puntos de Adaptabilidad al principio para rodar mejor. Después, Fuerza poco a poco hasta 40, y Vitalidad lo justo para llevar tu armadura sin ir lento."]},
+    {"h": "Ruta: qué ir recogiendo", "pasos": [
+     {"h": "majula--the-far-fire", "t": "Compra la llave del herrero a la mercader del Bosque y, en Majula, la *Mace* al Herrero Lenigrast si no empiezas con ella."},
+     {"h": "forest-of-fallen-giants--cardinal-tower", "t": "Recoge la *Fire Longsword* en la cueva de la salamandra, junto a esta hoguera."},
+     {"h": "forest-of-fallen-giants--the-place-unbeknownst", "t": "Tras vencer al jefe que te espera en lo alto del Bosque, baja por el agujero de la pasarela: *Drangleic Sword*, *Drangleic Shield* y la armadura de Drangleic. Te llevas también el *Ring of Blades*."},
+     {"h": "no-man-s-wharf--unseen-path-to-heide", "t": "Rompe la pared de la sala de las vasijas: dentro está el *Royal Soldier's Ring*, para llevar más peso."},
+     {"h": "the-lost-bastille--servants-quarters", "t": "Bajo esta hoguera, junto a un cofre, está el *Large Club*."},
+     {"h": "shaded-woods--ruined-fork-road", "t": "En la niebla de los Bosques sombríos, la Cabeza de Vengarl vende la *Claymore*."},
+     {"h": "drangleic-castle--king-s-gate", "t": "En la sala de las seis puertas, junto a esta hoguera, están la *Mastodon Greatsword* y la armadura de Faraam."}
+    ]},
+    {"h": "El equipo", "equipo": ["mace", "drangleic-sword", "claymore", "large-club", "mastodon-greatsword", "drangleic-shield", "drangleic-set", "royal-soldiers-ring", "ring-of-blades"]}
+   ]
+  },
+  {
+   "slug": "ruta-build-destreza-dark-souls-2",
+   "tipo": "ruta",
+   "titulo": "Build de Destreza en Dark Souls II: armas rápidas y sangrado",
+   "fecha": "2026-12-19",
+   "img": "wiki:uchigatana",
+   "resumen": "Ruta para un personaje de Destreza en Dark Souls II: estoques, katanas y lanzas, qué atributos subir y dónde está cada arma.",
+   "intro": "Un personaje de Destreza pega muchas veces y rápido, con armas que apuñalan o hacen sangrar. Pide jugar más con el movimiento que con el escudo.",
+   "secciones": [
+    {"h": "Qué atributos subir", "p": ["Vigor y Aguante a 20 pronto, Adaptabilidad hasta que rodar se sienta fluido, y luego Destreza hasta 40. Unos pocos puntos de Fuerza para cumplir los requisitos de cada arma."]},
+    {"h": "Ruta: qué ir recogiendo", "pasos": [
+     {"h": "majula--the-far-fire", "t": "Con la llave del herrero, compra a Lenigrast el *Rapier* o el *Estoc*."},
+     {"h": "the-lost-bastille--mcduff-s-workshop", "t": "Dale a McDuff la Dull Ember (está en la Fortaleza perdida). Te venderá la *Uchigatana* y la *Winged Spear*, y además podrás infundir armas con fuego, rayo o sangrado."},
+     {"h": "iron-keep--threshold-bridge", "t": "Los Caballeros de Alonne del Torreón de hierro sueltan la *Blacksteel Katana*, con escalado S en Destreza."},
+     {"h": "shaded-woods--shaded-ruins", "t": "Bajo esta hoguera está la *Black Knight Halberd*, con fuego añadido y mucho alcance."}
+    ]},
+    {"h": "El equipo", "equipo": ["rapier", "estoc", "uchigatana", "winged-spear", "blacksteel-katana", "black-knight-halberd", "royal-swordsman-set", "chloranthy-ring"]}
+   ]
+  },
+  {
+   "slug": "ruta-build-hechicero-dark-souls-2",
+   "tipo": "ruta",
+   "titulo": "Build de hechicero en Dark Souls II: hechicerías paso a paso",
+   "fecha": "2026-12-19",
+   "img": "wiki:carhillion",
+   "resumen": "Cómo hacer un hechicero en Dark Souls II: qué atributos subir, dónde están Carhillion y Straid, y qué hechicerías y bastones recoger en cada momento.",
+   "intro": "El hechicero ataca de lejos con magia. Es muy fuerte en la mayor parte del juego, pero frágil: no descuides la vida. Necesitas un bastón, Inteligencia y ranuras para memorizar hechizos (que da el atributo de Memoria).",
+   "secciones": [
+    {"h": "Qué atributos subir", "p": ["Inteligencia por encima de todo, hasta 40 y luego 50. Memoria para tener más ranuras de hechizo. Vigor a 20 para no morir de dos golpes. Carhillion no te habla si no tienes al menos 8 de Inteligencia."]},
+    {"h": "Ruta: qué ir recogiendo", "pasos": [
+     {"h": "no-man-s-wharf--unseen-path-to-heide", "t": "En una plataforma lateral del Muelle de nadie está Carhillion. Vende el *Sorcerer's Staff*, *Soul Arrow*, *Great Heavy Soul Arrow*, *Magic Weapon* y el *Clear Bluestone Ring*."},
+     {"h": "the-lost-bastille--straid-s-cell", "t": "Libera a Straid con una Fragrant Branch of Yore. Cambia almas de jefe por hechizos y armas."},
+     {"h": "belfry-luna--upper-ramparts", "t": "Tras las gárgolas del Campanario Luna hay un cofre con la *Southern Ritual Band*, que da más ranuras de hechizo."},
+     {"h": "huntsman-s-copse--undead-refuge", "t": "En una cabaña de la Arboleda del cazador hay un cadáver con *Soul Spear*, la lanza de magia que atraviesa enemigos (pide 40 de Inteligencia)."},
+     {"h": "dragon-shrine--shrine-entrance", "t": "Ya al final, el *Staff of Wisdom* está tras un mecanismo de Pharros cerca de esta hoguera. Con 50 de Inteligencia es el mejor bastón para hechicerías."}
+    ]},
+    {"h": "El equipo", "equipo": ["sorcerers-staff", "staff-of-wisdom", "soul-arrow", "great-heavy-soul-arrow", "soul-spear", "crystal-soul-spear", "magic-weapon", "clear-bluestone-ring", "southern-ritual-band"]}
+   ]
+  },
+  {
+   "slug": "ruta-build-milagros-dark-souls-2",
+   "tipo": "ruta",
+   "titulo": "Build de milagros en Dark Souls II: Fe, rayos y curación",
+   "fecha": "2026-12-19",
+   "img": "wiki:licia",
+   "resumen": "Cómo hacer un clérigo de Fe en Dark Souls II: dónde están Licia y la campana, qué milagros de ataque y curación recoger, y qué atributos subir.",
+   "intro": "Un personaje de Fe combina un arma cuerpo a cuerpo con milagros: curas, lanzas de rayo y encantamientos. Es un estilo muy cómodo para jugar con calma, sobre todo si empiezas como Clérigo.",
+   "secciones": [
+    {"h": "Qué atributos subir", "p": ["Fe hasta 22 para la *Lightning Spear*, luego hasta 36 para *Sunlight Blade*. Memoria para las ranuras. Vigor y Aguante a 20, y Fuerza para tu arma (la *Mace* es la compañera perfecta)."]},
+    {"h": "Ruta: qué ir recogiendo", "pasos": [
+     {"h": "majula--the-far-fire", "t": "En los acantilados de Majula, bajando hacia la zona del tutorial, un hueco en las rocas tiene la *Cleric's Sacred Chime*."},
+     {"h": "heide-s-tower-of-flame--tower-of-flame", "t": "Licia de Lindelt vende *Heal* y la *Lightning Spear* (al principio solo una copia)."},
+     {"h": "huntsman-s-copse--undead-refuge", "t": "Felkin el Proscrito vende la *Archdrake Chime*, que vale para milagros y maleficios. Pide 8 de Fe y 8 de Inteligencia para hablarte."},
+     {"h": "grave-of-saints--harval-s-resting-place", "t": "Bajo el gran puente de madera de la Sepultura de santos está *Great Heal*."},
+     {"h": "shrine-of-amana--crumbled-ruins", "t": "Entre la segunda y la tercera hoguera del Santuario de Amana, en un cofre, está *Sunlight Blade*."}
+    ]},
+    {"h": "El equipo", "equipo": ["clerics-sacred-chime", "archdrake-chime", "heal", "great-heal", "lightning-spear", "sunlight-blade", "mace"]}
+   ]
+  },
+  {
+   "slug": "ruta-build-piromante-dark-souls-2",
+   "tipo": "ruta",
+   "titulo": "Build de piromante en Dark Souls II: fuego para cualquiera",
+   "fecha": "2026-12-19",
+   "img": "wiki:rosabeth",
+   "resumen": "Cómo jugar con piromancias en Dark Souls II: dónde está la llama, qué piromancias recoger y por qué encajan con cualquier personaje.",
+   "intro": "Las piromancias son el comodín de Dark Souls II. La llama no pide atributos y su daño sube al mejorarla, así que cualquier personaje puede llevarla como apoyo. Para un piromante puro, pide sobre todo Memoria para las ranuras.",
+   "secciones": [
+    {"h": "Qué atributos subir", "p": ["Memoria para tener ranuras de hechizo, Vigor y Aguante a 20. Lo demás según el arma que lleves de apoyo. Lo importante es mejorar la *Pyromancy Flame* con Rosabeth en cuanto puedas."]},
+    {"h": "Ruta: qué ir recogiendo", "pasos": [
+     {"h": "no-man-s-wharf--unseen-path-to-heide", "t": "Tras el jefe del Muelle de nadie, sube la escalera sin activar el barco: en un cofre metálico están la *Pyromancy Flame* y *Fireball*."},
+     {"h": "majula--the-far-fire", "t": "Rosabeth de Melfia está petrificada en Majula, ante el camino a los Bosques sombríos. Despetrifícala con una Fragrant Branch of Yore: vende *Fire Orb*, *Combustion* y mejora la llama."},
+     {"h": "huntsman-s-copse--undead-lockaway", "t": "En la Arboleda del cazador hay un cadáver con *Combustion*, una llamarada que pega muchísimo de cerca."},
+     {"h": "drangleic-castle--king-s-gate", "t": "A la derecha de la entrada del Castillo de Drangleic, un cofre tiene *Great Combustion*."},
+     {"h": "the-lost-bastille--straid-s-cell", "t": "Straid vende *Flame Swathe*, que hace estallar fuego sobre el enemigo a media distancia."}
+    ]},
+    {"h": "El equipo", "equipo": ["pyromancy-flame", "fireball", "fire-orb", "combustion", "great-combustion", "flame-swathe", "warmth"]}
+   ]
+  },
+  {
+   "slug": "mejores-armaduras-y-anillos-dark-souls-2",
+   "tipo": "guia",
+   "titulo": "Las mejores armaduras y anillos para tu primera partida de DS2",
+   "fecha": "2026-12-19",
+   "img": "wiki:elite-knight-set",
+   "resumen": "Qué armaduras y anillos de Dark Souls II merecen la pena en la primera partida, dónde se consiguen y cómo elegir según el peso que puedes llevar.",
+   "intro": "La armadura importa menos que poder moverte bien. Si llevas demasiado peso, ruedas lento y te golpean. La regla: no pases del 70 % de tu carga máxima. Dentro de eso, busca la armadura que más proteja.",
+   "secciones": [
+    {"h": "Armaduras", "p": ["La de Drangleic sale muy pronto y protege mucho. La de caballero de élite se compra a Maughlin en Majula y es la más equilibrada. Si vas ligero, la de Alva. Y si quieres ser una muralla y te sobra Vitalidad, la de Havel."], "equipo": ["drangleic-set", "elite-knight-set", "alva-set", "faraam-set", "havels-set", "royal-swordsman-set"]},
+    {"h": "Anillos para todos", "p": ["El *Ring of Binding* casi anula el castigo de estar hueco. El *Chloranthy Ring* recupera antes el aguante. El *Life Ring* da vida. Y el *Royal Soldier's Ring* te deja llevar más peso sin ir lento."], "equipo": ["ring-of-binding", "chloranthy-ring", "life-ring", "royal-soldiers-ring"]},
+    {"h": "Anillos según tu estilo", "p": ["Para pegar más: *Ring of Blades* y *Stone Ring*. Para magia: *Clear Bluestone Ring* y *Southern Ritual Band*. Para no perder nada al morir: el *Ring of Life Protection*, que se repara en el herrero."], "equipo": ["ring-of-blades", "stone-ring", "third-dragon-ring", "ring-of-life-protection", "clear-bluestone-ring", "southern-ritual-band"]}
+   ]
+  },
+  {
+   "slug": "reto-no-hit-dark-souls-2",
+   "tipo": "reto",
+   "titulo": "El reto no-hit: pasarse Dark Souls II sin recibir un golpe",
+   "fecha": "2026-12-19",
+   "img": "hoguera:shrine-of-amana--tower-of-prayer",
+   "resumen": "Qué es un no-hit run, quién lo ha conseguido en Dark Souls II y cómo empezar a practicarlo tú, jefe a jefe.",
+   "intro": "Un no-hit run es terminar el juego sin que te toque ni un solo golpe. Si te dan una vez, se empieza de cero. Suena imposible, pero hay jugadores que lo han hecho, y no solo en Dark Souls II.",
+   "credito": [
+    {"nombre": "The Happy Hob", "url": "https://www.twitch.tv/the_happy_hob", "que": "En marzo de 2018 terminó la trilogía Dark Souls seguida, Dark Souls II incluido, sin recibir un golpe y sin magia. Le costó un año: en el intento anterior cayó contra el último jefe del último juego.", "fuente": "https://www.pcgamer.com/dark-souls-streamer-beats-the-entire-series-without-taking-a-single-hit", "fuenteNombre": "PC Gamer"},
+    {"nombre": "dinossindgeil", "url": "https://www.twitch.tv/dinossindgeil", "que": "En febrero de 2025 completó siete juegos de FromSoftware seguidos a nivel 1 y sin recibir golpes, Dark Souls II entre ellos.", "fuente": "https://pcgamer.com/games/dark-souls/streamer-achieves-git-gud-godhood-by-beating-all-mainline-souls-games-at-level-1-back-to-back-without-getting-hit-then-explodes-into-tears-of-relief", "fuenteNombre": "PC Gamer"}
+   ],
+   "secciones": [
+    {"h": "Las reglas", "p": ["No hay un reglamento oficial, pero casi todos siguen lo mismo: no recibir daño de ningún enemigo ni jefe. Bloquear con el escudo también cuenta como golpe. El daño por caída suele permitirse. Cada jugador anuncia sus reglas antes de empezar, y lo graba todo en directo."]},
+    {"h": "Por qué Dark Souls II es especialmente difícil", "p": ["Tiene muchos jefes con enemigos de acompañamiento y zonas llenas de arqueros y magos lejanos. El [[a:shrine-of-amana]], con sus hechiceras que disparan desde el agua, es famoso por arruinar intentos. Además, rodar depende de la Agilidad: con poca Adaptabilidad, las esquivas tienen menos margen."]},
+    {"h": "Cómo empezar tú", "p": ["Nadie empieza con el juego entero. Elige un jefe que ya domines y véncelo sin que te toque. Después, una zona completa. Luego, dos jefes seguidos. Graba tus intentos y fíjate en qué ataque te pilla siempre: casi siempre es uno solo.", "Sube la Adaptabilidad, usa un arma rápida y fiable y aprende a no atacar de más: la mayoría de golpes llegan por avaricia."]}
+   ]
+  },
+  {
+   "slug": "reto-nivel-1-dark-souls-2",
+   "tipo": "reto",
+   "titulo": "Reto a nivel 1 en Dark Souls II: cómo pasárselo sin subir",
+   "fecha": "2026-12-19",
+   "img": "wiki:guardiana-esmeralda",
+   "resumen": "En qué consiste el reto de nivel 1 (SL1) en Dark Souls II, qué clase elegir y qué cosas sí te ayudan aunque no subas de nivel.",
+   "intro": "El reto de nivel 1, o SL1, consiste en terminar el juego sin subir nunca de nivel. Nunca hablas con la Guardiana esmeralda para gastar almas. Todo depende de tu habilidad y de las mejoras que no son niveles.",
+   "credito": [
+    {"nombre": "dinossindgeil", "url": "https://www.twitch.tv/dinossindgeil", "que": "Llevó el reto al extremo: siete juegos seguidos a nivel 1 y, además, sin recibir golpes (febrero de 2025).", "fuente": "https://pcgamer.com/games/dark-souls/streamer-achieves-git-gud-godhood-by-beating-all-mainline-souls-games-at-level-1-back-to-back-without-getting-hit-then-explodes-into-tears-of-relief", "fuenteNombre": "PC Gamer"}
+   ],
+   "secciones": [
+    {"h": "Qué sí puedes mejorar", "p": ["Aunque no subas de nivel, sí puedes mejorar tu arma con titanita, aumentar los tragos de Estus con los *Estus Flask Shard* y su curación con el *Sublime Bone Dust*. Los anillos son tus mejores amigos: el *Life Ring*, el *Chloranthy Ring* o el *Third Dragon Ring* compensan parte de lo que no subes."], "equipo": ["estus-flask-shard", "sublime-bone-dust", "life-ring", "chloranthy-ring", "third-dragon-ring"]},
+    {"h": "Qué clase elegir", "p": ["La que empiece con un arma que puedas mejorar y llevar a dos manos. Recuerda que a dos manos tu Fuerza cuenta por 1,5: una *Mace* o una *Longsword* bien mejoradas te llevan muy lejos. Las piromancias también son muy útiles, porque la llama no pide atributos."], "equipo": ["mace", "longsword", "pyromancy-flame"]},
+    {"h": "Consejos", "p": ["Tendrás poca vida y poco aguante: invoca ayuda cuando el reto te lo permita, usa objetos arrojadizos y no tengas miedo de huir de los enemigos que no hace falta matar. La comunidad de r/onebros comparte rutas y consejos para este reto."]}
+   ]
+  }
+ ]
+}
