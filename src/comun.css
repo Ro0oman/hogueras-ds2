@@ -13,10 +13,10 @@
 }
 dialog.sd{width:min(560px,calc(100vw - 24px));max-width:none;margin:12px auto auto;padding:14px;color:#ece7dc;background:#141619;border:1px solid #8f7a4c;box-shadow:0 20px 60px #000;font:400 18px/1.4 "EB Garamond",Georgia,serif}
 dialog.sd::backdrop{background:rgba(5,4,3,.78)}
-.sd form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.sd form.qs{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .sd input{width:100%;min-height:46px;font:inherit;font-size:18px;color:#ece7dc;background:#0b0c0d;border:1px solid #5b5d60;padding:6px 12px}.sd input:focus{outline:0;border-color:#c9a55a}
 .sd .sdx{min-width:46px;font:inherit;color:#d9d2c0;background:#1d1e20;border:1px solid #5b5d60;cursor:pointer}
-.sd .qr{grid-column:1/-1;max-height:62dvh;overflow:auto}
+.sd .qr{position:static;grid-column:1/-1;max-height:min(640px,calc(var(--vis,100dvh) - 128px));overflow:auto;overscroll-behavior:contain;background:none;border:0;box-shadow:none}
 .sd .qr a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;min-height:52px;padding:4px 6px;color:#ece7dc;text-decoration:none;line-height:1.2;border-bottom:1px solid #26282b}
 .sd .qr a:hover,.sd .qr a.on{background:rgba(201,165,90,.15);color:#f0d38c}.sd .qr img,.sd .qr i{width:44px;height:44px;object-fit:cover;object-position:top;background:#0c0d0e;display:block}
 .sd .qr small{display:block;font-size:14px;color:#a59f92}.sd .qr p{margin:0;padding:12px 6px;color:#a59f92}

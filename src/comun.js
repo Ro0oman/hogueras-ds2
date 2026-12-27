@@ -3,6 +3,8 @@
  const $=id=>document.getElementById(id),lang=document.documentElement.lang,G=document.body.dataset.g;
  const sd=$('sd');
  const abrir=()=>{if(!sd||sd.open)return;sd.showModal();sd.querySelector('input').focus();try{window.umami?.track('search-open')}catch{}};
+ /* alto realmente visible: con el teclado del móvil abierto, la lista de resultados no queda debajo */
+ const vv=window.visualViewport,alto=()=>sd.style.setProperty('--vis',Math.round(vv.height)+'px');if(sd&&vv){alto();vv.addEventListener('resize',alto)}
  document.addEventListener('click',e=>{
   if(e.target.closest('[data-buscar]')){e.preventDefault();abrir()}
   else if(e.target===sd||e.target.closest('.sdx'))sd.close();
