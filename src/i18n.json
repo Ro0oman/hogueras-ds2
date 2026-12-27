@@ -335,7 +335,28 @@
     "¿Por qué me golpean aunque ruede a tiempo?",
     "Porque la invulnerabilidad al rodar depende de la Agilidad, y al empezar es muy baja. Sube algo de Adaptabilidad: <a href=\"/es/blog/adaptabilidad-agilidad-dark-souls-2/\">calcula cuánta necesitas</a>."
    ]
-  ]
+  ],
+  "nSteps": "pasos",
+  "about": "Sobre {x}",
+  "whoIs": "¿Quién es {x}?",
+  "seeMore": "Ver {n} más",
+  "noReq": "sin requisitos",
+  "reqNone": "ninguno",
+  "kReq": "Requisitos",
+  "kWhere": [
+   "Dónde",
+   "Ubicación",
+   "Ubicación inicial"
+  ],
+  "dateLoc": "es-ES",
+  "crumb": "Ruta",
+  "bonfireW": "Hoguera",
+  "wikiPageTitle": "{e} · {c} de Dark Souls II",
+  "lAdp": "Adaptabilidad",
+  "lAtn": "Aprendizaje",
+  "lNiv": "Tu nivel",
+  "lObj": "Quiero llegar al",
+  "lAlm": "Almas que llevo"
  },
  "en": {
   "locale": "en_US",
@@ -431,7 +452,7 @@
   "searchRes": "Results",
   "intensity": "Intensity",
   "blogBack": "Travel menu",
-  "searchPh": "Search boss, bonfire, area…",
+  "searchPh": "Search character, boss, item, bonfire…",
   "searchNone": "Nothing by that name yet.",
   "blogFoot": "Non-profit fan project. Dark Souls II belongs to FromSoftware and Bandai Namco. Data checked against the Fextralife wiki.",
   "routeTitle": "Dark Souls II area order: full route with every bonfire",
@@ -523,7 +544,8 @@
   "landPics": [
    "forest-of-fallen-giants",
    "w:caballero-de-humo",
-   "majula"
+   "majula",
+   "w:lucatiel"
   ],
   "landCards": [
    [
@@ -537,6 +559,10 @@
    [
     "My playthrough",
     "Your checklist: what comes next and what you are missing."
+   ],
+   [
+    "Quests and DLC",
+    "Lucatiel, Benhart and the three crowns, step by step."
    ]
   ],
   "faq": [
@@ -558,8 +584,137 @@
    ],
    [
     "How do I start the DLCs?",
-    "The first one from the primal bonfire after the Rotten; the second from the one after the Old Iron King; the third from the Shrine of Winter."
+    "The first one from the primal bonfire after the Rotten; the second from the one after the Old Iron King; the third from the Shrine of Winter. There is <a href=\"/en/quests/#dlc\">a guide to each one</a>."
+   ],
+   [
+    "Why do I get hit even when I roll in time?",
+    "Because roll invincibility depends on Agility, which starts very low. Level some Adaptability: <a href=\"/en/blog/dark-souls-2-adaptability-agility-calculator/\">work out how much you need</a>."
    ]
+  ],
+  "nSteps": "steps",
+  "about": "About {x}",
+  "whoIs": "Who is {x}?",
+  "seeMore": "See {n} more",
+  "noReq": "no requirements",
+  "reqNone": "no requirements",
+  "kReq": "Requirements",
+  "kWhere": [
+   "Where",
+   "Location",
+   "Starting location"
+  ],
+  "dateLoc": "en-GB",
+  "crumb": "Breadcrumb",
+  "bonfireW": "Bonfire",
+  "wikiPageTitle": "{e} – Dark Souls II {c}",
+  "lAdp": "Adaptability",
+  "lAtn": "Attunement",
+  "lNiv": "Your level",
+  "lObj": "Target level",
+  "lAlm": "Souls I have",
+  "wikiLink": "Wiki",
+  "bgLink": "Guides",
+  "blogTitle": "Dark Souls II quests: step-by-step guides by bonfire",
+  "blogDesc": "Guides to every major Dark Souls II NPC questline: where to find each character, which bonfire to use at each step, what you get and how not to fail it.",
+  "blogKick": "Bonfires of Drangleic · Quests",
+  "blogH1": "Dark Souls II quests",
+  "blogLead": "Dark Souls II NPC questlines step by step, with the bonfire you need at every moment. What you get, how they can fail and what changes in Scholar of the First Sin.",
+  "blogQuest": "NPC questline",
+  "blogShot": "Portrait from the Fextralife wiki.",
+  "blogSteps": "Step by step",
+  "blogRewards": "Rewards",
+  "blogFail": "How it can fail",
+  "blogVersions": "Original version and Scholar of the First Sin",
+  "blogSource": "Guide based on the Dark Souls II wiki by",
+  "blogSummary": "At a glance",
+  "blogStart": "Starts at",
+  "blogDiff": "Difficulty",
+  "blogZones": "Areas",
+  "blogBonfires": "Bonfires in this quest",
+  "blogRelated": "More quests",
+  "wikiTitle": "Dark Souls II wiki: characters, bosses and items",
+  "wikiDesc": "Who is who in Dark Souls II: characters, bosses, keys, rings, weapons and spells from the quests and bonfires, with where to find each one.",
+  "wikiKick": "Bonfires of Drangleic · Wiki",
+  "wikiH1": "Dark Souls II wiki",
+  "wikiLead": "Short entries on the characters, bosses and items that appear in the quests and at the bonfires. Each one says what it is, where it is and which quests and bonfires mention it.",
+  "wikiSeen": "Appears in",
+  "wikiQuests": "Quests",
+  "wikiBonfires": "Bonfires",
+  "wikiFull": "Full entry on Fextralife",
+  "wikiSource": "Summary based on the Fextralife wiki; image from",
+  "wikiInQuest": "Who is who in this quest",
+  "wikiNameEn": "English name",
+  "wikiCat": "Type",
+  "wikiSearch": "Search the wiki…",
+  "wikiCats": {
+   "npc": "Characters",
+   "jefe": "Bosses",
+   "arma": "Weapons",
+   "escudo": "Shields",
+   "catalizador": "Catalysts",
+   "equipo": "Armour",
+   "anillo": "Rings",
+   "hechiceria": "Sorceries",
+   "milagro": "Miracles",
+   "piromancia": "Pyromancies",
+   "maleficio": "Hexes",
+   "llave": "Keys",
+   "objeto": "Items",
+   "gesto": "Gestures",
+   "alianza": "Covenants",
+   "lugar": "Places"
+  },
+  "wikiCat1": {
+   "npc": "Character",
+   "jefe": "Boss",
+   "arma": "Weapon",
+   "escudo": "Shield",
+   "catalizador": "Catalyst",
+   "equipo": "Armour",
+   "anillo": "Ring",
+   "hechiceria": "Sorcery",
+   "milagro": "Miracle",
+   "piromancia": "Pyromancy",
+   "maleficio": "Hex",
+   "llave": "Key",
+   "objeto": "Item",
+   "gesto": "Gesture",
+   "alianza": "Covenant",
+   "lugar": "Place"
+  },
+  "dlcH2": "The DLCs: the Lost Crowns",
+  "dlcLead": "The three Dark Souls II crowns, step by step: how to get in, the order to visit their bonfires and where the bosses are.",
+  "questsH2": "NPC questlines",
+  "dlcKick": "DLC guide",
+  "dlcFail": "Common mistakes",
+  "bgTitle": "Dark Souls II guides: beginner tips, builds and challenges",
+  "bgDesc": "Dark Souls II guides: how to start without spoilers, the best early weapons and armour, routes for each playstyle and challenges such as the no-hit run.",
+  "bgKick": "Bonfires of Drangleic · Guides",
+  "bgH1": "Dark Souls II guides",
+  "bgLead": "Guides to get started without spoilers, which gear to look for depending on how you want to play, and community challenges with the people who beat them.",
+  "bgTipos": {
+   "guia": "Getting started",
+   "ruta": "Routes by playstyle",
+   "reto": "Challenges"
+  },
+  "bgTipo1": {
+   "guia": "Guide",
+   "ruta": "Playstyle route",
+   "reto": "Challenge"
+  },
+  "bgNoSpoil": "No spoilers",
+  "bgCredit": "Who has done it",
+  "bgSource": "Gear locations and requirements based on the wiki by",
+  "toc": "In this guide",
+  "bgMore": "Keep reading",
+  "bossHow": "How to beat it",
+  "bossInList": "See it in the boss list",
+  "landGuides": "Guides for your playthrough",
+  "landPosts": [
+   "guia-novato-dark-souls-2-sin-spoilers",
+   "adaptabilidad-agilidad-dark-souls-2",
+   "fragmentos-estus-polvo-hueso-dark-souls-2",
+   "almas-de-gigante-vendrick-dark-souls-2"
   ]
  }
 }

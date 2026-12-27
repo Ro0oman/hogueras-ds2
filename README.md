@@ -41,6 +41,12 @@ Un vídeo completo por idioma, con el segundo exacto de cada hoguera, en `src/vi
 - `src/sw.js` permite usarla sin conexión: páginas, primero la red; imágenes, CSS y JS, primero la copia. nginx sirve `/sw.js` sin caché.
 - La música no arranca sola en pantallas táctiles, y si la paras se recuerda.
 
+## Inglés
+Todo existe en español y en inglés, con su `hreflang`. Los textos de `misiones.json`, `blog.json` y `wiki.json` se escriben en español y su traducción va en `src/en.json` (texto en español → texto en inglés, y `slugs` con la URL inglesa de cada guía). Si añades o cambias un texto y falta su traducción, el build se para y dice cuál. Los enlaces dentro de los textos se escriben siempre con la ruta en español: el build los adapta.
+
+## Buscadores
+Tras un despliegue con páginas nuevas, `node scripts/indexnow.mjs` avisa a Bing y a los demás buscadores con IndexNow. Google las recoge del sitemap. El inglés es la versión `x-default`.
+
 ## Blog
 Cada sección de `src/blog.json` admite, además de `p`, `pasos` y `equipo`: `lista` (viñetas), `tabla` (`cab` y `filas`) y `widget: "agilidad"` (calculadora, `src/agilidad.js`). En los textos, `**x**` es negrita. Con más de tres secciones sale un índice, y al final tres guías relacionadas. `/es/blog/rss.xml` se genera solo.
 

@@ -2761,7 +2761,8 @@
    "id": "mace",
    "cat": "arma",
    "es": "Mace",
-   "en": "Maza",
+   "en": "Mace",
+   "nombre_es": "Maza",
    "alias": [
     "Mace"
    ],
@@ -2790,7 +2791,8 @@
    "id": "longsword",
    "cat": "arma",
    "es": "Longsword",
-   "en": "Espada larga",
+   "en": "Longsword",
+   "nombre_es": "Espada larga",
    "alias": [
     "Longsword",
     "Fire Longsword"
@@ -2820,7 +2822,8 @@
    "id": "broadsword",
    "cat": "arma",
    "es": "Broadsword",
-   "en": "Espada ancha",
+   "en": "Broadsword",
+   "nombre_es": "Espada ancha",
    "alias": [
     "Broadsword"
    ],
@@ -2849,7 +2852,8 @@
    "id": "heide-knight-sword",
    "cat": "arma",
    "es": "Heide Knight Sword",
-   "en": "Espada de caballero de Heide",
+   "en": "Heide Knight Sword",
+   "nombre_es": "Espada de caballero de Heide",
    "alias": [
     "Heide Knight Sword",
     "Espada de caballero de Heide"
@@ -2879,7 +2883,8 @@
    "id": "bastard-sword",
    "cat": "arma",
    "es": "Bastard Sword",
-   "en": "Espada bastarda",
+   "en": "Bastard Sword",
+   "nombre_es": "Espada bastarda",
    "alias": [
     "Bastard Sword",
     "Espada bastarda"
@@ -2938,7 +2943,8 @@
    "id": "drangleic-sword",
    "cat": "arma",
    "es": "Drangleic Sword",
-   "en": "Espada de Drangleic",
+   "en": "Drangleic Sword",
+   "nombre_es": "Espada de Drangleic",
    "alias": [
     "Drangleic Sword",
     "Espada de Drangleic"
@@ -2997,7 +3003,8 @@
    "id": "large-club",
    "cat": "arma",
    "es": "Large Club",
-   "en": "Garrote grande",
+   "en": "Large Club",
+   "nombre_es": "Garrote grande",
    "alias": [
     "Large Club"
    ],
@@ -3026,7 +3033,8 @@
    "id": "mastodon-greatsword",
    "cat": "arma",
    "es": "Mastodon Greatsword",
-   "en": "Mandoble mastodonte",
+   "en": "Mastodon Greatsword",
+   "nombre_es": "Mandoble mastodonte",
    "alias": [
     "Mastodon Greatsword",
     "Mandoble mastodonte"
@@ -3056,7 +3064,8 @@
    "id": "lost-sinners-sword",
    "cat": "arma",
    "es": "Lost Sinner's Sword",
-   "en": "Espada de la Pecadora perdida",
+   "en": "Lost Sinner's Sword",
+   "nombre_es": "Espada de la Pecadora perdida",
    "alias": [
     "Lost Sinner's Sword",
     "Espada de la Pecadora perdida"
@@ -3082,7 +3091,8 @@
    "id": "red-iron-twinblade",
    "cat": "arma",
    "es": "Red Iron Twinblade",
-   "en": "Doble hoja de hierro rojo",
+   "en": "Red Iron Twinblade",
+   "nombre_es": "Doble hoja de hierro rojo",
    "alias": [
     "Red Iron Twinblade",
     "Doble hoja de hierro rojo"
@@ -3141,7 +3151,8 @@
    "id": "blacksteel-katana",
    "cat": "arma",
    "es": "Blacksteel Katana",
-   "en": "Katana de acero negro",
+   "en": "Blacksteel Katana",
+   "nombre_es": "Katana de acero negro",
    "alias": [
     "Blacksteel Katana",
     "Katana de acero negro"
@@ -3171,7 +3182,8 @@
    "id": "rapier",
    "cat": "arma",
    "es": "Rapier",
-   "en": "Estoque",
+   "en": "Rapier",
+   "nombre_es": "Estoque",
    "alias": [
     "Rapier"
    ],
@@ -3225,7 +3237,8 @@
    "id": "winged-spear",
    "cat": "arma",
    "es": "Winged Spear",
-   "en": "Lanza alada",
+   "en": "Winged Spear",
+   "nombre_es": "Lanza alada",
    "alias": [
     "Winged Spear"
    ],
@@ -3254,7 +3267,8 @@
    "id": "black-knight-halberd",
    "cat": "arma",
    "es": "Black Knight Halberd",
-   "en": "Alabarda de caballero negro",
+   "en": "Black Knight Halberd",
+   "nombre_es": "Alabarda de caballero negro",
    "alias": [
     "Black Knight Halberd",
     "Alabarda de caballero negro"
@@ -3280,7 +3294,8 @@
    "id": "drangleic-shield",
    "cat": "escudo",
    "es": "Drangleic Shield",
-   "en": "Escudo de Drangleic",
+   "en": "Drangleic Shield",
+   "nombre_es": "Escudo de Drangleic",
    "alias": [
     "Drangleic Shield",
     "Escudo de Drangleic"
@@ -3302,7 +3317,8 @@
    "id": "large-leather-shield",
    "cat": "escudo",
    "es": "Large Leather Shield",
-   "en": "Escudo de cuero grande",
+   "en": "Large Leather Shield",
+   "nombre_es": "Escudo de cuero grande",
    "alias": [
     "Large Leather Shield",
     "Escudo de cuero grande"
@@ -3324,7 +3340,8 @@
    "id": "tower-shield",
    "cat": "escudo",
    "es": "Tower Shield",
-   "en": "Escudo torre",
+   "en": "Tower Shield",
+   "nombre_es": "Escudo torre",
    "alias": [
     "Tower Shield"
    ],
@@ -3345,7 +3362,8 @@
    "id": "sorcerers-staff",
    "cat": "catalizador",
    "es": "Sorcerer's Staff",
-   "en": "Bastón de hechicero",
+   "en": "Sorcerer's Staff",
+   "nombre_es": "Bastón de hechicero",
    "alias": [
     "Sorcerer's Staff",
     "Bastón de hechicero"
@@ -3367,7 +3385,8 @@
    "id": "staff-of-wisdom",
    "cat": "catalizador",
    "es": "Staff of Wisdom",
-   "en": "Bastón de la sabiduría",
+   "en": "Staff of Wisdom",
+   "nombre_es": "Bastón de la sabiduría",
    "alias": [
     "Staff of Wisdom",
     "Bastón de la sabiduría"
@@ -3389,7 +3408,8 @@
    "id": "clerics-sacred-chime",
    "cat": "catalizador",
    "es": "Cleric's Sacred Chime",
-   "en": "Campana sagrada de clérigo",
+   "en": "Cleric's Sacred Chime",
+   "nombre_es": "Campana sagrada de clérigo",
    "alias": [
     "Cleric's Sacred Chime",
     "Campana sagrada de clérigo"
@@ -3411,7 +3431,8 @@
    "id": "archdrake-chime",
    "cat": "catalizador",
    "es": "Archdrake Chime",
-   "en": "Campana del archidragón",
+   "en": "Archdrake Chime",
+   "nombre_es": "Campana del archidragón",
    "alias": [
     "Archdrake Chime",
     "Campana del archidragón"
@@ -3433,7 +3454,8 @@
    "id": "pyromancy-flame",
    "cat": "catalizador",
    "es": "Pyromancy Flame",
-   "en": "Llama de piromancia",
+   "en": "Pyromancy Flame",
+   "nombre_es": "Llama de piromancia",
    "alias": [
     "Pyromancy Flame",
     "Llama de piromancia"
@@ -3455,7 +3477,8 @@
    "id": "soul-arrow",
    "cat": "hechiceria",
    "es": "Soul Arrow",
-   "en": "Flecha de alma",
+   "en": "Soul Arrow",
+   "nombre_es": "Flecha de alma",
    "alias": [
     "Soul Arrow"
    ],
@@ -3476,7 +3499,8 @@
    "id": "great-heavy-soul-arrow",
    "cat": "hechiceria",
    "es": "Great Heavy Soul Arrow",
-   "en": "Gran flecha de alma pesada",
+   "en": "Great Heavy Soul Arrow",
+   "nombre_es": "Gran flecha de alma pesada",
    "alias": [
     "Great Heavy Soul Arrow",
     "Gran flecha de alma pesada"
@@ -3498,7 +3522,8 @@
    "id": "soul-spear",
    "cat": "hechiceria",
    "es": "Soul Spear",
-   "en": "Lanza de alma",
+   "en": "Soul Spear",
+   "nombre_es": "Lanza de alma",
    "alias": [
     "Soul Spear"
    ],
@@ -3519,7 +3544,8 @@
    "id": "crystal-soul-spear",
    "cat": "hechiceria",
    "es": "Crystal Soul Spear",
-   "en": "Lanza de alma cristalina",
+   "en": "Crystal Soul Spear",
+   "nombre_es": "Lanza de alma cristalina",
    "alias": [
     "Crystal Soul Spear",
     "Lanza de alma cristalina"
@@ -3541,7 +3567,8 @@
    "id": "magic-weapon",
    "cat": "hechiceria",
    "es": "Magic Weapon",
-   "en": "Arma mágica",
+   "en": "Magic Weapon",
+   "nombre_es": "Arma mágica",
    "alias": [
     "Magic Weapon"
    ],
@@ -3562,7 +3589,8 @@
    "id": "heal",
    "cat": "milagro",
    "es": "Heal",
-   "en": "Curación",
+   "en": "Heal",
+   "nombre_es": "Curación",
    "alias": [
     "Heal"
    ],
@@ -3583,7 +3611,8 @@
    "id": "great-heal",
    "cat": "milagro",
    "es": "Great Heal",
-   "en": "Gran curación",
+   "en": "Great Heal",
+   "nombre_es": "Gran curación",
    "alias": [
     "Great Heal"
    ],
@@ -3604,7 +3633,8 @@
    "id": "lightning-spear",
    "cat": "milagro",
    "es": "Lightning Spear",
-   "en": "Lanza de rayo",
+   "en": "Lightning Spear",
+   "nombre_es": "Lanza de rayo",
    "alias": [
     "Lightning Spear"
    ],
@@ -3625,7 +3655,8 @@
    "id": "sunlight-blade",
    "cat": "milagro",
    "es": "Sunlight Blade",
-   "en": "Hoja de luz solar",
+   "en": "Sunlight Blade",
+   "nombre_es": "Hoja de luz solar",
    "alias": [
     "Sunlight Blade"
    ],
@@ -3646,7 +3677,8 @@
    "id": "fireball",
    "cat": "piromancia",
    "es": "Fireball",
-   "en": "Bola de fuego",
+   "en": "Fireball",
+   "nombre_es": "Bola de fuego",
    "alias": [
     "Fireball"
    ],
@@ -3667,7 +3699,8 @@
    "id": "fire-orb",
    "cat": "piromancia",
    "es": "Fire Orb",
-   "en": "Orbe de fuego",
+   "en": "Fire Orb",
+   "nombre_es": "Orbe de fuego",
    "alias": [
     "Fire Orb"
    ],
@@ -3688,7 +3721,8 @@
    "id": "combustion",
    "cat": "piromancia",
    "es": "Combustion",
-   "en": "Combustión",
+   "en": "Combustion",
+   "nombre_es": "Combustión",
    "alias": [
     "Combustion"
    ],
@@ -3709,7 +3743,8 @@
    "id": "great-combustion",
    "cat": "piromancia",
    "es": "Great Combustion",
-   "en": "Gran combustión",
+   "en": "Great Combustion",
+   "nombre_es": "Gran combustión",
    "alias": [
     "Great Combustion"
    ],
@@ -3730,7 +3765,8 @@
    "id": "flame-swathe",
    "cat": "piromancia",
    "es": "Flame Swathe",
-   "en": "Barrido de llamas",
+   "en": "Flame Swathe",
+   "nombre_es": "Barrido de llamas",
    "alias": [
     "Flame Swathe",
     "Barrido de llamas"
@@ -3752,7 +3788,8 @@
    "id": "dark-orb",
    "cat": "maleficio",
    "es": "Dark Orb",
-   "en": "Orbe oscuro",
+   "en": "Dark Orb",
+   "nombre_es": "Orbe oscuro",
    "alias": [
     "Dark Orb"
    ],
@@ -3773,7 +3810,8 @@
    "id": "great-resonant-soul",
    "cat": "maleficio",
    "es": "Great Resonant Soul",
-   "en": "Gran alma resonante",
+   "en": "Great Resonant Soul",
+   "nombre_es": "Gran alma resonante",
    "alias": [
     "Great Resonant Soul",
     "Gran alma resonante"
@@ -3933,7 +3971,8 @@
    "id": "life-ring",
    "cat": "anillo",
    "es": "Life Ring",
-   "en": "Anillo de vida",
+   "en": "Life Ring",
+   "nombre_es": "Anillo de vida",
    "alias": [
     "Life Ring"
    ],
@@ -3950,7 +3989,8 @@
    "id": "chloranthy-ring",
    "cat": "anillo",
    "es": "Chloranthy Ring",
-   "en": "Anillo de cloranto",
+   "en": "Chloranthy Ring",
+   "nombre_es": "Anillo de cloranto",
    "alias": [
     "Chloranthy Ring",
     "Anillo de cloranto"
@@ -3968,7 +4008,8 @@
    "id": "royal-soldiers-ring",
    "cat": "anillo",
    "es": "Royal Soldier's Ring",
-   "en": "Anillo de soldado real",
+   "en": "Royal Soldier's Ring",
+   "nombre_es": "Anillo de soldado real",
    "alias": [
     "Royal Soldier's Ring",
     "Anillo de soldado real"
@@ -3986,7 +4027,8 @@
    "id": "ring-of-binding",
    "cat": "anillo",
    "es": "Ring of Binding",
-   "en": "Anillo de atadura",
+   "en": "Ring of Binding",
+   "nombre_es": "Anillo de atadura",
    "alias": [
     "Ring of Binding",
     "Anillo de atadura"
@@ -4004,7 +4046,8 @@
    "id": "ring-of-life-protection",
    "cat": "anillo",
    "es": "Ring of Life Protection",
-   "en": "Anillo de protección vital",
+   "en": "Ring of Life Protection",
+   "nombre_es": "Anillo de protección vital",
    "alias": [
     "Ring of Life Protection",
     "Anillo de protección vital"
@@ -4022,7 +4065,8 @@
    "id": "ring-of-blades",
    "cat": "anillo",
    "es": "Ring of Blades",
-   "en": "Anillo de las hojas",
+   "en": "Ring of Blades",
+   "nombre_es": "Anillo de las hojas",
    "alias": [
     "Ring of Blades",
     "Anillo de las hojas"
@@ -4040,7 +4084,8 @@
    "id": "stone-ring",
    "cat": "anillo",
    "es": "Stone Ring",
-   "en": "Anillo de piedra",
+   "en": "Stone Ring",
+   "nombre_es": "Anillo de piedra",
    "alias": [
     "Stone Ring"
    ],
@@ -4057,7 +4102,8 @@
    "id": "third-dragon-ring",
    "cat": "anillo",
    "es": "Third Dragon Ring",
-   "en": "Tercer anillo de dragón",
+   "en": "Third Dragon Ring",
+   "nombre_es": "Tercer anillo de dragón",
    "alias": [
     "Third Dragon Ring",
     "Tercer anillo de dragón"
@@ -4075,7 +4121,8 @@
    "id": "clear-bluestone-ring",
    "cat": "anillo",
    "es": "Clear Bluestone Ring",
-   "en": "Anillo de piedra azul clara",
+   "en": "Clear Bluestone Ring",
+   "nombre_es": "Anillo de piedra azul clara",
    "alias": [
     "Clear Bluestone Ring",
     "Anillo de piedra azul clara"
@@ -4093,7 +4140,8 @@
    "id": "southern-ritual-band",
    "cat": "anillo",
    "es": "Southern Ritual Band",
-   "en": "Banda ritual sureña",
+   "en": "Southern Ritual Band",
+   "nombre_es": "Banda ritual sureña",
    "alias": [
     "Southern Ritual Band",
     "Banda ritual sureña"
@@ -4111,7 +4159,8 @@
    "id": "flynns-ring",
    "cat": "anillo",
    "es": "Flynn's Ring",
-   "en": "Anillo de Flynn",
+   "en": "Flynn's Ring",
+   "nombre_es": "Anillo de Flynn",
    "alias": [
     "Flynn's Ring",
     "Anillo de Flynn"
