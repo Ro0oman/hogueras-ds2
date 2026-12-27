@@ -27,8 +27,16 @@ Con eso el build genera, en cada ficha, la cadena de hogueras desde el inicio, y
 En la ficha, «Marcar como encendida» (o E en el teclado, Y en el mando) guarda la hoguera en el navegador (`localStorage` `ds2-lit`). Con alguna marcada, el contador pasa a «encendidas/77», las áreas sin ninguna encendida se oscurecen como en el juego, y la ruta y el mapa muestran ✓ en las encendidas. «Reiniciar mi partida», en el menú superior, lo borra.
 
 ## Vídeos
-Un vídeo completo por idioma, con el segundo exacto de cada hoguera, en `src/videos.json` (`es` / `en`: `videos` = id → autor, `marks` = hoguera → `[idVídeo, segundo]`). La ficha carga el reproductor (youtube-nocookie) solo al pulsar y arranca en ese segundo; si un idioma aún no tiene vídeo para una hoguera, enseña el botón de búsqueda en YouTube. `scripts/gen-videos-es.mjs` saca los tiempos de los capítulos de la descripción del vídeo español.
+Un vídeo completo por idioma, con el segundo exacto de cada hoguera, en `src/videos.json` (`es` / `en`: `videos` = id → autor, `marks` = hoguera → `[idVídeo, segundo]`). La ficha carga el reproductor (youtube-nocookie) solo al pulsar y arranca en ese segundo; si un idioma no tiene vídeo para una hoguera, usa el del otro idioma y lo avisa; si no hay ninguno, enseña el botón de búsqueda en YouTube. `scripts/gen-videos-es.mjs` saca los tiempos de los capítulos de la descripción del vídeo español.
 `scripts/check-videos.mjs` se ejecuta en el Dockerfile antes de construir: si un vídeo fue borrado, es privado, ya no deja incrustarse o algún segundo supera su duración, el despliegue falla y se queda la versión anterior; si YouTube no responde solo avisa.
+
+## Ruta y jefes
+`src/paginas.mjs` (igual en las dos webs) genera, en cada idioma, `/es/ruta/` · `/en/route/` (todas las zonas y hogueras en orden) y `/es/jefes/` · `/en/bosses/` (todos los jefes, con filtros). Los jefes salen de `src/jefes.json`: orden, tipo (`m` obligatorio, `o` opcional, `a` uno de los dos), hoguera más cercana y consejo en ES y EN; la vida y las debilidades se leen de su ficha en `src/wiki.json`. El mismo archivo alimenta «Jefes cerca de aquí» en cada hoguera y «Cómo vencerlo» en cada ficha de jefe.
+
+`src/partida.js` guarda lo marcado en el navegador: hogueras en `ds2-lit` (la misma clave que el menú) y jefes en `ds2-boss`. «Guardar copia» y «Cargar copia» lo pasan a otro dispositivo con un archivo `.json`.
+
+## Blog
+Cada sección de `src/blog.json` admite, además de `p`, `pasos` y `equipo`: `lista` (viñetas), `tabla` (`cab` y `filas`) y `widget: "agilidad"` (calculadora, `src/agilidad.js`). En los textos, `**x**` es negrita. Con más de tres secciones sale un índice, y al final tres guías relacionadas. `/es/blog/rss.xml` se genera solo.
 
 ## Local
 ```

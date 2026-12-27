@@ -369,3 +369,9 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font
 #detail .quests li span{display:block;font-size:15px;color:#cfc7b3}
 #detail .quests .more{font-size:15px}
 .sites a.blogl{border-color:#8f7a4c;color:#f0d38c}
+
+/* «Reiniciar mi partida» solo se ve si hay algo que reiniciar */
+.ctl[hidden]{display:none!important}
+/* ventanas de anchura media: la barra superior no parte los textos */
+.ctl,.langs a{white-space:nowrap}
+@media(min-aspect-ratio:1/1) and (max-width:1180px){.top{gap:6px}.langs a,button.ctl,label.ctl{font-size:15px;padding:4px 9px;min-height:36px;letter-spacing:.02em}.vol{min-height:36px;padding:4px 9px}.vol input{width:70px}.sites{gap:6px;font-size:15px}.sites a{padding:4px 9px;min-height:34px}}

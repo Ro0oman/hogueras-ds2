@@ -4183,6 +4183,186 @@
      "te la da Saulden cuando has llevado a cuatro personajes a Majula"
     ]
    ]
+  },
+  {
+   "id": "gargolas-del-campanario",
+   "cat": "jefe",
+   "es": "Gárgolas del campanario",
+   "en": "Belfry Gargoyles",
+   "alias": [
+    "Gárgolas del campanario",
+    "Belfry Gargoyles",
+    "Belfry Gargoyle"
+   ],
+   "pagina": "Belfry_Gargoyle",
+   "desc": "Estatuas de piedra que cobran vida en lo alto del Campanario Luna. Recuerdan a las de Dark Souls, pero aquí pueden juntarse hasta seis.",
+   "datos": [
+    [
+     "Ubicación",
+     "Campanario Luna"
+    ],
+    [
+     "PV",
+     "1.400 cada una"
+    ],
+    [
+     "Débil a",
+     "contundente, magia"
+    ],
+    [
+     "Resiste",
+     "veneno"
+    ],
+    [
+     "Inmune",
+     "sangrado"
+    ]
+   ]
+  },
+  {
+   "id": "vanguardia-rata-real",
+   "cat": "jefe",
+   "es": "Vanguardia de la Rata Real",
+   "en": "Royal Rat Vanguard",
+   "alias": [
+    "Vanguardia de la Rata Real",
+    "Royal Rat Vanguard"
+   ],
+   "pagina": "Royal_Rat_Vanguard",
+   "desc": "Una rata con cresta escondida entre decenas de ratas casi iguales. Al vencerla puedes hablar con el Rey Rata y unirte a su alianza.",
+   "datos": [
+    [
+     "Ubicación",
+     "Sepultura de santos"
+    ],
+    [
+     "PV",
+     "1.410"
+    ],
+    [
+     "Débil a",
+     "fuego"
+    ],
+    [
+     "Resiste",
+     "veneno"
+    ]
+   ]
+  },
+  {
+   "id": "dragon-ancestral",
+   "cat": "jefe",
+   "es": "Dragón ancestral",
+   "en": "Ancient Dragon",
+   "alias": [
+    "Dragón ancestral",
+    "Ancient Dragon"
+   ],
+   "pagina": "Ancient_Dragon",
+   "desc": "El dragón que espera en lo alto del Santuario del dragón. Habla contigo y te da el Ashen Mist Heart, la llave de las memorias de los gigantes. Luchar contra él es opcional.",
+   "datos": [
+    [
+     "Ubicación",
+     "Santuario del dragón"
+    ],
+    [
+     "PV",
+     "19.840"
+    ],
+    [
+     "Débil a",
+     "rayo"
+    ],
+    [
+     "Resiste",
+     "fuego, veneno, sangrado, físico"
+    ],
+    [
+     "Suelta",
+     "Soul of a Giant"
+    ]
+   ]
+  },
+  {
+   "id": "habitante-de-la-oscuridad",
+   "cat": "jefe",
+   "es": "Habitante de la oscuridad",
+   "en": "Darklurker",
+   "alias": [
+    "Habitante de la oscuridad",
+    "Darklurker"
+   ],
+   "pagina": "Darklurker",
+   "desc": "Un ser alado de cuatro brazos que vive en el fondo del Abismo oscuro de antaño. Solo se llega a él con la alianza de los Peregrinos de la oscuridad.",
+   "datos": [
+    [
+     "Ubicación",
+     "Abismo oscuro de antaño"
+    ],
+    [
+     "Requisito",
+     "completar los tres abismos de Grandahl"
+    ],
+    [
+     "PV",
+     "5.770"
+    ],
+    [
+     "Débil a",
+     "fuego, rayo, magia"
+    ],
+    [
+     "Resiste",
+     "oscuridad"
+    ],
+    [
+     "Inmune",
+     "veneno, sangrado"
+    ]
+   ]
+  },
+  {
+   "id": "aldia",
+   "cat": "jefe",
+   "es": "Aldia, erudito del primer pecado",
+   "en": "Aldia, Scholar of the First Sin",
+   "alias": [
+    "Aldia, erudito del primer pecado",
+    "Aldia, Scholar of the First Sin",
+    "Scholar Aldia"
+   ],
+   "pagina": "Aldia,_Scholar_of_the_First_Sin",
+   "desc": "El hermano mayor del rey Vendrick, consumido por su búsqueda de cómo romper la maldición. Se te aparece varias veces y, si cumples las condiciones, es el verdadero último jefe.",
+   "datos": [
+    [
+     "Ubicación",
+     "Trono del anhelo"
+    ],
+    [
+     "Requisito",
+     "hablar con él en sus apariciones y vencer a Vendrick"
+    ],
+    [
+     "PV",
+     "6.800"
+    ],
+    [
+     "Débil a",
+     "cortante, rayo, magia"
+    ],
+    [
+     "Resiste",
+     "fuego, oscuridad, veneno"
+    ],
+    [
+     "Inmune",
+     "sangrado"
+    ],
+    [
+     "Invocación",
+     "Benhart de Jugo"
+    ]
+   ]
   }
  ]
 }

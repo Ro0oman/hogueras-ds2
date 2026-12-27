@@ -318,7 +318,36 @@
   }
  },
  "en": {
-  "videos": {},
-  "marks": {}
+  "videos": {
+   "LMN_EF28H5o": {
+    "by": "MilitanT07"
+   }
+  },
+  "marks": {
+   "brume-tower--throne-floor": [
+    "LMN_EF28H5o",
+    4
+   ],
+   "brume-tower--upper-floor": [
+    "LMN_EF28H5o",
+    71
+   ],
+   "brume-tower--foyer": [
+    "LMN_EF28H5o",
+    172
+   ],
+   "brume-tower--lowermost-floor": [
+    "LMN_EF28H5o",
+    307
+   ],
+   "brume-tower--the-smelter-throne": [
+    "LMN_EF28H5o",
+    503
+   ],
+   "iron-passage--iron-hallway-entrance": [
+    "LMN_EF28H5o",
+    759
+   ]
+  }
  }
 }
