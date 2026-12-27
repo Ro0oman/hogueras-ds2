@@ -236,6 +236,105 @@
   "routeNote": [
    "Desde Majula salen varios caminos y puedes tomarlos en otro orden. Este es el más cómodo para una primera partida: primero el Bosque y la Torre de la Llama, luego las cuatro grandes almas, el castillo y los gigantes.",
    "Cada DLC se abre al llegar a una de las hogueras primigenias, pero están pensados para el final del juego."
+  ],
+  "progLink": "Mi partida",
+  "navProg": "Partida",
+  "navTravel": "Viajar",
+  "navSearch": "Buscar",
+  "keepGoing": "Sigue por aquí",
+  "moreHome": "Ruta, jefes y guías",
+  "moreArea": "Ver la zona entera",
+  "goNext": "Ir a la siguiente",
+  "howGo": "Cómo se hace",
+  "progTitle": "Mi partida de Dark Souls II: checklist de hogueras, jefes y objetos",
+  "progDesc": "Checklist de Dark Souls II para seguir tu partida: qué hoguera y qué jefe te tocan ahora, objetos que te faltan, misiones a medias y notas. Gratis y sin registro.",
+  "progH1": "Mi partida",
+  "progLead": "Déjala abierta en el móvil mientras juegas. Marca lo que vas haciendo y te dice qué toca ahora. Sin cuenta ni registro, y también funciona sin conexión.",
+  "profile": "Partida",
+  "profileNew": "Nueva partida",
+  "profileDel": "Borrar esta",
+  "nextBonfire": "Siguiente hoguera",
+  "nextBoss": "Siguiente jefe",
+  "gotBonfire": "Encendida",
+  "gotBoss": "Vencido",
+  "itemsH2": "Objetos que no te puedes dejar",
+  "nCol": "objetos",
+  "seeGuide": "Ver la guía",
+  "notesH2": "Notas",
+  "notesPh": "Dónde dejaste las almas, qué puerta te falta, qué build llevas…",
+  "backupH2": "Llévatela a otro dispositivo",
+  "backupP": "Guarda una copia aquí y cárgala en el otro. Incluye esta partida y sus notas.",
+  "ckCol": "Marcar objeto conseguido",
+  "ckMis": "Marcar paso hecho",
+  "ptxt": {
+   "p1": "Partida 1",
+   "fin": "¡Todo hecho!",
+   "pideNombre": "¿Cómo se llama la partida? Por ejemplo: NG+ o Build de fe",
+   "existe": "Ese nombre ya está en uso.",
+   "borrar": "¿Borrar «{p}» con todo su progreso? No se puede deshacer.",
+   "notaOk": "Guardado en este navegador.",
+   "noGuarda": "Este navegador no deja guardar datos."
+  },
+  "landH2": "No es solo un menú",
+  "landGuides": "Guías para tu partida",
+  "landFaq": "Preguntas frecuentes",
+  "landArea": "{a}: cómo llegar a cada hoguera",
+  "landBosses": "Jefes de {a}",
+  "landPics": [
+   "forest-of-fallen-giants",
+   "w:caballero-de-humo",
+   "majula",
+   "w:lucatiel"
+  ],
+  "landCards": [
+   [
+    "Ruta completa",
+    "Qué zona toca después y cómo llegar a cada hoguera."
+   ],
+   [
+    "Los 41 jefes",
+    "En orden, con debilidades y un consejo para cada uno."
+   ],
+   [
+    "Mi partida",
+    "Tu checklist: qué te toca ahora y qué te falta."
+   ],
+   [
+    "Misiones y DLC",
+    "Lucatiel, Benhart y las tres coronas, paso a paso."
+   ]
+  ],
+  "landPosts": [
+   "guia-novato-dark-souls-2-sin-spoilers",
+   "adaptabilidad-agilidad-dark-souls-2",
+   "fragmentos-estus-polvo-hueso-dark-souls-2",
+   "almas-de-gigante-vendrick-dark-souls-2"
+  ],
+  "faq": [
+   [
+    "¿Cuántas hogueras hay en Dark Souls II?",
+    "{n} a las que se puede viajar, repartidas en {m} zonas, contando los tres DLC. Son las mismas en la versión original y en Scholar of the First Sin."
+   ],
+   [
+    "¿Se puede viajar entre hogueras desde el principio?",
+    "Sí. Basta con descansar en una hoguera y elegir otra que ya hayas encendido."
+   ],
+   [
+    "¿Por dónde se empieza en Majula?",
+    "Lo más cómodo es el Bosque de los Gigantes caídos y después la Torre de la Llama de Heide. Tienes <a href=\"/es/ruta/\">el orden completo de zonas</a>."
+   ],
+   [
+    "¿Cuántos jefes hay y cuáles son obligatorios?",
+    "Hay {j} con los DLC. Para terminar el juego base necesitas vencer a {o}, más uno a elegir entre el Perseguidor y el Centinela flexible. En <a href=\"/es/jefes/\">la lista de jefes</a> puedes filtrarlos."
+   ],
+   [
+    "¿Cómo se entra en los DLC?",
+    "El primero, por la hoguera primigenia que hay tras El Podrido; el segundo, por la del Viejo Rey de Hierro; el tercero, por el Santuario del invierno. Tienes <a href=\"/es/misiones/#dlc\">una guía de cada uno</a>."
+   ],
+   [
+    "¿Por qué me golpean aunque ruede a tiempo?",
+    "Porque la invulnerabilidad al rodar depende de la Agilidad, y al empezar es muy baja. Sube algo de Adaptabilidad: <a href=\"/es/blog/adaptabilidad-agilidad-dark-souls-2/\">calcula cuánta necesitas</a>."
+   ]
   ]
  },
  "en": {
@@ -378,6 +477,89 @@
   "routeNote": [
    "Several paths leave from Majula and you can take them in a different order. This is the smoothest one for a first playthrough: the Forest and Heide's Tower first, then the four Great Souls, the castle and the giants.",
    "Each DLC opens once you reach one of the primal bonfires, but they are meant for the end of the game."
+  ],
+  "progLink": "My playthrough",
+  "navProg": "Progress",
+  "navTravel": "Travel",
+  "navSearch": "Search",
+  "keepGoing": "Keep going",
+  "moreHome": "Route, bosses and more",
+  "moreArea": "See the whole area",
+  "goNext": "Go to the next one",
+  "howGo": "How to do it",
+  "progTitle": "Dark Souls II checklist: bonfires, bosses and items",
+  "progDesc": "A Dark Souls II checklist to track your playthrough: which bonfire and boss come next, the items you are missing and your own notes. Free, no sign-up.",
+  "progH1": "My playthrough",
+  "progLead": "Keep it open on your phone while you play. Tick things off and it tells you what comes next. No account needed, and it works offline too.",
+  "profile": "Playthrough",
+  "profileNew": "New playthrough",
+  "profileDel": "Delete this one",
+  "nextBonfire": "Next bonfire",
+  "nextBoss": "Next boss",
+  "gotBonfire": "Lit",
+  "gotBoss": "Beaten",
+  "itemsH2": "Items you don't want to miss",
+  "nCol": "items",
+  "seeGuide": "See the guide",
+  "notesH2": "Notes",
+  "notesPh": "Where you dropped your souls, which door is still locked, your build…",
+  "backupH2": "Take it to another device",
+  "backupP": "Save a backup here and load it on the other one. It includes this playthrough and its notes.",
+  "ckCol": "Mark item as found",
+  "ckMis": "Mark step as done",
+  "ptxt": {
+   "p1": "Playthrough 1",
+   "fin": "All done!",
+   "pideNombre": "What is this playthrough called? For example: NG+ or Faith build",
+   "existe": "That name is already in use.",
+   "borrar": "Delete “{p}” and all its progress? This cannot be undone.",
+   "notaOk": "Saved in this browser.",
+   "noGuarda": "This browser doesn't allow saving data."
+  },
+  "landH2": "More than a menu",
+  "landFaq": "Frequently asked questions",
+  "landArea": "{a}: how to reach each bonfire",
+  "landBosses": "{a} bosses",
+  "landPics": [
+   "forest-of-fallen-giants",
+   "w:caballero-de-humo",
+   "majula"
+  ],
+  "landCards": [
+   [
+    "Full route",
+    "Which area comes next and how to reach every bonfire."
+   ],
+   [
+    "All 41 bosses",
+    "In order, with weaknesses and a tip for each one."
+   ],
+   [
+    "My playthrough",
+    "Your checklist: what comes next and what you are missing."
+   ]
+  ],
+  "faq": [
+   [
+    "How many bonfires are there in Dark Souls II?",
+    "{n} you can travel to, across {m} areas, counting the three DLCs. They are the same in the original version and in Scholar of the First Sin."
+   ],
+   [
+    "Can you warp between bonfires from the start?",
+    "Yes. Rest at any bonfire and pick another one you have already lit."
+   ],
+   [
+    "Where should I go first from Majula?",
+    "The smoothest start is the Forest of Fallen Giants, then Heide's Tower of Flame. See <a href=\"/en/route/\">the full area order</a>."
+   ],
+   [
+    "How many bosses are there, and which are mandatory?",
+    "There are {j} with the DLCs. To finish the base game you need to beat {o}, plus either the Pursuer or the Flexile Sentry. You can filter them in <a href=\"/en/bosses/\">the boss list</a>."
+   ],
+   [
+    "How do I start the DLCs?",
+    "The first one from the primal bonfire after the Rotten; the second from the one after the Old Iron King; the third from the Shrine of Winter."
+   ]
   ]
  }
 }

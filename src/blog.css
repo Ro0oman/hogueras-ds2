@@ -104,12 +104,12 @@ h1,h2,h3{font-weight:400;letter-spacing:.02em;line-height:1.2}
 .qs{position:relative;flex:1 1 180px;max-width:380px}
 .qs input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#0e0f11;border:1px solid #5b5d60;padding:6px 12px;box-shadow:inset 0 0 0 2px #0b0b0c}
 .qs input:focus{outline:0;border-color:var(--gold)}
-#qr{position:absolute;z-index:20;top:calc(100% + 4px);left:0;right:0;max-height:70vh;overflow:auto;background:#141619;border:1px solid #8f7a4c;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-#qr a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:6px 10px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.2}
-#qr a:hover,#qr a.on{background:rgba(201,165,90,.15);color:var(--gold2)}
-#qr img,#qr i{width:40px;height:40px;object-fit:cover;object-position:top;background:#0c0d0e}
-#qr small{display:block;font-size:13px;color:var(--mut)}
-#qr p{margin:0;padding:10px 12px;color:var(--mut);font-size:16px}
+.qr{position:absolute;z-index:20;top:calc(100% + 4px);left:0;right:0;max-height:70vh;overflow:auto;background:#141619;border:1px solid #8f7a4c;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.qr a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:6px 10px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.2}
+.qr a:hover,.qr a.on{background:rgba(201,165,90,.15);color:var(--gold2)}
+.qr img,.qr i{width:40px;height:40px;object-fit:cover;object-position:top;background:#0c0d0e}
+.qr small{display:block;font-size:13px;color:var(--mut)}
+.qr p{margin:0;padding:10px 12px;color:var(--mut);font-size:16px}
 @media(max-width:600px){.qs{max-width:none;flex-basis:100%;order:3}}
 /* guías de DLC en el índice de misiones */
 .dlcs{margin:34px 0 8px;padding:20px 22px;border:1px solid var(--line);background:rgba(0,0,0,.22)}
@@ -189,3 +189,43 @@ h1,h2,h3{font-weight:400;letter-spacing:.02em;line-height:1.2}
 @media(max-width:760px){.pwrap{grid-template-columns:1fr}.body ul.two{columns:1}}
 @media(max-width:600px){.jf{grid-template-columns:76px minmax(0,1fr)}.jb{padding:12px 14px}.jb h3{padding-right:42px}.rz>header img{width:96px;height:54px}.rz h2{font-size:25px}.rl>li{gap:4px}.tw th,.tw td{padding-right:14px}}
 @media(prefers-reduced-motion:reduce){.pbar s{transition:none}}
+
+/* fondo con la escena del juego, muy suave, en la cabecera de todas las páginas */
+body.blog::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:520px;pointer-events:none;background:url(/img/fondo-bg.webp) center 30%/cover;opacity:.45;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+body.blog{position:relative;isolation:isolate}
+.pbtn{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid #8f7a4c;text-decoration:none;background:linear-gradient(#222426,#141517)}.pbtn:hover{border-color:var(--gold2)}
+/* ruta: cada zona con su paisaje */
+.rz>header{position:relative;align-items:flex-end;min-height:150px;padding:16px 20px;border:1px solid #8f7a4c;overflow:hidden;background:#0c0d0e}
+.rz>header img{position:absolute;right:0;top:0;width:62%;height:100%;border:0;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.rz>header>div{position:relative;text-shadow:0 1px 6px #000}
+.rl>li.next{background:linear-gradient(90deg,rgba(201,165,90,.16),transparent);box-shadow:inset 3px 0 0 var(--gold)}
+.pnext{position:fixed;z-index:5;right:20px;bottom:20px;padding:10px 18px;color:#1a1408;text-decoration:none;background:linear-gradient(#f0d38c,#c39a48);box-shadow:0 6px 24px rgba(0,0,0,.6)}.pnext:hover{color:#1a1408;filter:brightness(1.08)}.pnext[hidden]{display:none}
+/* misiones: marcar pasos */
+.steps>li>.ck{position:absolute;right:0;top:10px}.steps .st h3{padding-right:48px}.steps>li.done .st{opacity:.55}
+/* mi partida */
+.perf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;font-size:17px}.perf label{color:var(--mut)}
+.perf select,.perf button,.na button{font:400 17px var(--serif);color:var(--ink);background:#141517;border:1px solid #5b5d60;min-height:42px;padding:4px 12px}.perf button{cursor:pointer}.perf button:hover,.perf select:hover{border-color:var(--gold)}.perf [hidden]{display:none}
+.ahora{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ncard{position:relative;display:flex;align-items:flex-end;min-height:300px;overflow:hidden;border:1px solid #8f7a4c;background:#0c0d0e}
+.ncard>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}.ncard>img[hidden]{display:none}
+.ncard>div{position:relative;width:100%;padding:70px 20px 18px;background:linear-gradient(transparent,rgba(9,9,10,.86) 32%,rgba(9,9,10,.97))}
+.ncard h3{margin:0;font-size:28px}.ncard p{margin:0}.ncard .nz{color:var(--gold2);font-size:16px}.ncard .nt{margin:6px 0 12px;font-size:17px;line-height:1.4;color:#d8d1c2}
+.na{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}.na button{color:#1a1408;border-color:#f0d38c;background:linear-gradient(#f0d38c,#c39a48);cursor:pointer}.na button:hover{filter:brightness(1.08)}.na [hidden]{display:none}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:22px 0;padding:18px 22px;border:1px solid var(--line);background:rgba(0,0,0,.3)}
+.zg{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.zc{position:relative;aspect-ratio:16/9;display:flex;align-items:flex-end;overflow:hidden;color:var(--ink);text-decoration:none;border:1px solid #5b5d60;background:#0c0d0e}
+.zc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.7) brightness(.6);transition:filter .25s}.zc:hover img,.zc.full img{filter:none}.zc:hover,.zc.full{border-color:var(--gold)}
+.zc span{position:relative;display:flex;justify-content:space-between;gap:8px;align-items:flex-end;width:100%;padding:24px 8px 9px;font-size:16px;line-height:1.1;background:linear-gradient(transparent,rgba(0,0,0,.9))}.zc small{color:var(--gold2);font-size:14px}
+.zc i,.mq i{position:absolute;left:0;right:0;bottom:0;height:3px;background:#0b0c0d}.zc s,.mq s{display:block;height:100%;width:0;background:var(--gold2)}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px 32px}
+.lst h3{margin:0 0 4px;font-size:23px}.lst .nb{margin:0 0 8px}.lst ul{list-style:none;margin:0;padding:0}.lst li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:center;padding:5px 0;font-size:17px;line-height:1.3;border-top:1px solid #2c2e31}.lst b{color:var(--gold2);font-weight:400}.lst small{font-size:14px}.lst small a{color:var(--mut)}.lst li.done div{opacity:.5}
+.mq{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.mq a{position:relative;padding:10px 12px 12px;color:var(--ink);text-decoration:none;background:rgba(0,0,0,.28);border:1px solid var(--line)}.mq a:hover{border-color:var(--gold)}.mq span{display:flex;justify-content:space-between;gap:10px}.mq small{color:var(--mut);font-size:15px}
+#notas{width:100%;font:400 18px/1.5 var(--serif);color:var(--ink);background:#0e0f11;border:1px solid #5b5d60;padding:12px 14px;resize:vertical}#notas:focus{outline:0;border-color:var(--gold)}
+@media(max-aspect-ratio:1/1),(max-width:760px){
+ /* la navegación principal pasa a la barra de abajo; arriba quedan las secciones de lectura, en una fila */
+ .bh{padding:12px 16px;gap:8px}.bh .qs{display:none}.bh nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.bh nav .mm{display:none}.bh nav a{white-space:nowrap}
+ .bm{padding:18px 16px 32px}.bhero{margin-bottom:20px}
+ .ahora{grid-template-columns:1fr}.ncard{min-height:270px}.tres{gap:12px;padding:14px}.tres .pbar p{font-size:15px;line-height:1.2}.tres .pbar b{font-size:24px}
+ .pnext{right:12px;bottom:calc(70px + env(safe-area-inset-bottom))}.zg{grid-template-columns:repeat(2,minmax(0,1fr))}.rz>header{min-height:120px;padding:12px 14px}.rz>header img{width:75%;height:100%}
+ .rj{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.rj a{white-space:nowrap;padding:8px 12px}
+}

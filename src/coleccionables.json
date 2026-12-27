@@ -1,0 +1,28 @@
+{"_nota":"Listas de objetos para «Mi partida». es/en = nombre y dónde. h = hoguera más cercana. Posiciones de Scholar of the First Sin, según la wiki de Fextralife.",
+"listas":[
+{"id":"estus","es":"Estus Flask Shard","en":"Estus Flask Shards","nota":["Cada uno suma un trago. Hay doce y bastan once.","Each adds one use. There are twelve; eleven are enough."],"guia":"fragmentos-estus-polvo-hueso-dark-souls-2","items":[
+{"id":"es-pozo","h":"majula--the-far-fire","t":["En el pozo junto a la mansión: golpea la piedra","In the well by the mansion: hit the stone"]},
+{"id":"es-mansion","h":"majula--the-far-fire","t":["Sótano de la mansión, tras el esqueleto (llave de Cale)","Mansion basement, past the skeleton (Cale's key)"]},
+{"id":"es-betwixt","h":"things-betwixt--fire-keepers-dwelling","t":["Tras la estatua petrificada de la segunda niebla (Fragrant Branch)","Behind the petrified statue at the second fog (Fragrant Branch)"]},
+{"id":"es-bosque","h":"forest-of-fallen-giants--cardinal-tower","t":["Plataforma donde aparece pronto el Perseguidor","Platform of the early Pursuer fight"]},
+{"id":"es-muelle","h":"no-man-s-wharf--unseen-path-to-heide","t":["Paso al Muelle, tras el hueco petrificado (Fragrant Branch)","Passage to the Wharf, behind the petrified hollow (Fragrant Branch)"]},
+{"id":"es-fortaleza","h":"the-lost-bastille--mcduff-s-workshop","t":["Cofre de metal detrás del taller de McDuff","Metal chest behind McDuff's workshop"]},
+{"id":"es-arboleda","h":"huntsman-s-copse--bridge-approach","t":["Junto a la palanca del atajo, en la cueva tras la cascada","By the shortcut lever, in the cave behind the waterfall"]},
+{"id":"es-bosques","h":"shaded-woods--old-akelarre","t":["Sala enfrente de la hoguera","Room opposite the bonfire"]},
+{"id":"es-alcantarilla","h":"the-gutter--upper-gutter","t":["Al final del recorrido por las plataformas","At the end of the platform route"]},
+{"id":"es-tseldora","h":"brightstone-cove-tseldora--chapel-threshold","t":["Bajando por la derecha de la iglesia, en la salita del clérigo","Down the right side of the church, in the cleric's small room"]},
+{"id":"es-castillo","h":"drangleic-castle--central-castle-drangleic","t":["Sala de las dos hechiceras del desierto","Room with the two Desert Sorceresses"]},
+{"id":"es-amana","h":"shrine-of-amana--crumbled-ruins","t":["Final de una pasarela vigilada por un ogro","End of a walkway guarded by an ogre"]}]},
+{"id":"hueso","es":"Sublime Bone Dust","en":"Sublime Bone Dust","nota":["Quémalos en la hoguera de Majula: cada trago cura más.","Burn them at the Majula bonfire: each sip heals more."],"guia":"fragmentos-estus-polvo-hueso-dark-souls-2","items":[
+{"id":"bd-muelle","h":"no-man-s-wharf--unseen-path-to-heide","t":["Cofre de hierro en un hueco a la izquierda, camino del Muelle","Iron chest in an alcove on the left, on the way to the Wharf"]},
+{"id":"bd-arboleda","h":"huntsman-s-copse--bridge-approach","t":["A la derecha del puente que hay que bajar, por el agujero de un tejado","Right of the bridge you lower, through a hole in a roof"]},
+{"id":"bd-alcantarilla","h":"the-gutter--upper-gutter","t":["Cofre de hierro antes de la hoguera, a la izquierda del puente","Iron chest before the bonfire, left of the bridge"]},
+{"id":"bd-bosques","h":"shaded-woods--shaded-ruins","t":["Salta por la ventana izquierda; edificio de al lado","Jump out of the left window; next building"]},
+{"id":"bd-castillo","h":"drangleic-castle--king-s-gate","t":["Al entrar, sala a la izquierda de la gran escalera","On entering, the room left of the big stairs"]}]},
+{"id":"gigantes","es":"Soul of a Giant","en":"Souls of a Giant","nota":["Con cinco, Vendrick deja de reducir tu daño. No las gastes.","With five, Vendrick stops reducing your damage. Don't use them up."],"guia":"almas-de-gigante-vendrick-dark-souls-2","items":[
+{"id":"sg-gulch","h":"black-gulch--black-gulch-mouth","t":["Los dos gigantes de la cueva escondida, cerca de Grandahl","The two giants in the hidden cave, near Grandahl"]},
+{"id":"sg-vammar","h":"forest-of-fallen-giants--cardinal-tower","t":["Final de la Memoria de Vammar","End of the Memory of Vammar"]},
+{"id":"sg-orro","h":"forest-of-fallen-giants--soldier-s-rest","t":["Memoria de Orro, pasados dos gigantes y las ballestas","Memory of Orro, past two giants and the ballistae"]},
+{"id":"sg-jeigh","h":"forest-of-fallen-giants--the-place-unbeknownst","t":["Memoria de Jeigh, tras el Señor gigante","Memory of Jeigh, after the Giant Lord"]},
+{"id":"sg-dragon","h":"dragon-shrine--shrine-entrance","t":["Venciendo al Dragón ancestral","Beating the Ancient Dragon"]}]}
+]}

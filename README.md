@@ -35,6 +35,12 @@ Un vídeo completo por idioma, con el segundo exacto de cada hoguera, en `src/vi
 
 `src/partida.js` guarda lo marcado en el navegador: hogueras en `ds2-lit` (la misma clave que el menú) y jefes en `ds2-boss`. «Guardar copia» y «Cargar copia» lo pasan a otro dispositivo con un archivo `.json`.
 
+## Mi partida, móvil y sin conexión
+- `/es/partida/` · `/en/progress/`: qué hoguera y qué jefe tocan ahora, avance por zonas, objetos (`src/coleccionables.json`), misiones, notas y varias partidas a la vez. Todo se guarda en `localStorage` (`ds2-lit`, `-boss`, `-col`, `-mis`, `-notas`, `-perfiles`); la partida activa usa siempre las mismas claves que el menú.
+- `src/comun.css` y `src/comun.js` van en todas las páginas: barra inferior en el móvil, buscador emergente (tecla `/`), «Sigue por aquí» y la portada que hay bajo el menú (en la home y en cada zona, para que tengan contenido visible; la genera `land()` en `src/paginas.mjs`).
+- `src/sw.js` permite usarla sin conexión: páginas, primero la red; imágenes, CSS y JS, primero la copia. nginx sirve `/sw.js` sin caché.
+- La música no arranca sola en pantallas táctiles, y si la paras se recuerda.
+
 ## Blog
 Cada sección de `src/blog.json` admite, además de `p`, `pasos` y `equipo`: `lista` (viñetas), `tabla` (`cab` y `filas`) y `widget: "agilidad"` (calculadora, `src/agilidad.js`). En los textos, `**x**` es negrita. Con más de tres secciones sale un índice, y al final tres guías relacionadas. `/es/blog/rss.xml` se genera solo.
 

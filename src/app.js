@@ -53,7 +53,7 @@ addEventListener('load',()=>{
  if(!$('detail').hidden)tr('landing',{...pathInfo(),ref,kind:'bonfire'});else if(pathInfo().area)tr('landing',{...pathInfo(),ref,kind:'area'});
  if(LIT.size)tr('progress-loaded',{count:LIT.size});
 });
-function toggleLit(id){if(!id)return;const on=!LIT.has(id);on?LIT.add(id):LIT.delete(id);saveLit();syncLit();tr(on?'bonfire-lit':'bonfire-unlit',{bonfire:id,count:LIT.size});if(on&&(LIT.size%10===0||LIT.size===TOTAL))tr('progress-milestone',{count:LIT.size})}
+function toggleLit(id){if(!id)return;const on=!LIT.has(id);on?LIT.add(id):LIT.delete(id);saveLit();syncLit();document.dispatchEvent(new Event('partida'));tr(on?'bonfire-lit':'bonfire-unlit',{bonfire:id,count:LIT.size});if(on&&(LIT.size%10===0||LIT.size===TOTAL))tr('progress-milestone',{count:LIT.size})}
 addEventListener('storage',e=>{if(e.key==='ds2-lit'){try{LIT=new Set(JSON.parse(e.newValue||'[]'))}catch{}syncLit()}});
 
 /* miniaturas: se piden al acercarse a la zona visible de la rejilla (las 3 primeras filas, al momento) */
@@ -290,7 +290,7 @@ document.addEventListener('focusin',e=>{if($('detail').contains(e.target)||$('ro
 const GP={a:0,b:1,x:2,y:3,lb:4,rb:5,view:8,start:9,up:12,down:13,left:14,right:15};
 let prev={},held={},gpLoop=0;
 function press(b){
- gpOn();if(!playing&&!muted)play();
+ gpOn();if(auto&&!playing&&!muted)play();
  if(mapOpen()){
   if(b==='up'||b==='down')detailStep(b==='up'?-1:1,RO);
   else if(b==='a'){const x=document.activeElement;if(x&&RO.contains(x))x.click()}
@@ -335,10 +335,11 @@ try{muted=localStorage.getItem('ds2-muted')==='1'}catch{}
 async function play(){try{await aud.play();playing=true;tr('music-play')}catch{playing=false}ui()}
 function stop(){aud.pause();playing=false;ui()}
 function ui(){$('play').textContent=playing?L.pause:L.play;$('play').setAttribute('aria-pressed',playing);$('mute').textContent=muted?L.unmute:L.mute;$('mute').setAttribute('aria-pressed',muted);aud.muted=muted}
-$('play').onclick=e=>{e.stopPropagation();if(playing){stop();tr('music-pause')}else play()};
+$('play').onclick=e=>{e.stopPropagation();try{localStorage.setItem('ds2-musica',playing?'0':'1')}catch{}if(playing){stop();tr('music-pause')}else play()};
 $('mute').onclick=()=>{muted=!muted;tr('music-mute',{on:muted});try{localStorage.setItem('ds2-muted',muted?'1':'0')}catch{}ui()};
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;tr('music-upload');stop();aud.src=URL.createObjectURL(f);$('note').textContent=L.playing+f.name;play()};
-const first=e=>{if(e.target.closest?.('#play,#mute,label.ctl,.vol'))return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(!playing&&!muted)play()};
+let auto=!matchMedia('(pointer:coarse)').matches;try{const m=localStorage.getItem('ds2-musica');if(m!==null)auto=m==='1'}catch{}
+const first=e=>{if(e.target.closest?.('#play,#mute,label.ctl,.vol'))return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(auto&&!playing&&!muted)play()};
 addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
 ui();
 })();

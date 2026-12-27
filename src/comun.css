@@ -1,0 +1,46 @@
+/* Común al menú y a las páginas de lectura: barra inferior del móvil, buscador emergente y portada bajo el menú */
+.mnav{display:none}
+@media(max-aspect-ratio:1/1),(max-width:760px){
+ .mnav{position:fixed;z-index:8;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(15,14,13,.97);border-top:1px solid #8f7a4c;padding-bottom:env(safe-area-inset-bottom)}
+ .mnav a,.mnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:58px;padding:0;color:#bdb6a6;text-decoration:none;font:400 14px/1 "EB Garamond",Georgia,serif;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .mnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ .mnav [aria-current]{color:#f0d38c;box-shadow:inset 0 2px 0 #f0d38c}
+ .mnav a:active,.mnav button:active{background:rgba(201,165,90,.14)}
+ .mnav :focus-visible{outline:2px solid #f0d38c;outline-offset:-3px}
+ body{padding-bottom:calc(58px + env(safe-area-inset-bottom))!important}
+ body:has(#detail:not([hidden])) .mnav,body:has(#routes:not([hidden])) .mnav{display:none}
+ #strips{bottom:calc(58px + env(safe-area-inset-bottom))!important}
+}
+dialog.sd{width:min(560px,calc(100vw - 24px));max-width:none;margin:12px auto auto;padding:14px;color:#ece7dc;background:#141619;border:1px solid #8f7a4c;box-shadow:0 20px 60px #000;font:400 18px/1.4 "EB Garamond",Georgia,serif}
+dialog.sd::backdrop{background:rgba(5,4,3,.78)}
+.sd form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.sd input{width:100%;min-height:46px;font:inherit;font-size:18px;color:#ece7dc;background:#0b0c0d;border:1px solid #5b5d60;padding:6px 12px}.sd input:focus{outline:0;border-color:#c9a55a}
+.sd .sdx{min-width:46px;font:inherit;color:#d9d2c0;background:#1d1e20;border:1px solid #5b5d60;cursor:pointer}
+.sd .qr{grid-column:1/-1;max-height:62dvh;overflow:auto}
+.sd .qr a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;min-height:52px;padding:4px 6px;color:#ece7dc;text-decoration:none;line-height:1.2;border-bottom:1px solid #26282b}
+.sd .qr a:hover,.sd .qr a.on{background:rgba(201,165,90,.15);color:#f0d38c}.sd .qr img,.sd .qr i{width:44px;height:44px;object-fit:cover;object-position:top;background:#0c0d0e;display:block}
+.sd .qr small{display:block;font-size:14px;color:#a59f92}.sd .qr p{margin:0;padding:12px 6px;color:#a59f92}
+/* «Sigue por aquí»: aparece en el menú cuando ya tienes hogueras marcadas */
+.sigue{position:fixed;z-index:3;left:14px;bottom:8px;max-width:min(360px,40vw);display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;color:#ece7dc;text-decoration:none;font:400 17px/1.15 "EB Garamond",Georgia,serif;background:rgba(18,18,20,.94);border:1px solid #8f7a4c}
+.sigue[hidden]{display:none}.sigue:hover,.sigue:focus-visible{border-color:#f0d38c;outline:0}
+.sigue img{width:58px;height:38px;object-fit:cover}.sigue small{display:block;font-size:13px;color:#c9a55a}.sigue b{font-weight:400}
+/* portada: contenido bajo el menú */
+.land{position:relative;z-index:4;font:400 19px/1.6 "EB Garamond",Georgia,serif;color:#ece7dc;background:#141619;border-top:1px solid #8f7a4c;box-shadow:0 -20px 60px rgba(0,0,0,.7)}
+.land[hidden]{display:none}
+.land *{box-sizing:border-box}
+.land .in{max-width:1120px;margin:0 auto;padding:44px 20px 60px}
+.land h2{margin:44px 0 16px;font-size:32px;font-weight:400;line-height:1.2;color:#f0d38c}.land .in>h2:first-child{margin-top:0}
+.land h3{margin:0 0 4px;font-size:22px;font-weight:400;line-height:1.2}
+.land p{margin:0 0 10px;max-width:760px}.land a{color:#f0d38c}
+.lcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.lcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:210px;padding:16px;color:#ece7dc!important;text-decoration:none;border:1px solid #5b5d60;background:#0c0d0e;overflow:hidden}
+.lcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:transform .5s,opacity .3s}
+.lcard::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 15%,rgba(8,8,9,.94) 72%)}
+.lcard>*:not(img){position:relative;z-index:1}.lcard p{margin:0;font-size:17px;line-height:1.35;color:#d8d1c2}
+.lcard:hover,.lcard:focus-visible{border-color:#c9a55a;outline:0}.lcard:hover img{transform:scale(1.04);opacity:.95}.lcard:hover h3{color:#f0d38c}
+.land details{border-bottom:1px solid #34363a;max-width:860px}.land summary{padding:14px 34px 14px 0;font-size:21px;cursor:pointer;list-style:none;position:relative}.land summary::-webkit-details-marker{display:none}.land summary::after{content:"+";position:absolute;right:6px;color:#c9a55a;font-size:26px;line-height:1.1}.land details[open] summary::after{content:"−"}.land details p{padding:0 0 10px}
+.lbf{list-style:none;margin:0;padding:0}.lbf li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid #34363a}.lbf img{width:170px;height:96px;object-fit:cover;border:1px solid #8f7a4c}.lbf .rq{color:#d9bd7c;font-size:17px;margin:0 0 4px}.lbf p{margin:0}
+.lpn{display:flex;justify-content:space-between;gap:16px;margin-top:36px;padding-top:16px;border-top:1px solid #34363a}
+.sites a.lmore{color:#1a1408;border-color:#f0d38c;background:linear-gradient(#f0d38c,#c39a48);text-shadow:none}.sites a.lmore:hover{color:#1a1408;filter:brightness(1.08)}.lmore[hidden]{display:none!important}
+@media(max-aspect-ratio:1/1),(max-width:760px){.sites a.lmore{display:none}.land{scroll-margin-top:52px}.sigue{position:relative;left:auto;bottom:auto;max-width:none;margin:0 0 8px}.land .in{padding:30px 16px 40px}.land h2{font-size:27px;margin-top:34px}.lcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lcard{min-height:180px;padding:12px}.lcard h3{font-size:20px}.lcard p{font-size:15px}.lbf li{grid-template-columns:1fr;gap:8px}.lbf img{width:100%;height:auto;aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.lcard img{transition:none}}

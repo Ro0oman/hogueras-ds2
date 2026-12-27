@@ -375,3 +375,7 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font
 /* ventanas de anchura media: la barra superior no parte los textos */
 .ctl,.langs a{white-space:nowrap}
 @media(min-aspect-ratio:1/1) and (max-width:1180px){.top{gap:6px}.langs a,button.ctl,label.ctl{font-size:15px;padding:4px 9px;min-height:36px;letter-spacing:.02em}.vol{min-height:36px;padding:4px 9px}.vol input{width:70px}.sites{gap:6px;font-size:15px}.sites a{padding:4px 9px;min-height:34px}}
+
+/* la portada continúa bajo el menú: la página se desplaza y el lienzo queda fijo detrás */
+@media(min-aspect-ratio:1/1){body.conportada{overflow-y:auto;scroll-behavior:smooth}body.conportada .land{margin-top:100vh}body.conportada:has(#detail:not([hidden])),body.conportada:has(#routes:not([hidden])){overflow:hidden}}
+@media(max-aspect-ratio:1/1){.sigue{order:-1}main{min-height:0!important}.note{position:static!important}}
