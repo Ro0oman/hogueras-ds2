@@ -325,7 +325,7 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font
 .vthumb:hover img,.vthumb:focus-visible img{filter:brightness(1)}
 .vthumb:focus-visible{outline:2px solid #f0d38c;outline-offset:2px}
 /* Mi partida */
-.litbtn{font:400 15px var(--serif);color:#e8e2d4;background:rgba(0,0,0,.25);border:1px solid #8f7a4c;padding:3px 12px;cursor:pointer}
+.litbtn{min-height:36px;font:400 15px var(--serif);color:#e8e2d4;background:rgba(0,0,0,.25);border:1px solid #8f7a4c;padding:3px 12px;cursor:pointer}
 .litbtn[aria-pressed="true"]{color:#1b1209;background:linear-gradient(#f3d58f,#c99a45);border-color:#f3d58f}
 .litbtn:focus-visible{outline:2px solid #f0d38c;outline-offset:2px}
 .prog .tile.dark:not(.sel){filter:brightness(.4) grayscale(.6)}
@@ -379,3 +379,5 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font
 /* la portada continúa bajo el menú: la página se desplaza y el lienzo queda fijo detrás */
 @media(min-aspect-ratio:1/1){body.conportada{overflow-y:auto;scroll-behavior:smooth}body.conportada .land{margin-top:100vh}body.conportada:has(#detail:not([hidden])),body.conportada:has(#routes:not([hidden])){overflow:hidden}}
 @media(max-aspect-ratio:1/1){.sigue{order:-1}main{min-height:0!important}.note{position:static!important}}
+/* dedos: enlaces y botones del menú con altura cómoda */
+@media(max-aspect-ratio:1/1),(max-width:760px){.litbtn{min-height:42px;padding:6px 16px}.sites a{min-height:42px!important;display:inline-flex;align-items:center;padding:6px 14px!important}}

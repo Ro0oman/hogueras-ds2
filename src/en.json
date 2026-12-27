@@ -1107,6 +1107,13 @@
   "cortante, rayo, magia": "slash, lightning, magic",
   "fuego, oscuridad, veneno": "fire, dark, poison",
   "Invocación": "Summon",
-  "Benhart de Jugo": "Benhart of Jugo"
+  "Benhart de Jugo": "Benhart of Jugo",
+  "Fuerza 28, Destreza 10": "Strength 28, Dexterity 10",
+  "Fuerza 11, Destreza 27": "Strength 11, Dexterity 27",
+  "Inteligencia 22, Fe 18": "Intelligence 22, Faith 18",
+  "Fuerza 50, Destreza 8": "Strength 50, Dexterity 8",
+  "Inteligencia 40, Fe 24": "Intelligence 40, Faith 24",
+  "Inteligencia 58": "Intelligence 58",
+  "Fuerza 12, Destreza 28": "Strength 12, Dexterity 28"
  }
 }

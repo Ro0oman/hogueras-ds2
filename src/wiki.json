@@ -2195,6 +2195,10 @@
    "desc": "Mandoble de Benhart con aspecto lunar (no es la Espada lunar). Mejorado a +10 cambia de movimientos.",
    "datos": [
     [
+     "Requisitos",
+     "Fuerza 28, Destreza 10"
+    ],
+    [
      "Dónde",
      "completando la misión de Benhart o matándolo"
     ]
@@ -2211,6 +2215,10 @@
    "pagina": "Pate's_Spear",
    "desc": "Lanza de Pate.",
    "datos": [
+    [
+     "Requisitos",
+     "Fuerza 11, Destreza 27"
+    ],
     [
      "Dónde",
      "Pate te la da en el Pico terrenal si sobrevive al Último Gigante, o matándolo"
@@ -2229,6 +2237,10 @@
    "desc": "Bastón forjado en Aldia, especialmente potente para maleficios.",
    "datos": [
     [
+     "Requisitos",
+     "Inteligencia 22, Fe 18"
+    ],
+    [
      "Dónde",
      "Felkin te lo da con 20 de Fe y 20 de Inteligencia"
     ]
@@ -2245,6 +2257,10 @@
    "pagina": "Gyrm_Greataxe",
    "desc": "Gran hacha de los gyrm, nómadas, con mucho daño físico y escalado de Fuerza.",
    "datos": [
+    [
+     "Requisitos",
+     "Fuerza 50, Destreza 8"
+    ],
     [
      "Dónde",
      "regalo de Gavlan tras gastar 15.000 almas con él"
@@ -2263,6 +2279,10 @@
    "desc": "Maleficio que lanza varios orbes oscuros que persiguen al enemigo más cercano. Más Inteligencia, más orbes.",
    "datos": [
     [
+     "Requisitos",
+     "Inteligencia 40, Fe 24"
+    ],
+    [
      "Dónde",
      "lo enseña Straid"
     ]
@@ -2279,6 +2299,10 @@
    "pagina": "Forbidden_Sun",
    "desc": "Piromancia de largo alcance: un gran sol de fuego.",
    "datos": [
+    [
+     "Requisitos",
+     "ninguno"
+    ],
     [
      "Dónde",
      "encargo de Navlaan de acabar con Felkin (vale con tener el Sunset Staff)"
@@ -2297,6 +2321,10 @@
    "desc": "Durante 60 s, +20 % de daño de todos los hechizos a cambio de −30 % de vida.",
    "datos": [
     [
+     "Requisitos",
+     "Inteligencia 58"
+    ],
+    [
      "Dónde",
      "cuarto y último encargo de Navlaan"
     ]
@@ -2314,6 +2342,10 @@
    "desc": "Piromancia que crea un orbe que cura cerca de él (también a los enemigos).",
    "datos": [
     [
+     "Requisitos",
+     "ninguno"
+    ],
+    [
      "Dónde",
      "la vende Agdayne por 5.200 almas"
     ]
@@ -2330,6 +2362,10 @@
    "pagina": "Darkdrift",
    "desc": "Katana ligera cuyo ataque fuerte atraviesa escudos.",
    "datos": [
+    [
+     "Requisitos",
+     "Fuerza 12, Destreza 28"
+    ],
     [
      "Dónde",
      "habla con Agdayne en la Cripta de los no muertos tras conseguir el Anillo del Rey"

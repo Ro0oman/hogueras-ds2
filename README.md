@@ -47,6 +47,11 @@ Todo existe en español y en inglés, con su `hreflang`. Los textos de `misiones
 ## Buscadores
 Tras un despliegue con páginas nuevas, `node scripts/indexnow.mjs` avisa a Bing y a los demás buscadores con IndexNow. Google las recoge del sitemap. El inglés es la versión `x-default`.
 
+## Equipo e imágenes para compartir
+- `/es/equipo/` · `/en/gear/` (`equipo()` en `src/paginas.mjs`, `src/equipo.js`): qué armas, escudos y hechizos puedes usar con tus atributos. Sale todo lo que en `src/wiki.json` tenga el dato `Requisitos` («Fuerza 16, Destreza 10» o «ninguno»).
+- `public/img/og/`: imagen de 1200x630 de cada página principal, guía y misión. Al añadir páginas: `node build.mjs && node scripts/og-paginas.mjs && node build.mjs` (con `--todas` las rehace).
+- Las muertes por jefe se guardan en `ds2-muertes` y los atributos en `ds2-stats`.
+
 ## Blog
 Cada sección de `src/blog.json` admite, además de `p`, `pasos` y `equipo`: `lista` (viñetas), `tabla` (`cab` y `filas`) y `widget: "agilidad"` (calculadora, `src/agilidad.js`). En los textos, `**x**` es negrita. Con más de tres secciones sale un índice, y al final tres guías relacionadas. `/es/blog/rss.xml` se genera solo.
 

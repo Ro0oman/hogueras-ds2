@@ -273,7 +273,12 @@
    "existe": "Ese nombre ya está en uso.",
    "borrar": "¿Borrar «{p}» con todo su progreso? No se puede deshacer.",
    "notaOk": "Guardado en este navegador.",
-   "noGuarda": "Este navegador no deja guardar datos."
+   "noGuarda": "Este navegador no deja guardar datos.",
+   "peor": "el que más te mata",
+   "comparte": "Llevo {b}/{B} hogueras y {j}/{J} jefes en Dark Souls II",
+   "comparteM": ", con {m} muertes. ¿Y tú?",
+   "copiado": "Copiado. Pégalo donde quieras.",
+   "noCopia": "No se ha podido copiar."
   },
   "landH2": "No es solo un menú",
   "landGuides": "Guías para tu partida",
@@ -284,7 +289,8 @@
    "forest-of-fallen-giants",
    "w:caballero-de-humo",
    "majula",
-   "w:lucatiel"
+   "w:lucatiel",
+   "w:lenigrast"
   ],
   "landCards": [
    [
@@ -302,6 +308,10 @@
    [
     "Misiones y DLC",
     "Lucatiel, Benhart y las tres coronas, paso a paso."
+   ],
+   [
+    "Qué puedo usar",
+    "Pon tus atributos y mira qué armas y hechizos te valen."
    ]
   ],
   "landPosts": [
@@ -356,7 +366,32 @@
   "lAtn": "Aprendizaje",
   "lNiv": "Tu nivel",
   "lObj": "Quiero llegar al",
-  "lAlm": "Almas que llevo"
+  "lAlm": "Almas que llevo",
+  "deaths": "Muertes",
+  "deathMore": "Sumar una muerte",
+  "deathLess": "Quitar una muerte",
+  "deathsTotal": "Muertes en total",
+  "progSum": "Resumen",
+  "progNow": "Qué toca ahora",
+  "share": "Compartir mi progreso",
+  "wake": "No apagar la pantalla",
+  "gearLink": "Equipo",
+  "gearFilter": "Filtrar equipo",
+  "gearAll": "Todo",
+  "gearList": "Lista de equipo",
+  "gearMiss": ["Te falta", "Te faltan", "{n} de {x}"],
+  "gearOk": "Puedes usarlo",
+  "gearCount": "Puedes usar {n} de {t}.",
+  "gearTwo": "Armas a dos manos",
+  "aF": "Fuerza",
+  "aD": "Destreza",
+  "aI": "Inteligencia",
+  "aE": "Fe",
+  "gearTitle": "Qué armas puedes usar en Dark Souls II: calculadora de equipo",
+  "gearDesc": "Pon tu Fuerza, Destreza, Inteligencia y Fe y mira qué armas, escudos y hechizos de Dark Souls II puedes usar, cuánto te falta para los demás y dónde están.",
+  "gearH1": "¿Qué puedo usar con mis atributos?",
+  "gearLead": "Pon tus cuatro atributos y verás qué puedes usar ya, cuánto te falta para lo demás y dónde se consigue. Son las {n} armas, escudos y hechizos más recomendables, no todos los del juego.",
+  "gearNote": "A dos manos, tu Fuerza cuenta 1,5 veces para cumplir el requisito de un arma. Requisitos según la wiki de Fextralife."
  },
  "en": {
   "locale": "en_US",
@@ -535,7 +570,12 @@
    "existe": "That name is already in use.",
    "borrar": "Delete “{p}” and all its progress? This cannot be undone.",
    "notaOk": "Saved in this browser.",
-   "noGuarda": "This browser doesn't allow saving data."
+   "noGuarda": "This browser doesn't allow saving data.",
+   "peor": "your nemesis",
+   "comparte": "I've lit {b}/{B} bonfires and beaten {j}/{J} bosses in Dark Souls II",
+   "comparteM": ", with {m} deaths. How about you?",
+   "copiado": "Copied. Paste it anywhere.",
+   "noCopia": "Couldn't copy it."
   },
   "landH2": "More than a menu",
   "landFaq": "Frequently asked questions",
@@ -545,7 +585,8 @@
    "forest-of-fallen-giants",
    "w:caballero-de-humo",
    "majula",
-   "w:lucatiel"
+   "w:lucatiel",
+   "w:lenigrast"
   ],
   "landCards": [
    [
@@ -563,6 +604,10 @@
    [
     "Quests and DLC",
     "Lucatiel, Benhart and the three crowns, step by step."
+   ],
+   [
+    "What can I use?",
+    "Enter your stats and see which weapons and spells fit."
    ]
   ],
   "faq": [
@@ -715,6 +760,31 @@
    "adaptabilidad-agilidad-dark-souls-2",
    "fragmentos-estus-polvo-hueso-dark-souls-2",
    "almas-de-gigante-vendrick-dark-souls-2"
-  ]
+  ],
+  "deaths": "Deaths",
+  "deathMore": "Add a death",
+  "deathLess": "Remove a death",
+  "deathsTotal": "Total deaths",
+  "progSum": "Summary",
+  "progNow": "What comes next",
+  "share": "Share my progress",
+  "wake": "Keep screen on",
+  "gearLink": "Gear",
+  "gearFilter": "Filter gear",
+  "gearAll": "Everything",
+  "gearList": "Gear list",
+  "gearMiss": ["You need", "You need", "{n} more {x}"],
+  "gearOk": "You can use it",
+  "gearCount": "You can use {n} of {t}.",
+  "gearTwo": "Two-handed weapons",
+  "aF": "Strength",
+  "aD": "Dexterity",
+  "aI": "Intelligence",
+  "aE": "Faith",
+  "gearTitle": "Dark Souls II weapon requirements: what can I use?",
+  "gearDesc": "Enter your Strength, Dexterity, Intelligence and Faith to see which Dark Souls II weapons, shields and spells you can use and what you are missing.",
+  "gearH1": "What can I use with my stats?",
+  "gearLead": "Enter your four stats to see what you can use right now, how far you are from the rest and where to get it. These are the {n} most useful weapons, shields and spells, not every one in the game.",
+  "gearNote": "Two-handing counts your Strength 1.5 times towards a weapon's requirement. Requirements from the Fextralife wiki."
  }
 }
