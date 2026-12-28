@@ -49,6 +49,8 @@ Tras un despliegue con páginas nuevas, `node scripts/indexnow.mjs` avisa a Bing
 
 ## Equipo e imágenes para compartir
 - `/es/equipo/` · `/en/gear/` (`equipo()` en `src/paginas.mjs`, `src/equipo.js`): qué armas, escudos y hechizos puedes usar con tus atributos. Sale todo lo que en `src/wiki.json` tenga el dato `Requisitos` («Fuerza 16, Destreza 10» o «ninguno»).
+- `/es/online/` · `/en/online/` (`online()` en `src/paginas.mjs`, `src/online.js`): calculadora para saber si dos jugadores se pueden invocar. En DS1 mira nivel y arma; en DS2, la memoria de almas. Las tablas están en `online()` y los textos en la clave `online` de `src/i18n.json`.
+- En `src/wiki.json`, `es` es el nombre oficial en español y `en` el inglés; las guías usan el inglés, que se enlaza con `alias`.
 - `public/img/og/`: imagen de 1200x630 de cada página principal, guía y misión. Al añadir páginas: `node build.mjs && node scripts/og-paginas.mjs && node build.mjs` (con `--todas` las rehace).
 - Las muertes por jefe se guardan en `ds2-muertes` y los atributos en `ds2-stats`.
 

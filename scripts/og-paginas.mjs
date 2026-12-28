@@ -6,7 +6,7 @@ import {spawn} from 'node:child_process';import {join,resolve} from 'node:path';
 const CH=process.env.CHROME||['C:/Program Files/Google/Chrome/Application/chrome.exe','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome'].find(existsSync);
 if(!CH){console.error('No encuentro Chrome: pon su ruta en CHROME');process.exit(1)}
 const todas=process.argv.includes('--todas'),P='public/img/og';mkdirSync(P,{recursive:true});
-const SEC=['ruta','jefes','partida','equipo','misiones','wiki','blog','route','bosses','progress','gear','quests'],HIJOS=['misiones','quests','blog'];
+const SEC=['ruta','jefes','partida','equipo','online','misiones','wiki','blog','route','bosses','progress','gear','quests'],HIJOS=['misiones','quests','blog'];
 const pags=[];for(const l of ['es','en']){pags.push([l,'']);for(const s of SEC){const d=join('dist',l,s);if(!existsSync(join(d,'index.html')))continue;pags.push([l,s]);if(HIJOS.includes(s))for(const x of readdirSync(d,{withFileTypes:true}))if(x.isDirectory())pags.push([l,s+'/'+x.name])}}
 const uri=p=>`data:image/${p.endsWith('.svg')?'svg+xml':'webp'};base64,${readFileSync(p).toString('base64')}`;
 const fondo=['public/img/fondo.webp','public/img/areas/majula.webp'].find(existsSync),font=readFileSync('public/fonts/eb-garamond-latin-400-normal.woff2').toString('base64');

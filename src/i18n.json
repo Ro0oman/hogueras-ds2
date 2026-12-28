@@ -290,7 +290,7 @@
    "w:caballero-de-humo",
    "majula",
    "w:lucatiel",
-   "w:lenigrast"
+   "w:lenigrast", "heide-s-tower-of-flame"
   ],
   "landCards": [
    [
@@ -312,7 +312,7 @@
    [
     "Qué puedo usar",
     "Pon tus atributos y mira qué armas y hechizos te valen."
-   ]
+   ], ["¿Puedo jugar con mi amigo?","Compara vuestra memoria de almas y mira si os podéis invocar."]
   ],
   "landPosts": [
    "guia-novato-dark-souls-2-sin-spoilers",
@@ -391,7 +391,12 @@
   "gearDesc": "Pon tu Fuerza, Destreza, Inteligencia y Fe y mira qué armas, escudos y hechizos de Dark Souls II puedes usar, cuánto te falta para los demás y dónde están.",
   "gearH1": "¿Qué puedo usar con mis atributos?",
   "gearLead": "Pon tus cuatro atributos y verás qué puedes usar ya, cuánto te falta para lo demás y dónde se consigue. Son las {n} armas, escudos y hechizos más recomendables, no todos los del juego.",
-  "gearNote": "A dos manos, tu Fuerza cuenta 1,5 veces para cumplir el requisito de un arma. Requisitos según la wiki de Fextralife."
+  "gearNote": "A dos manos, tu Fuerza cuenta 1,5 veces para cumplir el requisito de un arma. Requisitos según la wiki de Fextralife.",
+  "onlineLink": "Online",
+  "searchNear": "No hay nada con ese nombre. ¿Buscabas esto?",
+  "searchRec": "Lo último que abriste",
+  "searchGo": "Ir a",
+  "online": {"title":"Calculadora de memoria de almas de Dark Souls II","desc":"Pon tu memoria de almas y la de tu amigo y mira si os podéis invocar en Dark Souls II, con qué saponita, y cuánto te falta para el siguiente tramo.","h1":"¿Puedo jugar con mi amigo?","lead":"Dark Souls II no mira tu nivel, sino tu memoria de almas: todas las que has ganado en la partida. Pon la de los dos y te digo si os podéis invocar.","quien":["Tú","Tu amigo"],"memoria":"Memoria de almas","senalH":"Quién puede dejar la señal","senalCab":["Con qué","Tú dejas la señal","La deja tu amigo"],"obj":{"p":"Saponita blanca pequeña","pr":"Saponita blanca pequeña + anillo","b":"Saponita de señal blanca","br":"Saponita de señal blanca + anillo","roja":"Saponita de señal roja","ojo":"Ojo de dragón (Dragon Eye)","orbe":"Orbe del ojo rojo agrietado","azul":"Orbe del ojo azul agrietado","guarda":"Sello del guardián (Guardian's Seal)","campana":"Sello del campanero (Bell Keeper's Seal)","rata":"Emblema de la rata (Crest of the Rat)"},"tuyoH":"A quién llegas con cada objeto","tuyoP":"Se calcula con tu memoria de almas de arriba. La última columna dice cuántos tramos por debajo y por encima del tuyo alcanza.","tuyoCab":["Objeto","Memoria del otro jugador","Tramos"],"tramosH":"Los 45 tramos de memoria de almas","tramosP":"El juego agrupa a los jugadores en estos tramos. El tuyo sale marcado.","faq":[["¿Qué es la memoria de almas?","El total de almas que has conseguido con ese personaje. No baja nunca, ni al gastarlas ni al perderlas. La ves arriba a la derecha en la pantalla de estado del jugador."],["¿Qué anillo nos ayuda a encontrarnos?","El anillo con nombre grabado (Name-Engraved Ring). Os lo ponéis los dos, elegís el mismo dios y el rango crece tres tramos por abajo y tres por arriba."],["¿Puedo dejar de subir memoria de almas?","Sí, con el anillo de ágape (Agape Ring), que vende Straid de Olaphis: mientras lo llevas, las almas que ganas no cuentan."],["Mi amigo tiene muchas menos almas. ¿Qué hacemos?","Quien tenga más memoria deja la señal con la saponita pequeña y el anillo: así llega hasta siete tramos por debajo del suyo. Si no basta, que el otro consiga y gaste almas hasta acercarse."]],"guiasH":"También te puede servir","guias":["pactos-dark-souls-2","guia-novato-dark-souls-2-sin-spoilers"],"fuente":"Tramos y rangos según <a href=\"https://darksouls2.wiki.fextralife.com/Soul+Memory\" rel=\"noopener\" target=\"_blank\">Fextralife ↗</a>, <a href=\"http://darksouls2.wikidot.com/online-matchmaking\" rel=\"noopener\" target=\"_blank\">Wikidot ↗</a> y <a href=\"https://darksouls.fandom.com/wiki/Matchmaking_(Dark_Souls_II)\" rel=\"noopener\" target=\"_blank\">Fandom ↗</a>. Los midió la comunidad; el estudio nunca los publicó.","t":{"s":"Sí","n":"No","si":"Sí, podéis jugar juntos","casi":"Sí, pero con el anillo","no":"No, hay demasiada diferencia","siP":"Mira en la tabla quién tiene que dejar la señal y con qué saponita.","casiP":"Poneos los dos el anillo con nombre grabado (Name-Engraved Ring) y elegid el mismo dios.","noP":"Ni con el anillo llegáis. Quien tenga menos memoria tiene que ganar más almas.","tramo":"Estás en el tramo {n}: de {a} a {b}.","falta":"Te faltan {x} almas para el siguiente.","rango":"{a} – {b}"}}
  },
  "en": {
   "locale": "en_US",
@@ -586,7 +591,7 @@
    "w:caballero-de-humo",
    "majula",
    "w:lucatiel",
-   "w:lenigrast"
+   "w:lenigrast", "heide-s-tower-of-flame"
   ],
   "landCards": [
    [
@@ -608,7 +613,7 @@
    [
     "What can I use?",
     "Enter your stats and see which weapons and spells fit."
-   ]
+   ], ["Can I play with my friend?","Compare your Soul Memory to see if you can summon each other."]
   ],
   "faq": [
    [
@@ -785,6 +790,11 @@
   "gearDesc": "Enter your Strength, Dexterity, Intelligence and Faith to see which Dark Souls II weapons, shields and spells you can use and what you are missing.",
   "gearH1": "What can I use with my stats?",
   "gearLead": "Enter your four stats to see what you can use right now, how far you are from the rest and where to get it. These are the {n} most useful weapons, shields and spells, not every one in the game.",
-  "gearNote": "Two-handing counts your Strength 1.5 times towards a weapon's requirement. Requirements from the Fextralife wiki."
+  "gearNote": "Two-handing counts your Strength 1.5 times towards a weapon's requirement. Requirements from the Fextralife wiki.",
+  "onlineLink": "Online",
+  "searchNear": "Nothing with that name. Did you mean one of these?",
+  "searchRec": "Recently opened",
+  "searchGo": "Go to",
+  "online": {"title":"Dark Souls II Soul Memory calculator: co-op range","desc":"Enter your Soul Memory and your friend's to see if you can summon each other in Dark Souls II, with which soapstone, and how far the next tier is.","h1":"Can I play with my friend?","lead":"Dark Souls II doesn't look at your level but at your Soul Memory: every soul you have earned on that character. Enter both to see if you can summon each other.","quien":["You","Your friend"],"memoria":"Soul Memory","senalH":"Who can place the sign","senalCab":["Item","You place the sign","Your friend places it"],"obj":{"p":"Small White Sign Soapstone","pr":"Small White Sign Soapstone + ring","b":"White Sign Soapstone","br":"White Sign Soapstone + ring","roja":"Red Sign Soapstone","ojo":"Dragon Eye","orbe":"Cracked Red Eye Orb","azul":"Cracked Blue Eye Orb","guarda":"Guardian's Seal","campana":"Bell Keeper's Seal","rata":"Crest of the Rat"},"tuyoH":"Who you can reach with each item","tuyoP":"Worked out from your Soul Memory above. The last column shows how many tiers below and above yours it reaches.","tuyoCab":["Item","Other player's Soul Memory","Tiers"],"tramosH":"All 45 Soul Memory tiers","tramosP":"The game groups players into these tiers. Yours is highlighted.","faq":[["What is Soul Memory?","The total number of souls that character has ever earned. It never goes down, whether you spend them or lose them. You can see it in the top right corner of the player status screen."],["Which ring helps us find each other?","The Name-Engraved Ring. You both wear it, choose the same god, and the range grows by three tiers down and three tiers up."],["Can I stop my Soul Memory from rising?","Yes, with the Agape Ring, sold by Straid of Olaphis: while you wear it, the souls you earn don't count."],["My friend has far fewer souls. What can we do?","Whoever has more Soul Memory places the sign with the small soapstone and the ring: that reaches seven tiers below their own. If that isn't enough, the other player has to earn more souls to get closer."]],"guiasH":"You may also need","guias":["pactos-dark-souls-2","guia-novato-dark-souls-2-sin-spoilers"],"fuente":"Tiers and ranges from <a href=\"https://darksouls2.wiki.fextralife.com/Soul+Memory\" rel=\"noopener\" target=\"_blank\">Fextralife ↗</a>, <a href=\"http://darksouls2.wikidot.com/online-matchmaking\" rel=\"noopener\" target=\"_blank\">Wikidot ↗</a> and <a href=\"https://darksouls.fandom.com/wiki/Matchmaking_(Dark_Souls_II)\" rel=\"noopener\" target=\"_blank\">Fandom ↗</a>. The community measured them; the studio never published them.","t":{"s":"Yes","n":"No","si":"Yes, you can play together","casi":"Yes, but you need the ring","no":"No, you are too far apart","siP":"Check the table to see who has to place the sign and with which soapstone.","casiP":"You both need to wear the Name-Engraved Ring and choose the same god.","noP":"Not even the ring is enough. Whoever has less Soul Memory needs to earn more souls.","tramo":"You are in tier {n}: {a} to {b}.","falta":"{x} souls to the next one.","rango":"{a} – {b}"}}
  }
 }

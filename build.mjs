@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {crear,e404,rss} from './src/paginas.mjs';
 const ver=f=>createHash('sha1').update(readFileSync(f)).digest('hex').slice(0,8); // evita cachés viejas
-const V={css:ver('src/style.css'),js:ver('src/app.js'),rt:ver('src/rutas.json'),blog:ver('src/blog.css'),q:ver('src/en.json').slice(0,4)+ver('src/jefes.json').slice(0,4)+ver('build.mjs').slice(0,3)+ver('src/wiki.json')+ver('src/misiones.json').slice(0,4)+ver('src/blog.json').slice(0,4),qs:ver('src/buscar.js'),partida:ver('src/partida.js'),equipo:ver('src/equipo.js'),comun:ver('src/comun.js'),comc:ver('src/comun.css'),agilidad:ver('src/agilidad.js')};
+const V={css:ver('src/style.css'),js:ver('src/app.js'),rt:ver('src/rutas.json'),blog:ver('src/blog.css'),q:ver('src/en.json').slice(0,4)+ver('src/jefes.json').slice(0,4)+ver('build.mjs').slice(0,3)+ver('src/wiki.json')+ver('src/misiones.json').slice(0,4)+ver('src/blog.json').slice(0,4),qs:ver('src/buscar.js'),partida:ver('src/partida.js'),equipo:ver('src/equipo.js'),online:ver('src/online.js'),comun:ver('src/comun.js'),comc:ver('src/comun.css'),agilidad:ver('src/agilidad.js')};
 const SITE=(process.env.SITE_URL||'https://ds2bonfires.romandev.app').replace(/\/$/,'');
 const LANGS=['es','en'], DEFAULT='en';
 const data=JSON.parse(readFileSync('src/hogueras.json','utf8'));
@@ -153,12 +153,12 @@ for(const p of BLOG){for(const id of mentions(questText(p)))addSeen(id,'q',p);ad
 const postText=p=>[p.titulo,p.resumen,p.intro,...p.secciones.flatMap(x=>[x.h,...(x.p||[]),...(Array.isArray(x.lista)?x.lista:[]),...(x.pasos||[]).map(y=>y.t)])].join('\n');
 for(const p of POSTS){for(const id of (p.secciones.flatMap(x=>x.equipo||[])))if(!wById[id])throw new Error('ficha desconocida '+id+' en '+p.slug);for(const id of new Set([...mentions(postText(p)),...p.secciones.flatMap(x=>x.equipo||[])]))addSeen(id,'b',p)}
 for(const {h} of all)for(const id of mentions(howOf(h,LN)+'\n'+gate(h.id,LN)))addSeen(id,'h',h.id);
-const NAV=l=>[[url(l),ui[l].blogBack,''],[PG.rPath(l),ui[l].routeLink,'r'],[PG.jPath(l),ui[l].bossLink,'j'],[PG.pPath(l),ui[l].navProg,'p'],[bUrl(),ui[l].blogLink,'q'],[wUrl(),ui[l].wikiLink,'w'],[blUrl(),ui[l].bgLink,'b'],[PG.ePath(l),ui[l].gearLink,'e']];
+const NAV=l=>[[url(l),ui[l].blogBack,''],[PG.rPath(l),ui[l].routeLink,'r'],[PG.jPath(l),ui[l].bossLink,'j'],[PG.pPath(l),ui[l].navProg,'p'],[bUrl(),ui[l].blogLink,'q'],[wUrl(),ui[l].wikiLink,'w'],[blUrl(),ui[l].bgLink,'b'],[PG.ePath(l),ui[l].gearLink,'e'],[PG.oPath(l),ui[l].onlineLink,'o']];
 /* página de lectura. path: ruta en español, o {es,en} si existe en los dos idiomas */
 function shell({l=LN,title,desc,path,ld,body,image,sec,scripts=[]}){
  const T=ui[l],P=typeof path==='string'?{[l]:path}:path,other=LANGS.find(x=>x!==l&&P[x]);
  return `<!DOCTYPE html><html lang="${T.htmlLang}"><head>${head({l,title,desc,path:P,extra:`<script type="application/ld+json">${JSON.stringify(ld)}</script>`,image,type:'article',blog:true})}</head><body class="blog" data-g="ds2"><a class="skip" href="#cont">${T.skip}</a>
-<header class="bh"><a class="brand" href="${url(l)}"><img src="/favicon.svg" alt="" width="26" height="26"> ${esc(T.site)}</a><nav aria-label="${T.sections}">${NAV(l).map(([u,n,k])=>`<a href="${u}"${'rjp'.includes(k)?' class="mm"':''}${k&&sec===k?' aria-current="page"':''}>${n}</a>`).join('')}${other?`<a class="lgs" href="${P[other]}" hreflang="${other}" lang="${other}" title="${ui[other].name}">${other.toUpperCase()}</a>`:''}</nav><form class="qs" role="search" action="${url(l)}"><input type="search" placeholder="${T.searchPh}" aria-label="${T.searchPh}" autocomplete="off" data-src="/${l}/buscar.json?v=${V.q}" data-none="${T.searchNone}"><div class="qr" role="listbox" aria-label="${T.searchRes}" hidden></div></form></header>
+<header class="bh"><a class="brand" href="${url(l)}"><img src="/favicon.svg" alt="" width="26" height="26"> ${esc(T.site)}</a><nav aria-label="${T.sections}">${NAV(l).map(([u,n,k])=>`<a href="${u}"${'rjp'.includes(k)?' class="mm"':''}${k&&sec===k?' aria-current="page"':''}>${n}</a>`).join('')}${other?`<a class="lgs" href="${P[other]}" hreflang="${other}" lang="${other}" title="${ui[other].name}">${other.toUpperCase()}</a>`:''}</nav><form class="qs" role="search" action="${url(l)}"><input type="search" placeholder="${T.searchPh}" aria-label="${T.searchPh}" autocomplete="off" data-src="/${l}/buscar.json?v=${V.q}" data-none="${T.searchNone}" data-near="${T.searchNear}"><div class="qr" role="listbox" aria-label="${T.searchRes}" hidden></div></form></header>
 <div id="cont" tabindex="-1">${body}</div>
 <footer class="bf"><p>${T.blogFoot}</p><p><a href="${url(l)}">${esc(T.site)}</a>${NAV(l).slice(1).map(([u,n])=>` · <a href="${u}">${n}</a>`).join('')} · <a href="${blUrl()}rss.xml">RSS</a> · <a href="https://ds1bonfires.romandev.app/${l}/">${T.siteDs1}</a> · <a href="https://romandev.app/${l==='en'?'en/':''}">${T.myWeb}</a></p></footer>
 ${PG.mnav(l,sec)}
@@ -181,7 +181,9 @@ ${DLC.length?`<section class="dlcs" id="dlc"><h2>${T.dlcH2}</h2><p>${T.dlcLead}<
 <div class="posts">${rest.map(p=>card(p)).join('')}</div>
 </main>`});
 }
-const chipW=e=>`<li><a href="${wUrl(e)}">${e.img?`<img src="${wImg(e)}" alt="" width="${e.img[0]}" height="${e.img[1]}" loading="lazy" decoding="async">`:'<i></i>'}<span>${esc(e.es)}<small>${esc(ui[LN].wikiCat1[e.cat])}</small></span></a></li>`;
+/* nombre en inglés de los objetos, al lado del español: es el que usan las guías y muchos jugadores */
+const enN=e=>LN==='es'&&e.en!==e.es&&!['npc','jefe','lugar'].includes(e.cat)?` · <span lang="en">${esc(e.en)}</span>`:'';
+const chipW=e=>`<li><a href="${wUrl(e)}">${e.img?`<img src="${wImg(e)}" alt="" width="${e.img[0]}" height="${e.img[1]}" loading="lazy" decoding="async">`:'<i></i>'}<span>${esc(e.es)}<small>${esc(ui[LN].wikiCat1[e.cat])}${enN(e)}</small></span></a></li>`;
 function questPost(p){
  const T=ui[LN],path=bUrl(p),i=BLOG.indexOf(p),npc=wById[p.wiki],seen=new Set();
  const title=p.titulo.length>58?p.titulo:`${p.titulo} · DS2`,desc=cap(p.resumen,158);
@@ -222,9 +224,9 @@ ${groups.map(([c,l])=>`<section class="wg" id="${c}"><h2>${T.wikiCats[c]}</h2><u
 }
 function wikiPage(e){
  const T=ui[LN],path=wUrl(e),seen=new Set(),s=SEEN[e.id]||{q:new Set(),h:new Set(),b:new Set()};
- const title=cap(fmt(T.wikiPageTitle,{e:e.es,c:T.wikiCat1[e.cat]}),66),d0=`${e.es}${e.en!==e.es?` (${e.en})`:''}: ${e.desc}`,desc=cap(d0.length<100?d0+' '+e.datos.map(([k,v])=>`${k}: ${v}.`).join(' '):d0,158);
+ const tl=`${e.es} (${e.en}) · Dark Souls II`,title=enN(e)&&tl.length<=66?tl:cap(fmt(T.wikiPageTitle,{e:e.es,c:T.wikiCat1[e.cat]}),66),d0=`${e.es}${e.en!==e.es?` (${e.en})`:''}: ${e.desc}`,desc=cap(d0.length<100?d0+' '+e.datos.map(([k,v])=>`${k}: ${v}.`).join(' '):d0,158);
  const src='https://darksouls2.wiki.fextralife.com/'+encodeURIComponent(e.pagina).replace(/%2C/g,',');
- const rows=[[T.wikiCat,T.wikiCat1[e.cat]],...(e.en!==e.es?[[T.wikiNameEn,esc(e.en)]]:[]),...(LN==='es'&&e.nombre_es?[[T.fNameEs,esc(e.nombre_es)]]:[]),...e.datos.map(([k,v])=>[esc(k),wl(esc(v),seen,e.id)])];
+ const rows=[[T.wikiCat,T.wikiCat1[e.cat]],...(e.en!==e.es?[[T.wikiNameEn,esc(e.en)]]:[]),...e.datos.map(([k,v])=>[esc(k),wl(esc(v),seen,e.id)])];
  const qs=[...s.q],hs=[...s.h].map(id=>byId[id]);
  const same=WIKI.filter(x=>x.cat===e.cat&&x!==e);
  const ld={'@context':'https://schema.org','@graph':[{'@type':'WebPage',name:title,description:desc,url:abs(path),inLanguage:LN,about:{'@type':'Thing',name:e.en,alternateName:e.es,description:desc},...(e.img?{primaryImageOfPage:{'@type':'ImageObject',url:SITE+wImg(e)}}:{}),isPartOf:{'@type':'WebSite',name:T.site,url:abs(url(LN))}},crumbsLd([[T.site,url(LN)],[T.wikiLink,wUrl()],[e.es,path]])]};
@@ -244,7 +246,7 @@ ${hs.length?`<h3>${T.wikiBonfires}</h3><ul>${hs.map(x=>`<li><a href="${url(LN,x.
 /* ---------- blog ---------- */
 const bgImg=p=>{const [k,id]=p.img.split(':');if(k==='wiki'){const e=wById[id];if(!e)throw new Error('img '+p.img);return {src:wImg(e),w:e.img[0],h:e.img[1],por:e.img[1]>e.img[0]}}const im=img('hogueras',id);if(!im)throw new Error('img '+p.img);return {src:im,w:352,h:191}};
 const kOf=p=>ui[LN].bgTipo1[p.tipo];
-const equipCard=e=>{const T1=ui[LN];const d=Object.fromEntries(e.datos);const req=d[T1.kReq],where=T1.kWhere.map(k=>d[k]).find(Boolean);return `<li><a href="${wUrl(e)}">${e.img?`<img src="${wImg(e)}" alt="" width="${e.img[0]}" height="${e.img[1]}" loading="lazy" decoding="async">`:'<i></i>'}<span><b>${esc(e.es)}</b><small>${esc(ui[LN].wikiCat1[e.cat])}${req?' · '+(req===T1.reqNone?T1.noReq:esc(req)):''}</small>${where?`<em>${esc(cap(where,120))}</em>`:''}</span></a></li>`};
+const equipCard=e=>{const T1=ui[LN];const d=Object.fromEntries(e.datos);const req=d[T1.kReq],where=T1.kWhere.map(k=>d[k]).find(Boolean);return `<li><a href="${wUrl(e)}">${e.img?`<img src="${wImg(e)}" alt="" width="${e.img[0]}" height="${e.img[1]}" loading="lazy" decoding="async">`:'<i></i>'}<span><b>${esc(e.es)}</b><small>${esc(ui[LN].wikiCat1[e.cat])}${enN(e)}${req?' · '+(req===T1.reqNone?T1.noReq:esc(req)):''}</small>${where?`<em>${esc(cap(where,120))}</em>`:''}</span></a></li>`};
 function blogIndex(){
  const T=ui[LN],path=blUrl(),title=T.bgTitle,desc=T.bgDesc;
  const card=p=>{const m=bgImg(p);return `<article class="post"><a href="${blUrl(p)}"><div class="pi${m.por?'':' wide'}">${portrait(m.src,'',m.w,m.h)}</div><div class="pc"><p class="kick">${esc(kOf(p))}${p.sinSpoilers?' · '+T.bgNoSpoil:''}</p><h2>${esc(p.titulo)}</h2><p>${esc(p.resumen)}</p></div></a></article>`};
@@ -278,8 +280,8 @@ ${p.secciones.map(sec).join('\n')}
 }
 function writeExtra(){
  /* índice del buscador: t título, o otro nombre, a alias, c tipo, u url, i imagen, r prioridad */
- const C=ui[LN].wikiCat1,T=ui[LN],o=LN==='es'?'en':'es',pag=[[T.routeH1,T.routeLink,PG.rPath(LN)],[T.bossH1,T.bossLink,PG.jPath(LN)],[T.progH1,T.progLink,PG.pPath(LN)],[T.gearH1,T.gearLink,PG.ePath(LN)]].map(([t,c,u])=>({t,c,u,r:0}));
- write(`/${LN}/buscar.json`,JSON.stringify([...pag,...WIKI.map(e=>({t:e.es,o:LN==='es'?e.en:e.es0,a:[...e.alias,e.nombre_es||''].join(' ').trim(),c:C[e.cat],u:wUrl(e),i:wImg(e),r:0})),...BLOG.map(p=>({t:p.titulo,o:p.npc,c:p.tipo==='dlc'?T.dlcKick:T.blogQuest,u:bUrl(p),i:postImg(p),r:1})),...all.map(({a,h})=>({t:h['nombre_'+LN],o:h['nombre_'+o],c:T.bonfireW+' · '+a['area_'+LN],u:url(LN,a,h),i:img('hogueras',h.id),r:2})),...POSTS.map(p=>({t:p.titulo,c:T.bgLink+' · '+kOf(p),u:blUrl(p),i:bgImg(p).src,r:1})),...areas.map(a=>({t:a['area_'+LN],o:a['area_'+o],c:T.fArea,u:url(LN,a),i:img('areas',a.id),r:2}))].map(x=>Object.fromEntries(Object.entries(x).filter(([,v])=>v!=='')))));
+ const C=ui[LN].wikiCat1,T=ui[LN],o=LN==='es'?'en':'es',pag=[[T.routeH1,T.routeLink,PG.rPath(LN)],[T.bossH1,T.bossLink,PG.jPath(LN)],[T.progH1,T.progLink,PG.pPath(LN)],[T.gearH1,T.gearLink,PG.ePath(LN)],[T.online.h1,T.onlineLink,PG.oPath(LN),T.online.title],[T.blogH1||T.blogTitle,T.blogLink,bUrl()],[T.wikiH1,T.wikiLink,wUrl()],[T.bgH1||T.bgTitle,T.bgLink,blUrl()]].map(([t,c,u,a])=>({t,c,u,...(a?{a}:{}),r:0,p:1}));
+ write(`/${LN}/buscar.json`,JSON.stringify([...pag,...WIKI.map(e=>({t:e.es,o:LN==='es'?e.en:e.es0,a:e.alias.join(' '),...(LN==='es'&&e.en!==e.es?{e:1}:{}),c:C[e.cat],u:wUrl(e),i:wImg(e),r:0})),...BLOG.map(p=>({t:p.titulo,o:p.npc,c:p.tipo==='dlc'?T.dlcKick:T.blogQuest,u:bUrl(p),i:postImg(p),r:1})),...all.map(({a,h})=>({t:h['nombre_'+LN],o:h['nombre_'+o],c:T.bonfireW+' · '+a['area_'+LN],u:url(LN,a,h),i:img('hogueras',h.id),r:2})),...POSTS.map(p=>({t:p.titulo,c:T.bgLink+' · '+kOf(p),u:blUrl(p),i:bgImg(p).src,r:1})),...areas.map(a=>({t:a['area_'+LN],o:a['area_'+o],c:T.fArea,u:url(LN,a),i:img('areas',a.id),r:2}))].map(x=>Object.fromEntries(Object.entries(x).filter(([,v])=>v!=='')))));
  write(blUrl()+'rss.xml',rss({SITE,esc,l:LN,title:T.bgTitle,desc:T.bgDesc,path:blUrl(),items:[...POSTS.map(p=>({t:p.titulo,u:blUrl(p),f:p.fecha,d:p.resumen})),...BLOG.map(p=>({t:p.titulo,u:bUrl(p),f:p.fecha,d:p.resumen}))].sort((a,b)=>a.f<b.f?1:a.f>b.f?-1:0)}));
  const out=[bUrl(),wUrl()];write(bUrl()+'index.html',questIndex());write(wUrl()+'index.html',wikiIndex());
  for(const p of BLOG){write(bUrl(p)+'index.html',questPost(p));out.push(bUrl(p))}
@@ -356,7 +358,7 @@ for(const l of LANGS){
   for(const h of a.hogueras){write(url(l,a,h)+'index.html',page(l,a,h));urls.push(url(l,a,h))}}
  /* árbol para el mapa de rutas: i = orden en la ruta, p = hoguera anterior */
  write(url(l)+'rutas.json',JSON.stringify(all.map(({a,h},i)=>({id:h.id,i,n:nm(h,l,'nombre'),a:nm(a,l,'area'),u:url(l,a,h),p:RT[h.id].from,b:RT[h.id].jefe[LI[l]]||'',q:RT[h.id].req[LI[l]]||'',o:RT[h.id].opt,c:RT[h.id].conf,g:img('hogueras',h.id)?1:0}))));
- write(PG.rPath(l)+'index.html',PG.ruta(l));urls.push(PG.rPath(l));write(PG.jPath(l)+'index.html',PG.jefes(l));urls.push(PG.jPath(l));write(PG.pPath(l)+'index.html',PG.partida(l));urls.push(PG.pPath(l));write(PG.ePath(l)+'index.html',PG.equipo(l));urls.push(PG.ePath(l));
+ write(PG.rPath(l)+'index.html',PG.ruta(l));urls.push(PG.rPath(l));write(PG.jPath(l)+'index.html',PG.jefes(l));urls.push(PG.jPath(l));write(PG.pPath(l)+'index.html',PG.partida(l));urls.push(PG.pPath(l));write(PG.ePath(l)+'index.html',PG.equipo(l));urls.push(PG.ePath(l));write(PG.oPath(l)+'index.html',PG.online(l));urls.push(PG.oPath(l));
  write(url(l)+'details.json',JSON.stringify(Object.fromEntries(all.map(({a,h})=>[url(l,a,h),{t:meta(l,a,h).title,d:meta(l,a,h).desc,h:detail(l,a,h),x:Object.fromEntries(LANGS.map(y=>[y,url(y,a,h)]))}]))));
  write(url(l)+'data.json',JSON.stringify(areas.map(a=>({id:a.id,name:nm(a,l,'area'),dlc:a.dlc,url:url(l,a),bonfires:a.hogueras.map(h=>({id:h.id,name:nm(h,l,'nombre'),url:url(l,a,h),img:img('hogueras/t',h.id)||img('hogueras',h.id)||img('areas',a.id),opt:RT[h.id].opt?1:0}))}))));
 }
@@ -371,7 +373,7 @@ const lk=l=>CT[l].NAV(l).map(([u,n])=>[u,n]);
 write('404.html',e404({ui,css:V.blog,qs:V.qs,q:V.q,links:{es:lk('es'),en:lk('en')}}));
 for(const l of LANGS)write(`manifest-${l}.webmanifest`,JSON.stringify({name:ui[l].site,short_name:ui[l].site,description:ui[l].homeDesc,lang:l,start_url:url(l),scope:'/',display:'standalone',background_color:'#141619',theme_color:'#1b1209',icons:[{src:'/icon-192.png',sizes:'192x192',type:'image/png'},{src:'/icon-512.png',sizes:'512x512',type:'image/png'},{src:'/favicon.svg',sizes:'any',type:'image/svg+xml'}]}));
 cpSync('public','dist',{recursive:true});
-cpSync('src/style.css','dist/style.css');cpSync('src/blog.css','dist/blog.css');cpSync('src/app.js','dist/app.js');cpSync('src/buscar.js','dist/buscar.js');for(const f of ['partida.js','equipo.js','comun.js','comun.css'])cpSync('src/'+f,'dist/'+f);
+cpSync('src/style.css','dist/style.css');cpSync('src/blog.css','dist/blog.css');cpSync('src/app.js','dist/app.js');cpSync('src/buscar.js','dist/buscar.js');for(const f of ['partida.js','equipo.js','online.js','comun.js','comun.css'])cpSync('src/'+f,'dist/'+f);
 write('sw.js',readFileSync('src/sw.js','utf8').replace('__V__',createHash('sha1').update(JSON.stringify(V)+MOD+ver('src/rutas.json')+ver('src/hogueras.json')+ver('src/i18n.json')+ver('src/paginas.mjs')).digest('hex').slice(0,10)));cpSync('src/agilidad.js','dist/agilidad.js');
 if(existsSync('majula.mp3'))cpSync('majula.mp3','dist/majula.mp3')
 console.log(`OK: ${urls.length+bl.length} páginas (${bl.length} de misiones y wiki), ${total} hogueras, ${areas.length} áreas, SITE=${SITE}`);

@@ -9,10 +9,10 @@ export function crear(c){
  const {ui,areas,all,byId,RT,LI,url,abs,esc,img,shell,crumbsLd,wById,wImg,wUrl,wl,howOf,gate,fmt,cap,GAME,WIKI_HOST}=c;
  const J=JSON.parse(readFileSync('src/jefes.json','utf8')).jefes.map(j=>{const w=wById[j.id];if(!w)throw new Error('jefe sin ficha '+j.id);if(!byId[j.h])throw new Error('hoguera desconocida '+j.h);
   const d=j.sinDatos?{}:Object.fromEntries(w.datos0||w.datos);return {...j,w,key:j.clave||j.id,name:j.nom||[w.es0||w.es,w.en],d}});
- const SEG={es:['ruta','jefes','partida','equipo'],en:['route','bosses','progress','gear']};
+ const SEG={es:['ruta','jefes','partida','equipo','online'],en:['route','bosses','progress','gear','online']};
  const COL=JSON.parse(readFileSync('src/coleccionables.json','utf8')).listas;for(const x of COL)for(const y of x.items)if(!byId[y.h])throw new Error('hoguera desconocida '+y.h+' en '+y.id);
  const L2=Object.keys(SEG);
- const rPath=l=>`/${l}/${SEG[l][0]}/`,jPath=l=>`/${l}/${SEG[l][1]}/`,pPath=l=>`/${l}/${SEG[l][2]}/`,ePath=l=>`/${l}/${SEG[l][3]}/`;
+ const rPath=l=>`/${l}/${SEG[l][0]}/`,jPath=l=>`/${l}/${SEG[l][1]}/`,pPath=l=>`/${l}/${SEG[l][2]}/`,ePath=l=>`/${l}/${SEG[l][3]}/`,oPath=l=>`/${l}/${SEG[l][4]}/`;
  const paths=f=>Object.fromEntries(L2.map(l=>[l,f(l)]));
  const byH={};for(const j of J)(byH[j.h]||=[]).push(j);
  const nm=(o,l,k)=>o[k+'_'+l];
@@ -96,8 +96,8 @@ ${data(l)}</main>`});
   if(!a){
    const card=(u,im,h,p)=>`<a class="lcard" href="${u}"><img src="${im}" alt="" loading="lazy" decoding="async"><h3>${esc(h)}</h3><p>${esc(p)}</p></a>`;
    const pic=T.landPics.map(id=>id[0]==='/'?id:id.startsWith('w:')?wImg(wById[id.slice(2)]):img('areas',id)||img('hogueras',byId[id]?id:areas.find(z=>z.id===id).hogueras[0].id));
-   const L=[rPath(l),jPath(l),pPath(l),bUrl(),ePath(l)];
-   return `<section class="land" id="land"><div class="in"><h2>${T.landH2}</h2><div class="lcards">${L.map((u,k)=>card(u,pic[k],T.landCards[k][0],T.landCards[k][1])).join('')}</div>
+   const L=[rPath(l),jPath(l),pPath(l),bUrl(),ePath(l),oPath(l)];
+   return `<section class="land" id="land"><div class="in"><h2>${T.landH2}</h2><div class="lcards seis">${L.map((u,k)=>card(u,pic[k],T.landCards[k][0],T.landCards[k][1])).join('')}</div>
 ${T.landPosts?`<h2>${T.landGuides}</h2><div class="lcards">${T.landPosts.map(s=>{const p=POSTS.find(q=>q.slug===s);if(!p)throw new Error('guía desconocida '+s);return card(blUrl(p),T.landPostPics?.[s]||bgImg(p).src,p.titulo,'')}).join('')}</div>`:''}
 <h2>${T.landFaq}</h2>${T.faq.map(([q,r],k)=>`<details${k?'':' open'}><summary>${esc(q)}</summary><p>${fmt(r,{n:all.length,m:areas.length,j:J.length,o:J.filter(j=>j.t==='m'&&!j.dlc).length})}</p></details>`).join('')}</div></section>`;
   }
@@ -112,14 +112,14 @@ ${qs.length?`<h2>${T.quests}</h2><p>${qs.map(p=>`<a href="${bUrl(p)}">${esc(p.np
  const ICO={v:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 1 3 2 3 0-3 0-5 1-8z"/>',r:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/>',j:'<path d="M5 11a7 7 0 0 1 14 0c0 3-1 4-2.500 5v3h-9v-3C6 15 5 14 5 11z"/><path d="M10.500 19v-2M13.500 19v-2"/><circle cx="9.500" cy="11.500" r="1.200"/><circle cx="14.500" cy="11.500" r="1.200"/>',p:'<path d="M6 4h12v16l-6-4-6 4z"/><path d="M9 9.500l2 2 4-4"/>',q:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>'};
  const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
  const mnav=(l,sec)=>{const T=ui[l],a=(u,k,n)=>`<a href="${u}"${sec===k?' aria-current="page"':''}>${svg(k)}${n}</a>`;return `<nav class="mnav" aria-label="${T.sections}">${a(url(l),'v',T.navTravel)}${a(rPath(l),'r',T.routeLink)}${a(jPath(l),'j',T.bossLink)}${a(pPath(l),'p',T.navProg)}<button type="button" data-buscar>${svg('q')}${T.navSearch}</button></nav>
-<dialog class="sd" id="sd" aria-label="${T.navSearch}"><form class="qs" role="search"><input type="search" placeholder="${T.searchPh}" aria-label="${T.searchPh}" autocomplete="off" data-src="/${l}/buscar.json?v=${c.V.q}" data-none="${T.searchNone}"><button type="button" class="sdx" aria-label="${T.close}">✕</button><div class="qr" role="listbox" aria-label="${T.searchRes}" hidden></div></form></dialog>`};
+<dialog class="sd" id="sd" aria-label="${T.navSearch}"><form class="qs" role="search"><input type="search" placeholder="${T.searchPh}" aria-label="${T.searchPh}" autocomplete="off" data-src="/${l}/buscar.json?v=${c.V.q}" data-none="${T.searchNone}" data-near="${T.searchNear}" data-rec="${T.searchRec}" data-ir="${T.searchGo}"><button type="button" class="sdx" aria-label="${T.close}">✕</button><div class="qr" role="listbox" aria-label="${T.searchRes}" hidden></div></form></dialog>`};
  /* ---------- equipo: qué puedes usar con tus atributos ---------- */
  const ATR={Fuerza:'f',Destreza:'d',Inteligencia:'i',Fe:'e'},CEQ=['arma','escudo','catalizador','hechiceria','milagro','piromancia','maleficio'];
  const req=e=>{const d=(e.datos0||e.datos).find(x=>x[0]==='Requisitos');if(!d)return null;if(d[1]==='ninguno')return {};return Object.fromEntries(d[1].split(', ').map(s=>{const m=s.match(/^(\S+) (\d+)$/);if(!m||!ATR[m[1]])throw new Error('requisito no válido en '+e.id+': '+s);return [ATR[m[1]],+m[2]]}))};
  function equipo(l){
   const T=ui[l],path=paths(ePath),L=CEQ.flatMap(k=>c.WIKI.filter(e=>e.cat===k).map(e=>[e,req(e)]).filter(x=>x[1])),cats=CEQ.filter(k=>L.some(x=>x[0].cat===k)),title=T.gearTitle,desc=fmt(T.gearDesc,{n:L.length});
   const AT=[['f',T.aF],['d',T.aD],['i',T.aI],['e',T.aE]],ini={f:12,d:12,i:9,e:9};
-  const li=([e,q])=>{const d=Object.fromEntries(e.datos),w=T.kWhere.map(k=>d[k]).find(Boolean);return `<li class="eqi" data-c="${e.cat}" data-n="${esc(e.es)}" data-r="${esc(JSON.stringify(q))}"><a href="${wUrl(e)}">${e.img?`<img src="${wImg(e)}" alt="" width="${e.img[0]}" height="${e.img[1]}" loading="lazy" decoding="async">`:'<i></i>'}<span><b>${esc(e.es)}</b><small>${esc(T.wikiCat1[e.cat])} · ${Object.keys(q).length?AT.filter(a=>q[a[0]]).map(a=>`${a[1]} ${q[a[0]]}`).join(', '):T.noReq}</small><em class="eqs"></em>${w?`<small class="eqw">${esc(cap(w,95))}</small>`:''}</span></a></li>`};
+  const li=([e,q])=>{const d=Object.fromEntries(e.datos),w=T.kWhere.map(k=>d[k]).find(Boolean);return `<li class="eqi" data-c="${e.cat}" data-n="${esc(e.es)}" data-r="${esc(JSON.stringify(q))}"><a href="${wUrl(e)}">${e.img?`<img src="${wImg(e)}" alt="" width="${e.img[0]}" height="${e.img[1]}" loading="lazy" decoding="async">`:'<i></i>'}<span><b>${esc(e.es)}</b><small>${esc(T.wikiCat1[e.cat])}${l==='es'&&e.en!==e.es?` · <span lang="en">${esc(e.en)}</span>`:''}</small><small>${Object.keys(q).length?AT.filter(a=>q[a[0]]).map(a=>`${a[1]} ${q[a[0]]}`).join(', '):T.noReq}</small><em class="eqs"></em>${w?`<small class="eqw">${esc(cap(w,95))}</small>`:''}</span></a></li>`};
   const ld={'@context':'https://schema.org','@graph':[{'@type':'WebApplication',name:title,description:desc,url:abs(path[l]),inLanguage:l,applicationCategory:'GameApplication',operatingSystem:'Any',isAccessibleForFree:true,offers:{'@type':'Offer',price:0,priceCurrency:'EUR'},about:{'@type':'VideoGame',name:GAME}},crumbsLd([[T.site,url(l)],[T.gearLink,path[l]]])]};
   return shell({l,title,desc,path,ld,sec:'e',scripts:['equipo'],body:`<main class="bm">
 <section class="bhero"><p class="kick">${esc(T.site)} · ${T.gearLink}</p><h1>${T.gearH1}</h1><p class="lead">${fmt(T.gearLead,{n:L.length})}</p></section>
@@ -129,12 +129,43 @@ ${qs.length?`<h2>${T.quests}</h2><p>${qs.map(p=>`<a href="${bUrl(p)}">${esc(p.np
 <p class="rnote">${T.gearNote}</p>
 <script type="application/json" id="eqt">${JSON.stringify({f:T.aF,d:T.aD,i:T.aI,e:T.aE,falta:T.gearMiss,si:T.gearOk,puedes:T.gearCount})}</script></main>`});
  }
- return {J,rPath,jPath,pPath,ePath,ruta,jefes,partida,equipo,land,mnav,check,near,tipOf,jUrl};
+ /* ---------- online: ¿puedo jugar con mi amigo? (DS1 por nivel y arma, DS2 por memoria de almas) ---------- */
+ const DS1=c.GAME==='Dark Souls';
+ /* DS Remastered: nivel de emparejamiento → niveles con los que conecta; y el que da cada tipo de arma en cada mejora (darksouls.wikidot.com/online-matchmaking) */
+ const ARMA=[[0,5],[0,6],[0,7],[0,8],[0,10],[0,11],[1,12],[2,13],[3,14],[4,15],[4,15],[5,15],[6,15],[7,15],[8,15],[9,15]];
+ const TIPOS={normal:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],tosca:[5,6,7,8,9,10],fuego:[5,6,7,8,9,10,11,12,13,14,15],unica:[5,7,9,11,13,15],caos:[10,11,12,13,14,15],escudo:[0,3,6,9,12,15]};
+ ARMA.forEach(([a,b],i)=>{for(let j=0;j<16;j++)if((j>=a&&j<=b)!==(i>=ARMA[j][0]&&i<=ARMA[j][1]))throw new Error('tabla de armas asimétrica '+i+'-'+j)});
+ /* DS2: inicio de cada tramo de memoria de almas y tramos que alcanza cada objeto, hacia abajo y hacia arriba (Fextralife, wikidot y Fandom) */
+ const TRAMOS=[0,10,20,30,40,50,70,90,110,130,150,180,210,240,270,300,350,400,450,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1750,2000,2250,2500,2750,3000,5000,7000,9000,12000,15000,20000,30000,45000,360000].map(x=>x*1000);
+ const OBJ={p:[4,2],pr:[7,5],b:[3,1],br:[6,4],roja:[5,2],ojo:[5,5],orbe:[0,4],azul:[3,3],guarda:[5,4],campana:[1,3],rata:[1,3]};
+ function online(l){
+  const T=ui[l],O=T.online,path=paths(oPath),n=x=>x.toLocaleString(l==='es'?'es-ES':'en-US',{useGrouping:'always'}),cel=(k,v)=>`<tr><th scope="row">${k}</th><td id="${v}"></td></tr>`;
+  const ld={'@context':'https://schema.org','@graph':[{'@type':'WebApplication',name:O.title,description:O.desc,url:abs(path[l]),inLanguage:l,applicationCategory:'GameApplication',operatingSystem:'Any',isAccessibleForFree:true,offers:{'@type':'Offer',price:0,priceCurrency:'EUR'},about:{'@type':'VideoGame',name:GAME}},crumbsLd([[T.site,url(l)],[T.onlineLink,path[l]]])]};
+  const quien=q=>DS1?`<fieldset><legend>${O.quien[q-1]}</legend><label>${O.nivel} <input name="n${q}" type="number" inputmode="numeric" min="1" max="713" value="${q===1?30:45}"></label><label>${O.arma} <select name="t${q}">${Object.keys(TIPOS).map(k=>`<option value="${k}">${O.tipos[k]}</option>`).join('')}</select></label><label>${O.mejora} <select name="m${q}">${TIPOS.normal.map(i=>`<option value="${i}"${i===5?' selected':''}>${i?'+'+i:O.t.sin}</option>`).join('')}</select></label></fieldset>`
+   :`<fieldset><legend>${O.quien[q-1]}</legend><label>${O.memoria} <input name="a${q}" type="number" inputmode="numeric" min="0" max="999999999" step="1000" value="${q===1?150000:320000}"></label></fieldset>`;
+  const r1=x=>10+Math.floor(x/10),lv=[10,20,30,40,50,60,70,80,90,100,120,150];
+  const cuerpo=DS1?`<h2>${O.tuyoH}</h2><div class="tw"><table><tbody>${O.filas.map((k,i)=>cel(k,'r'+i)).join('')}</tbody></table></div>
+<h2>${O.nivelesH}</h2><p>${O.nivelesP}</p><div class="tw"><table><thead><tr>${O.nivelesCab.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${lv.map(x=>`<tr><th scope="row">${x}</th><td>${Math.max(1,x-r1(x))}–${x+r1(x)}</td><td>${x-Math.floor(x/10)}–${x+20+Math.floor(x/10)}</td></tr>`).join('')}</tbody></table></div>
+<h2>${O.armasH}</h2><p>${O.armasP}</p><div class="tw"><table><thead><tr>${O.armasCab.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${ARMA.map(([a,b],i)=>`<tr><th scope="row">+${i}</th><td>+${a} – +${b}</td>${['tosca','fuego','unica','caos','escudo'].map(k=>{const m=TIPOS[k].indexOf(i);return `<td>${m<0?'·':m?'+'+m:O.t.sin}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`
+  :`<h2>${O.senalH}</h2><div class="tw"><table id="onc"><thead><tr>${O.senalCab.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${['p','pr','b','br'].map(k=>`<tr><th scope="row">${O.obj[k]}</th><td data-k="${k}" data-q="1"></td><td data-k="${k}" data-q="2"></td></tr>`).join('')}</tbody></table></div>
+<h2>${O.tuyoH}</h2><p>${O.tuyoP}</p><div class="tw"><table><thead><tr>${O.tuyoCab.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${Object.entries(OBJ).map(([k,[d,u]])=>`<tr><th scope="row">${O.obj[k]}</th><td data-r="${k}"></td><td>−${d} / +${u}</td></tr>`).join('')}</tbody></table></div>
+<h2>${O.tramosH}</h2><p>${O.tramosP}</p><ol class="tramos">${TRAMOS.map((x,i)=>`<li>${n(x)} – ${n(i+1<TRAMOS.length?TRAMOS[i+1]-1:999999999)}</li>`).join('')}</ol>`;
+  const post=O.guias.map(s=>{const p=c.POSTS.find(q=>q.slug===s);if(!p)throw new Error('guía desconocida '+s);return `<li><a href="${c.blUrl(p)}">${esc(p.titulo)}</a></li>`}).join('');
+  return shell({l,title:O.title,desc:O.desc,path,ld,sec:'o',scripts:['online'],body:`<main class="bm">
+<section class="bhero"><p class="kick">${esc(T.site)} · ${T.onlineLink}</p><h1>${O.h1}</h1><p class="lead">${O.lead}</p></section>
+<form id="onf" class="calc on2">${quien(1)}${quien(2)}</form>
+<div id="onv" class="onv" role="status"><b></b><p></p></div>${DS1?'':'<p id="ontr" class="rnote"></p>'}
+<div class="body wide">${cuerpo}
+<h2>${T.landFaq}</h2>${O.faq.map(([q,r])=>`<h3>${esc(q)}</h3><p>${r}</p>`).join('')}
+<h2>${O.guiasH}</h2><ul>${post}</ul><p class="src">${O.fuente}</p></div>
+<script type="application/json" id="ont">${JSON.stringify(DS1?{arma:ARMA,tipos:TIPOS,t:O.t}:{tramos:TRAMOS,obj:OBJ,t:O.t}).replace(/</g,'\\u003c')}</script></main>`});
+ }
+ return {J,rPath,jPath,pPath,ePath,oPath,ruta,jefes,partida,equipo,online,land,mnav,check,near,tipOf,jUrl};
 }
 
 /* ---------- 404 con buscador y enlaces, en los dos idiomas ---------- */
 export function e404({ui,css,qs,q,links}){
- return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 · ${ui.es.site}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b1209"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/blog.css?v=${css}"></head><body class="blog"><main class="bm e404"><img src="/favicon.svg" alt="" width="96" height="96"><h1>${ui.es.nfH1}</h1><p class="lead">${ui.es.nfP}</p><form class="qs" role="search"><input type="search" placeholder="${ui.es.searchPh}" aria-label="${ui.es.searchPh}" autocomplete="off" data-src="/es/buscar.json?v=${q}" data-none="${ui.es.searchNone}"><div class="qr" role="listbox" hidden></div></form><p class="jump">${links.es.map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</p><section lang="en"><h2>${ui.en.nfH1}</h2><p>${ui.en.nfP}</p><p class="jump">${links.en.map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</p></section></main><script src="/buscar.js?v=${qs}" defer></script></body></html>`;
+ return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404 · ${ui.es.site}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b1209"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/blog.css?v=${css}"></head><body class="blog"><main class="bm e404"><img src="/favicon.svg" alt="" width="96" height="96"><h1>${ui.es.nfH1}</h1><p class="lead">${ui.es.nfP}</p><form class="qs" role="search"><input type="search" placeholder="${ui.es.searchPh}" aria-label="${ui.es.searchPh}" autocomplete="off" data-src="/es/buscar.json?v=${q}" data-none="${ui.es.searchNone}" data-near="${ui.es.searchNear}"><div class="qr" role="listbox" hidden></div></form><p class="jump">${links.es.map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</p><section lang="en"><h2>${ui.en.nfH1}</h2><p>${ui.en.nfP}</p><p class="jump">${links.en.map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</p></section></main><script src="/buscar.js?v=${qs}" defer></script></body></html>`;
 }
 export function rss({SITE,esc,l,title,desc,path,items}){
  const d=f=>new Date(f+'T09:00:00Z').toUTCString();
